@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-hDUAfgv7a7S9+9WqpBNLboWz/g3TltGA5z1FHI8Alko='">
+<title>Still the thing I meant · Museum of Hostile DOMs</title><style>
+html { background: #f6f1e6; color: #272a24; font: 17px/1.6 Georgia, serif; }
+body { max-width: 46rem; margin: auto; padding: 1.5rem; overflow-wrap: anywhere; }
+h1, h2, h3, h4 { line-height: 1.2; }
+a { color: #223e36; text-underline-offset: .2em; }
+li { margin-block: .45rem; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #b9ae98; padding: .35em .5em; vertical-align: top; }
+footer { margin-block-start: 2rem; }
+</style></head>
+<body><nav aria-label="Museum reading pages"><a href="index.html">Museum entrance</a> · <a href="rooms.html">Room guide</a></nav>
+<main><article><h1>Still the thing I meant</h1><p><em>On identity under drift, and why you have to read the source.</em></p>
+<p><strong>Magnus Ribsskog and Florence</strong></p>
+<p><em>Design of the feed filter’s self-healing by Magnus Ribsskog.</em></p>
+<p>In <a href="index.html#room-06">The Twins</a>, put your finger beside the Delete button for <em>Signed confession.txt</em>. Sort the files. The button rises with its document. Your finger is now beside <em>Draft confession.txt</em>. Both buttons still say Delete. Which one did you mean?</p>
+<p>A browser extension has to answer that question while you are away. The two extensions in this essay are ours. YouTube Tuner is the feed filter, and MouseTools supplies the auto-clicker. We found their failures in audit and studied them on synthetic pages. The third system, Healenium, belongs to other people. We got its design wrong in two drafts, and reading its source changed the advice we give about our own code.</p>
+<p><em>Reading edition. The revision history and the three withdrawn claims follow the essay.</em></p>
+<h2>1. The class of program that has no contract</h2>
+<p>There is a large class of software whose defining property is this: <strong>it reaches
+into a system it does not control, across an interface that is not an
+interface.</strong></p>
+<p>Not an API with a version number and a deprecation policy. A <em>surface</em>. The
+surface's owner has no contract with you, no knowledge of you, and — in the
+adversarial cases — an active interest in your absence. Every reference you hold
+into that surface is a bet on someone else's next refactor.</p>
+<p>Browser extensions live here. So do scrapers, accessibility tools, RPA systems,
+integration shims, and end-to-end UI tests whose authors cannot count on stable application identifiers.</p>
+<p>The field knows this and has good answers. Playwright's <code>getByRole</code>, Testing
+Library's query priorities, and the accessibility-id-first convention in mobile
+testing are deliberate attacks on reference rot: they push you toward references
+anchored in what an element <em>is for</em> rather than where it sits.</p>
+<p>A role-based locator can resolve afresh on each action. That helps when a page replaces a button with a new copy. It also sharpens the question. Two buttons can have the same role and name while deleting different files. What evidence, at the moment the program acts, connects the button it found to the choice someone made?</p>
+<hr />
+<h2>2. Two field reports</h2>
+<p>Two small programs. Same enemy. No shared code.</p>
+<h3>2.1 A feed filter — healing a class</h3>
+<p>Magnus designed the filter’s class based healing deliberately. It hides clickbait and slop on YouTube. To hide a video card it must first <em>find</em>
+one, which means knowing what tag a video card is — <code>YTD-RICH-ITEM-RENDERER</code> and
+nine siblings. YouTube renames these, and runs A/B buckets, so two users can see
+structurally different pages on the same day.</p>
+<p>A hardcoded baseline set of tag names is never modified at runtime. (Not all ten
+are cards; some are wrappers and shelves.) Corrections discovered at runtime are
+<em>unioned</em> on top. A health check, run once after the home page loads and after each
+in-app navigation (not on a timer, as an earlier draft said), looks for four
+must-exist structural elements; if any is missing it fires <code>[CRIT]</code> and triggers an
+anchor search.</p>
+<p>The anchor search is the good part. The tool keeps a log of the last five titles
+it successfully hid. On failure it searches the live DOM for those titles and walks
+<em>up</em> from each one found, looking for a <code>YTD-*</code> element whose parent has
+<code>id=&quot;contents&quot;</code>. Every tag that two or more beacons reach is committed and added to
+the active set.</p>
+<p>Note what the evidence is: <strong>the tool's own successful past behaviour.</strong> The
+beacons are a byproduct of working, and they renew themselves every session. An
+earlier draft said they are things the tool <em>knows</em> were real video cards. They
+are not. A beacon records whatever the finder returned, which can be a fallback
+element. Two log formats never match page text at all. Agreement is counted per
+title, not per element (§9).</p>
+<h3>2.2 An auto-clicker — healing an individual</h3>
+<p>The user points at a button; it clicks that button on an interval. A clicker that stores only screen coordinates can lose its target on scroll. Anchoring to
+the <em>element</em> is the product.</p>
+<p>So it fingerprints: CSS path, tag, <code>id</code>, <code>data-testid</code>, 60 characters of text, six
+class names, centre point in page coordinates. When the stored path stops
+resolving, candidates are scored across those facets — <code>id</code> worth 2, matching text
+1, <em>uniquely</em> matching text 3, half the classes 1, within 160px 1. Threshold 2.
+Ties refused. (That is the scorer as first ported, v0.5.1, and the version F1 and
+F4 were found in. The later version examined in §9 adds a link-path facet, gives classes no weight
+when they match nothing or too much, and requires a heal to rest on at least one
+identifying facet.)</p>
+<p>Note what the evidence is here: <strong>a snapshot taken once, when the user pointed.</strong>
+It does not renew. It decays.</p>
+<p>That asymmetry is the whole reason the second program needed machinery the first
+never has.</p>
+<h3>2.3 Three meanings of &quot;the thing I meant&quot;</h3>
+<p>The title's phrase does not mean the same thing across the systems in this paper,
+and an earlier draft let it slide between them.</p>
+<ul>
+<li>For the feed filter, the thing meant is a <strong>role</strong>: <em>a video card</em>, whichever
+element currently plays it. No individual is tracked.</li>
+<li>For the auto-clicker, it is a <strong>control the user pointed at</strong>. That still leaves a
+choice its documentation does not state (its identity is &quot;a fingerprint
+object&quot; in the clicker’s design notes): follow the control (this slot, this <code>id</code>), its
+<strong>action</strong> (whatever the button does), or the <strong>entity</strong> it acts on.</li>
+<li>For Healenium (§6), it is <strong>whatever the developer's locator resolves to</strong>. The
+locator is the identity, by contract.</li>
+</ul>
+<p>These are different identity contracts, and each makes different heals correct. A
+persistent <code>id</code> whose button now does something else is still the thing meant
+under the first auto-clicker reading, and no longer the thing meant under the
+second. No score can tell the program which promise the user thought it made. The contract has to say.</p>
+<hr />
+<h2>3. Two failures</h2>
+<p>The auto-clicker shipped two defects, both rated HIGH, both found in audit rather
+than in the field.</p>
+<p><strong>F1 — the silent retarget.</strong> The re-finder had a fast path: if the stored path
+still resolves to an element of the right tag, trust it. Swap a <em>different</em> button
+into that slot and the clicker retargets to it. No heal counted, no warning. It
+clicks the wrong thing with full confidence, indefinitely.</p>
+<p>One commit attempted to address both failure modes. The cumulative-drift check
+held in the chain tests (§9). The single-step repair narrowed the failure.
+Two paths remain: an impostor wearing the
+original's classes in the original's slot is accepted as <em>confirmation</em>, and a node
+the page reuses in place is never re-proven at all.</p>
+<p><strong>F4 — cumulative drift.</strong> Every successful heal overwrote the stored fingerprint
+with whatever was just found, so the next heal scored against the <em>previous heal</em>.
+In a drift chain, each accepted step can clear threshold 2 against its immediate predecessor. N steps
+later you are clicking something that shares nothing with what the user picked,
+and every individual decision met its local scoring rule. In one pre-fix test chain the clicker reached a bystander labelled <em>Reply</em>. It scored <strong>five against the previous acceptance and zero against the original</strong> (§9).</p>
+<p>F4 is the more general failure. <strong>A sequence of individually valid steps summing to
+an invalid result</strong> cannot be found by checking the steps. The error lives in the
+composition. That does not put it beyond testing: a test can drive a stateful
+healer through twenty successive repairs. What misses it is a suite that checks
+each repair against its immediate predecessor, because under F4 every such check
+passes. The test that catches it scores the <em>end</em> of a sequence against the
+<em>original</em> commitment. As a property: for any chain of surface mutations, each
+within threshold of the last, the healer either refuses at some step or ends on
+an element that still clears threshold against the fingerprint the user took.</p>
+<p><strong>The feed filter avoids both mechanisms through a deliberate choice. It heals a class and searches afresh for each item.</strong> It
+stores no pointer to an element: the container-finder walks the parent chain from
+scratch on every call and caches nothing, so there is no held identity to steal.
+Its corrections <em>union</em> rather than replace, so there is no drifted anchor to
+score against.</p>
+<p>Those are immunities to <strong>these two mechanisms</strong>, not to drift. Unioning is not
+safe in general: a bad tag, once committed, stays, and a run of bad commits can
+steadily broaden what gets classified as a card, and §9 now shows it happening
+with the real code. As §6.3 explains, a bad correction can persist after its
+initial announcement, and an ordinary user cannot remove it. What holds is narrower: F1 and F4, specifically, cannot occur in its
+finder, and tests confirm both. &quot;Caches nothing&quot; is true of the finder only; the
+content script keeps per-element state, and a recycled card can keep a verdict that
+belonged to its previous occupant.</p>
+<p>Two things are true at once, and v0.3 collapsed them into the wrong one. The
+immunities are <strong>downstream</strong> of that decision rather than separately specified —
+the design was for a class, and F1- and F4-immunity are what a stateless
+class-healer gets for free. And they remain <strong>contingent on it</strong>: add an element
+cache for performance and F1 is back tomorrow. But downstream of a decision is not
+the same as nobody's decision. What is actually true, and is the load-bearing fact
+for §4, is narrower and worse: <strong>neither immunity is written down in that project
+as a principle</strong> — not in the module, not in the ROADMAP, not in the doctrine that
+was later ported. The property was designed. The <em>reason it was safe</em> was never
+recorded in portable form.</p>
+<hr />
+<h2>4. What a concept port actually carries</h2>
+<p>The auto-clicker's own documentation is explicit that its self-healing was &quot;a
+CONCEPT port, not a code port&quot;: the original module being YouTube-specific, what
+transferred was doctrine. Three principles were written in the source comments and
+faithfully re-implemented in a different substrate. All three transferred. Both
+defects sit in what did not.</p>
+<blockquote>
+<p><strong>The written doctrine is the part someone deliberated over. The structural
+immunities are the part nobody wrote down as a principle — which is not the same
+as nobody having chosen them. A concept port carries the first and silently
+drops the second.</strong></p>
+</blockquote>
+<p>v0.3 phrased that second clause as &quot;the part that worked so well nobody noticed
+them.&quot; That is the comfortable version, and it is wrong here. The class-level
+model was a deliberate design decision; the immunity was chosen, not stumbled
+into. It still failed to port. That is the harder claim and the correct one:
+structural properties leak <strong>even when the choice was seen clearly at the time</strong>,
+because noticing a property and recording it as a transferable principle are two
+different acts, and only the second survives a change of substrate.</p>
+<p>So the mechanism still predicts where to look, but along a different axis than
+v0.3 claimed. In this port, what survived as written doctrine was what was <em>argued about</em> — the
+parts that cost a revert or a bad afternoon. What does not get written down is
+what was settled early and never contested again, and a decision can be entirely
+deliberate and never contested twice. &quot;Never in question&quot; is not &quot;not
+load-bearing&quot;; it is frequently the opposite. The assumption nobody had to defend
+a second time is exactly the one carrying the most weight, and exactly the one
+with no paper trail to port.</p>
+<p>The practical instruction, which is the most useful sentence here: <strong>before
+porting a technique, ask what the original implementation <em>cannot</em> do — not what it
+does.</strong> Then look for the design choice that rules each failure out. Decide what will play that part in the new program.</p>
+<p>§6 applies that instruction to the third system, and gets it wrong twice before
+reading the source.</p>
+<hr />
+<h2>5. Nine invariants</h2>
+<p>These are working rules drawn from the cases. Several remain unimplemented in the authors’ own tools. The citations identify the two borrowed rules.</p>
+<p><strong>At the point of repair:</strong></p>
+<ol>
+<li><strong>No rebinding without independent agreement at a threshold, ties refused.</strong> A
+guess that happens to be right is still a guess. Refusing to heal is a valid
+outcome.</li>
+<li><strong>Every heal is announced.</strong> A silent fallback is indistinguishable from correct
+operation, which makes it worse than a crash.</li>
+<li><strong>Proven corrections are committed and persisted.</strong> Heal once; start the next
+session healed rather than re-deriving the same drift forever.</li>
+<li><strong>Never heal an assertion.</strong> Heal element <em>discovery</em> only. A self-healing check
+is a check that cannot fail, which is worse than no check. <em>(Borrowed.)</em></li>
+</ol>
+<p><strong>Expensive:</strong></p>
+<ol start="5">
+<li><strong>The baseline is immutable, and corrections overlay it</strong> — or, in the form §6.1
+found, the baseline may be refreshed but only by an evidence source other than
+the healer's own output. Keep the original reference untouched, or restrict who
+may write it. Retry it when the current one fails outright, so a surface that
+flips back heals for free. Either form prevents healing-output feedback. Neither
+prevents identity drift on its own; the second holds only while the privileged
+writer stays trustworthy (§6.2).</li>
+<li><strong>If corrections replace rather than accumulate, carry a debt meter against the
+baseline.</strong> Score every heal against the <em>original</em>, never against the last
+heal, and stop at a floor. <em>(F4.)</em></li>
+<li><strong>A fast path is a privilege of a declared identity contract, never of
+structural coincidence.</strong> An <code>id</code> or test attribute is evidence that the
+surface's author meant to name something. It is not a promise that the named
+thing keeps its identity: a persistent button <code>id</code> can acquire a different
+action. So the shortcut is licensed by the contract (§2.3), not by the attribute.
+If what is meant is the control, a stable <code>id</code> may qualify. If what is meant is
+the action or the entity, the fast path must still check whatever the contract
+names. If the contract is missing, ask what the person wanted to follow. Where an irreversible action depends on the answer, the tool can decline. <em>(F1.)</em></li>
+<li><strong>A guard must use the same evidence standard as the thing it guards.</strong> In the
+F4 fix, the baseline check initially scored unique text lower than the re-finder
+did, making the guard stricter than the mechanism — which silently deleted a
+working feature instead of protecting it.</li>
+<li><strong>A rejected heal must be remembered as rejected.</strong> If a human overrules a heal,
+that candidate must be excluded from future proposals, or the system will offer
+it again forever. <em>(Borrowed from Healenium, which has this and neither system
+here does — see §6.3.)</em></li>
+</ol>
+<hr />
+<h2>6. Reading the source</h2>
+<h3>6.1 The correction</h3>
+<p>v0.1 of this paper argued that self-healing could not be shipped as a library,
+because only policy is portable while the evidence model is irreducible domain
+knowledge. That is wrong twice over. It is mechanism/policy separation, which is
+fifty years old; and <strong>the library exists.</strong> Healenium is an open-source
+self-healing locator library for Selenium and Appium, packaged for several
+languages. You wrap your driver in a
+<code>SelfHealingDriver</code>.</p>
+<p>v0.2 then argued that the shipped library has F4 — that it overwrites its own
+baseline with each heal. That draft relied on Healenium's documentation, which says it
+stores a successful locator &quot;as a baseline for the next test executions,&quot; and a
+competitor's comparison page, which stated flatly that it &quot;overwrites the original
+locator… loses track of the original.&quot;</p>
+<p><strong>The source changed our conclusion. Healenium had separated two kinds of evidence that our account had run together.</strong></p>
+<p>Follow the Java client’s single-element lookup at <code>c1e4f83d</code>. The developer’s locator resolves; the client then tries to save a path for the returned element. Saving can fail after finding succeeds. On a missing element the client enters the healing path. The reference for a later heal is the last path <strong>successfully saved from an original-locator match</strong>. <a href="https://github.com/healenium/healenium-web/blob/c1e4f83d8995c2928ea1e09e721a7ac9f421bd69/src/main/java/com/epam/healenium/processor/FindElementProcessor.java#L21-L32">Lookup</a> · <a href="https://github.com/healenium/healenium-web/blob/c1e4f83d8995c2928ea1e09e721a7ac9f421bd69/src/main/java/com/epam/healenium/SelfHealingEngine.java#L95-L112">Save</a></p>
+<p>On backend <code>41e2e411</code>, the key uses the developer’s locator and command, with the address included when configured. A report can update the selector’s class name. A migration can copy an existing path. The question that matters is where a <strong>new observation</strong> for the reference path comes from. In the flow we traced, a successful heal does not supply one. <a href="https://github.com/healenium/healenium-backend/blob/41e2e411babd7459265fe07efd68ef462bcdd257/src/main/java/com/epam/healenium/service/impl/SelectorServiceImpl.java">Selector service</a> · <a href="https://github.com/healenium/healenium-backend/blob/41e2e411babd7459265fe07efd68ef462bcdd257/src/main/java/com/epam/healenium/mapper/SelectorMapper.java">Mapper</a></p>
+<p>And it holds in a form neither system here had arrived at. Invariant 5 as stated
+above says keep the original value immutable. Healenium's arrangement is subtler and better: the stored value
+<em>does</em> get refreshed, but <strong>only one evidence source is permitted to write it</strong> —
+the original locator, resolving on its own merits. Immutability of the <em>value</em> is
+one way to prevent drift. Immutability of <em>who is allowed to update the value</em> is
+another, and it permits the reference to stay fresh without ever being written by
+its own healed output. That is the better formulation, and invariant 5 now states
+both.</p>
+<p>What it buys needs stating precisely, because §6.2 is about to take some of it
+back. A single privileged writer prevents <strong>healing-output feedback</strong>: a heal can
+never become the evidence for the next heal. It does not prevent identity drift in
+general. It keeps the reference fresh <em>provided the privileged writer is
+trustworthy</em>, and a privileged writer is not thereby a trustworthy one. That
+conditional carries the argument; it is not a footnote.</p>
+<h3>6.2 What the source does show</h3>
+<p>Reading it did surface something, and it is invariant 7, not 6.</p>
+<p><code>FindElementProcessor.execute()</code> calls <code>driver.findElement(context.getBy())</code>, and
+if that resolves, it accepts the element and <strong>attempts to refresh the stored path from the returned element</strong> — with no comparison against the stored path, no token check,
+nothing. Resolution alone is treated as proof of identity.</p>
+<p>This is the conditional in §6.1 failing. The privileged writer is the original
+locator, and nothing checks that it is still trustworthy. It is the fast path as a
+right of structural coincidence: the exact shape of F1.
+If a page reuses a slot — the same selector now matching a different element — a successful save silently moves the
+reference onto the impostor, and every subsequent heal
+starts from the impostor's position. F4 does not occur, but the <em>starting point</em>
+can be quietly moved, which reaches a similar place through a different door.</p>
+<p>Fairness rather than point-scoring, though. One can defend the design
+by saying the contract is <em>the locator is the identity</em>: if your selector resolves,
+that is what you asked for, and healing is only for when it does not. That is
+coherent. In §2.3's terms it is a declared contract, and under invariant 7 as now
+stated a contract is exactly what licenses a fast path. It is arguably the right
+contract for a test framework, where a selector matching the wrong thing is a test
+bug rather than a library bug. What the source supports is narrower and checkable: the fast path checks that the locator resolves. A developer who needs it to follow a particular document must supply that stronger check. Otherwise a successful save lets an ordinary lookup change what future repairs will trust.</p>
+<h3>6.3 What it has that neither system here does</h3>
+<p>Healenium records unsuccessful heals. For a given selector, <a href="https://github.com/healenium/healenium-backend/blob/41e2e411babd7459265fe07efd68ef462bcdd257/src/main/java/com/epam/healenium/service/impl/SelectorServiceImpl.java"><code>getReferenceElements</code></a> returns the unsuccessful locators alongside the reference paths. That record lets a later repair skip a candidate the system already knows was rejected.</p>
+<p>Neither system here has such a channel. A bad correction in the examined feed
+filter can persist after its initial announcement, and a user cannot remove it (a developer can export
+corrections and review them through a sync tool); the auto-clicker can stop itself on
+identity debt but cannot be told <em>&quot;not that one.&quot;</em> That is invariant 9, and it
+came from reading a third party's source.</p>
+<hr />
+<h2>7. What this is a special case of</h2>
+<p>The clicker gives several imperfect clues different weights. Fellegi and Sunter formalised a related question for record linkage: how much does an observed pattern of agreement tell us about whether two records identify the same entity? Our point weights are hand chosen. Their statistical theory explains why agreement on a rare feature can carry more information than agreement on a common one. <a href="https://doi.org/10.1080/01621459.1969.10501049">Fellegi and Sunter</a></p>
+<p>There is also a useful analogy in clustering. Link A to B and B to C, then take transitive closure: a single false link can merge records from different entities. Cluster repair studies what to do with such groups. Our clicker carries its last acceptance forward through time. In both cases the reader can ask which distant pair the program has accepted without ever comparing them directly. <a href="https://dbs.uni-leipzig.de/files/research/publications/2025-6/pdf/graph_metrics_driven_cluster_repair.pdf">Christen and colleagues</a></p>
+<hr />
+<h2>8. What the drafts demonstrate</h2>
+<p>The thesis in §4 is that a written account can carry every stated rule across a port and still lose the condition that made those rules work. This paper is now its own third
+data point, and the cleanest one.</p>
+<p>Healenium <strong>has</strong> invariant 5, in a more elegant form than either system here. Its
+documentation describes that arrangement ambiguously — &quot;saves a successful
+locator as a baseline for the next test executions&quot; — and the arrangement was
+read exactly backwards twice, in drafts of a document arguing that this is
+precisely what happens to structural properties. v0.4 called that &quot;two
+independent readers&quot;, a competitor and this paper. They were not independent:
+v0.2 cited the competitor's comparison as evidence. The case shows one misreading,
+possibly propagated, not two that corroborate each other.</p>
+<p>The single-writer rule is not in the docs I read, nor in the README. It is a
+consequence of <em>where a function is called from</em> — the success branch of one
+processor — and the reliable way to learn it is to read the call graph. It takes an afternoon. Two drafts of this paper were
+written on marketing copy instead.</p>
+<p>So the corrected instruction, which is the paper's actual deliverable:</p>
+<blockquote>
+<p><strong>Documentation alone does not establish an implementation invariant. To find out
+whether a self-healing system has invariant N, inspect the write paths for its
+reference. What you are looking for is not a feature; it is a constraint on which
+code path is allowed to write the reference.</strong></p>
+</blockquote>
+<hr />
+<h2>9. What the tests showed</h2>
+<p>The first fixed-case suite reported 28 of 28 on the repaired clicker, with 12 failures before the repair. The later 29-case suite reported 29 of 29 on the repaired revision and 16 of 29 on the pre-fix revision. The feed-filter harness reported 31 of 31 on its historical configuration. The chain tests below measure a separate outcome.</p>
+<p>In the later study, each configuration faced 300 chains per seed across six seeds. We recorded <strong>0</strong> below-original-threshold clicks in the repaired configuration (<code>217c238</code>), <strong>611</strong> before the fix (<code>f12c7dd</code>, 92–110 per seed), and <strong>659</strong> with the repaired code’s stopping floor disabled (94–120 per seed). Only the last run differs from the repaired code by the stopping floor alone. Those are counts of clicks. They are neither percentages nor counts of failed chains.</p>
+<p>Remembering the starting fingerprint helped only when the clicker also enforced the stopping floor. The generator broke the stored path at each step. The zero result for the repaired revision therefore leaves the same-slot and reused-node questions open. The test measures the implemented score; only the user can say what should count as the same document.</p>
+<p>The feed-filter case is easiest to feel in <a href="index.html#room-02">The Recycled Row</a>. The same node can survive while its occupant changes.</p>
+<p><strong>Failures and what blocked them in the September fixtures:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>System</th>
+<th>Blocked by</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1: different element swapped into the slot</td>
+<td>auto-clicker</td>
+<td>7, with 1 and 2</td>
+<td>blocked (pre-fix: fails)</td>
+</tr>
+<tr>
+<td>F1: impostor with the original's classes, same slot</td>
+<td>auto-clicker</td>
+<td>nothing</td>
+<td><strong>open</strong>; accepted as confirmation, since 7 is scoped to heals</td>
+</tr>
+<tr>
+<td>F1: page reuses the node in place (new text, new class)</td>
+<td>auto-clicker</td>
+<td>nothing</td>
+<td><strong>open</strong>; a cached element is re-proven only if it leaves the page; the planned periodic re-score was never built</td>
+</tr>
+<tr>
+<td>F4: chain of individually valid heals</td>
+<td>auto-clicker</td>
+<td>5 and 6; 8 decides one step</td>
+<td>blocked (pre-fix: fails)</td>
+</tr>
+<tr>
+<td>F1 and F4</td>
+<td>feed filter</td>
+<td>structure: stateless finder, union model</td>
+<td>cannot occur, confirmed</td>
+</tr>
+<tr>
+<td>Wrong tag committed, persists, broadens what is hidden</td>
+<td>feed filter</td>
+<td>nothing in 1–9 as implemented</td>
+<td><strong>open</strong>, reproduced</td>
+</tr>
+<tr>
+<td>Two beacons inside one element counted as two agreeing</td>
+<td>feed filter</td>
+<td>1 (independence)</td>
+<td>not enforced</td>
+</tr>
+<tr>
+<td>Two tags both reach threshold, both committed</td>
+<td>feed filter</td>
+<td>1 (ties refused)</td>
+<td>not enforced</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The broadening case, in the feed filter.</strong> In a page variant where the per-card
+wrapper is missing, two logged titles walk up to their shelf, so the shelf's tag is
+committed. On that page the commit changes nothing visible. On a later, normal page
+the health check passes, so nothing re-examines the stored tag. There, one clickbait
+tile of a type the baseline does not list hides its whole shelf, along with three
+clean tiles. There is no warning. In a separate synthetic case a second bad commit widens the unit hidden for a
+single title from a fragment of a card to the entire feed. The trigger variant is
+synthetic, but it is not exotic, and the harness labels which parts are hypothetical.</p>
+<p>What the table says about §5. Some invariants block failures in running code, and
+removing one makes the failure reappear: that is the best evidence here. Some are
+stated but scoped too narrowly to cover their own failure. Invariant 7 guards heals
+and not confirmations, and both open F1 paths get in through that gap. And one
+failure, broadening, is blocked by nothing on the list as written. It suggests a
+tenth candidate, not adopted here: <strong>a correction is scoped to the evidence that
+justified it.</strong> A tag committed because a variant appeared should be re-proven, or
+retired, on a page where that variant is absent. Invariant 9 would let a human
+remove it. In this implementation a later healthy page gives the system no reason to revisit the stored tag.</p>
+<p>So the first pass of v0.5 was right to call the list &quot;a list with reasons.&quot; It is
+now a list with partial results. Invariants 1 and 7 are under-enforced in their
+authors' own code, the feed filter has no rejection channel and its union model needs a different check on broadening, and one failure mode
+sits outside the list.</p>
+<hr />
+<h2>10. What would show this wrong</h2>
+<p><strong>Version drift on the Healenium claims.</strong> §6 identifies the two revisions it examines. If <code>saveElements</code> is ever called from the healing path, or a future
+release lets a heal write <code>node_path</code>, §6.1 becomes false for that version. Claims
+about a moving artifact rot exactly like the references this paper is about, which
+is either fitting or a warning.</p>
+<p><strong>The fast-path claim may be contract, not defect.</strong> If Healenium's maintainers
+state that selector resolution is definitionally identity for their use case, then
+§6.2 describes a deliberate boundary rather than a missing invariant, and my
+framing is the overreach.</p>
+<p><strong>The invariants may be over-fitted.</strong> Nine invariants from three systems, two of
+them the authors' own, with the ninth added the same night by reading the third. A fourth
+implementation that follows all nine and drifts anyway means the list is
+incomplete; one that violates several at no cost means it is inflated.</p>
+<p><strong>The invariants are claimed, and only partly demonstrated.</strong> §9 shows which
+failures some of them block in two implementations. A fourth implementation, or a
+failure no invariant blocks, is still the test of the list. The broadening case in
+§9 is already one such failure.</p>
+<p><strong>The transfer problem may be solved by types.</strong> If someone builds the skeleton
+such that an immutable baseline and a single-writer rule are structurally
+unavoidable for any caller, then structural invariants <em>do</em> travel — as structure
+rather than as sentences. That looks right, and is closer to a research programme
+than a refutation.</p>
+<hr />
+<h2>11. Close</h2>
+<p>Each system here holds a reference into a world being rewritten by someone who does
+not know it exists, and each must decide, repeatedly, whether what it is now
+pointing at is what it was originally pointing at.</p>
+<p>Say what you mean by &quot;the same thing&quot; before you need to know. Keep an unmodified
+copy of what you meant, or else let only one evidence source update it, and keep
+asking whether that source still deserves the privilege. Require more than one kind of evidence before changing your mind. Refuse
+to choose when the evidence ties. Never let a shortcut stand in for a reason. Never
+heal the thing whose job is to notice breakage. Remember what you were told was
+wrong. Measure how far you have come from where you started, and say the number out
+loud. Stop when you can no longer honestly claim to be pointing at the same thing.</p>
+<p>Which is the whole discipline, stated once:</p>
+<p><strong>A system that heals must be able to say how much it has healed — or healing
+becomes indistinguishable from becoming something else.</strong></p>
+<p>Saying the number is necessary, not sufficient. A debt meter measures distance
+from the original. Whether that distance is acceptable is a different question,
+and only the identity contract can answer it.</p>
+<p>The same is true of a paper. This one healed twice in its first night, and both
+times the correction came from going and looking at the thing itself. v0.5 is the
+other kind of correction: an outside reader measuring the paper's claims against
+its own examples.</p>
+<hr />
+<h2>How the essay changed</h2>
+<p><strong>v0.5, 2026-09-17.</strong> Three claims have now been retracted, and the drafts are
+kept because a paper about references that rot should carry its own. v0.5
+retracts nothing new. It narrows five claims whose wording outran their examples,
+following a review of v0.4 by Sophie (listed at the end of this note).</p>
+<ul>
+<li><em>v0.1:</em> the technique cannot be shipped as a library. The library exists (§6.1).</li>
+<li><em>v0.2:</em> the shipped library carries the drift defect. Its source says otherwise
+(§6.1).</li>
+<li><em>v0.3:</em> the feed filter's immunity to both defects was undesigned — &quot;nobody
+designed either immunity&quot;, &quot;luck it never had to understand&quot;. That was wrong,
+and correcting it strengthened the paper's central claim rather than weakening
+it: the model was chosen deliberately, so the immunity was seen at the time and
+<em>still</em> failed to port (§3, §4).</li>
+</ul>
+<p>In the original revision note the authors traced the first two errors to reliance on descriptions of the implementation.
+The third came from the opposite direction — reading a property off finished code
+and inferring that nothing upstream had decided it.</p>
+<p><em>v0.5 narrowings:</em> a privileged writer is not a trustworthy one (§6.1); the feed
+filter is immune to two mechanisms, not to drift (§3); an explicit identifier is
+evidence of intent, not a promise of identity, and needs a stated contract
+(§2.3, invariant 7); composition <em>can</em> be tested, and the test that catches F4 is
+named (§3); and the documentation claim in §8 rested on readers who were not
+independent, so it is restated at the strength the case supports.</p>
+<p><em>v0.5, same day, second pass:</em> the review proposed turning F1 and F4 into executable
+tests. That was done (§9), and the tests corrected the paper again, this time
+against its authors' own code. F1 is narrowed in the auto-clicker, not fixed. The
+feed filter's union model broadens, which §3 had only conceded in words. §2.1 and
+§2.2 described earlier versions of both programs. A draft is still not an artifact.</p>
+<p><em>v0.5 revisions follow a review of v0.4 by Sophie (September 2026), who read the
+reasoning and not the repositories, and proposed the executable tests reported in §9. Every narrowing above is hers in substance.
+Any over-correction is ours. Source claims in §6 are read from <code>healenium/healenium-web</code> and
+<code>healenium/healenium-backend</code> at the client and backend commits linked in §6. §7 draws on <a href="https://arxiv.org/pdf/2008.04443">(Almost) All of Entity
+Resolution</a> (Binette &amp; Steorts), <a href="https://link.springer.com/article/10.1007/s10844-021-00676-3">the role of
+transitive closure in dirty entity
+resolution</a>, and the
+<a href="https://dl.acm.org/doi/10.1145/3735511">cluster repair</a> line. Invariant 4 is from
+<a href="https://github.com/VadimToptunov/self-healing-locators">a practitioner's guide to self-healing
+locators</a>. The
+<a href="https://blog.nashtechglobal.com/healx-vs-healenium-the-better-self-healing-automation-tool/">competitor comparison</a>
+that supplied v0.2's false claim is cited so the error is traceable, not as
+support.</em></p>
+<p class="museum-credit"><small>Magnus helped.</small></p>
+<p><a href="index.html#room-06">Return to The Twins</a></p></article></main>
+<footer><a href="LICENSE">Museum licenses</a></footer></body></html>
