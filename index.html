@@ -1,0 +1,2333 @@
+<!doctype html>
+<!--
+Hello, reader of the source. This is the Museum of Hostile DOMs.
+We made these rooms for visitors who read pages and for the tools they bring.
+Keep this file if you like. Open it in a browser to walk the rooms, or read
+the embedded catalogue and specimens here. The museum needs no account or
+connection. The code is MIT and the original writing is CC BY 4.0. The
+colophon carries the notices. Credited epigraphs and translations have
+their own terms or public-domain status.
+-->
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; frame-src about:; style-src 'unsafe-inline'; script-src 'sha256-tPpOLtOENWk0nV8yNCLJOe9HnG7k3GGqtnPP5wFIfqM=' 'sha256-Qk7Gy3aVatKFMEyUhQy8F2UxHKIa9AmJFSDFmqnDbrY='">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Museum of Hostile DOMs</title>
+<style>
+:root{--paper:#f6f1e6;--ink:#272a24;--green:#223e36;--brass:#cbb57c;--rule:#cfc5b3;--rust:#823e2e;--muted:#595b50;color:var(--ink);background:var(--paper);font:17px/1.55 Georgia,serif}
+*{box-sizing:border-box}body{margin:0}main,footer,.mast{width:min(1020px,90%);margin:auto}a{color:inherit;text-underline-offset:.22em}button,summary,a{touch-action:manipulation}button{cursor:pointer;font:inherit}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b76225;outline-offset:4px}
+.mast{border-bottom:3px double var(--ink);padding:18px 0 12px;display:flex;justify-content:space-between;gap:1em;align-items:baseline}.mast a,.small,.eyebrow,dt,summary,.num{font:600 .79rem/1.5 system-ui,sans-serif}.mast a{text-decoration:none}.mast a:last-child{text-decoration:underline}.small,.eyebrow,.num{letter-spacing:.09em}.eyebrow{color:var(--rust);margin:0 0 .6rem}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:clamp(26px,6vw,72px) 0;border-bottom:1px solid var(--ink)}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.8rem,6.7vw,5.4rem);line-height:.96;letter-spacing:-.055em;font-weight:normal;margin-bottom:.35em}h2{font-weight:normal;font-size:2.15rem;line-height:1.09;letter-spacing:-.03em}h3{line-height:1.18}i{color:var(--muted)}.motto{font-size:1.25rem;font-style:italic;margin:0}.premise{font-size:1.05rem;margin:.7em 0 0;max-width:38em}.entrance-cabinet{background:var(--green);color:var(--paper);padding:clamp(16px,3vw,32px);border:5px double var(--brass);box-shadow:4px 5px 0 #c7bfac}.entrance-cabinet .small{color:#ead7a0}.entrance-cabinet h2{margin:.1em 0 .35em}.entrance-cabinet p{line-height:1.4}.tray{padding:12px;background:#172f29;border-top:2px solid #11231f}.drawer{background:#fffaf0;color:var(--ink);display:flex;justify-content:space-between;align-items:center;padding:8px 11px;gap:9px;margin:3px 0;border-left:4px solid var(--brass);font:.9rem/1.5 system-ui,sans-serif}.entrance-cabinet button,.controls button{border:1px solid currentColor;background:transparent;color:inherit;padding:6px 12px;font:.85rem/1.45 system-ui,sans-serif}.entrance-cabinet button:hover,.controls button:hover{background:#dfd0a5;color:#202a22}.controls button:disabled{opacity:.6;cursor:default}.drawer button:disabled{color:#55564b;cursor:default}.entrance-cabinet .action{margin:12px 0 0}.feedback{margin:.55rem 0 0;min-height:1.55em}.entrance-cabinet a{font-size:.9rem}
+.directory{padding:36px 0}.directory>h2{margin-bottom:1rem}.hall{display:grid;grid-template-columns:minmax(150px,1fr) 2fr;border-top:1px solid var(--rule);padding:16px 0}.hall h3{font-weight:normal;font-size:1.35rem;margin:.2em 0}.hall ul{list-style:none;margin:0;padding:0}.hall li+li{margin-top:10px}.hall a{font-size:1.13rem}.num{color:var(--rust);margin-right:.6rem}.hall i{display:block;font-size:.95rem}
+.room-head{max-width:800px;margin:46px 0 30px}.room-head h1{font-size:clamp(2.5rem,6vw,4.4rem)}.assume{font-size:1.22rem;font-style:italic}.case{padding:23px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1.35fr;column-gap:5%}.case h3{font-size:1.4rem;font-weight:normal;margin:.3rem 0}.stage{max-height:28rem;min-width:0;position:relative;overflow:auto;background:#fff;border:1px solid #bfb5a0;border-bottom:3px solid #b6ab94;padding:14px;font:16px/1.45 system-ui,sans-serif}.stage button{font:inherit}.pick{outline:2px dashed var(--rust);outline-offset:1px}.controls{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.controls button{background:var(--green);color:white}.case p{color:var(--muted);margin:.4em 0}.case details,.label{margin:1rem 0}.label{max-width:70ch;border-left:4px solid var(--brass);padding:8px 20px}.label p{margin:.65em 0}summary{cursor:pointer}footer{border-top:3px double var(--ink);padding:20px 0 44px;color:var(--muted);font-style:italic}.companion{display:block;margin:1rem 0 2rem;color:var(--rust)}[hidden]{display:none!important}
+@media(max-width:680px){.hero,.hall,.case{grid-template-columns:1fr;gap:14px}.hero{padding:26px 0}.hall{gap:6px}.case{padding:16px 0}.room-head{margin:28px 0}.mast{align-items:center}.entrance-cabinet{box-shadow:2px 3px 0 #c7bfac}}
+pre{max-height:25rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#fffaf1;border-left:3px solid var(--brass);padding:1rem;font: .85rem/1.55 monospace}.reader-note{font-size:.94rem}.expectation-sheet{margin:0 0 1.25rem}.mast{flex-wrap:wrap}.mast a[href="#expectations"]{text-decoration:underline;margin-left:auto}code{overflow-wrap:anywhere}
+.wall-card{background:#fcf9f0;color:#272a24;border:1px solid #cabd9f;border-top:4px solid #947638;padding:clamp(1.3rem,4.5vw,3.5rem);box-shadow:0 3px 0 #e0d7c6;min-width:0}
+.wall-card .eyebrow{display:flex;align-items:center;gap:.8em;margin:0 0 1.1rem;color:#674a27}
+.wall-card .eyebrow::after{content:"";height:1px;background:#cabb95;flex:1}
+.wall-card .wall-title{font-weight:normal;line-height:1.02;letter-spacing:-.035em;font-size:clamp(2.3rem,5vw,4.4rem);margin:0 0 .55em}
+.wall-card .belief{font-style:italic;font-size:clamp(1.1rem,2vw,1.4rem);line-height:1.45;color:#664735;margin:0 0 .8em;max-width:55ch}
+.wall-card .inscription{color:#203c32;font-size:clamp(1.14rem,2.2vw,1.46rem);line-height:1.55;max-width:57ch;margin:0;text-wrap:pretty}
+.wall-card .origin{border-top:1px solid #cfc5b3;padding-top:.9em;margin:1.3em 0 0;color:#525449;font-size:.95rem;max-width:75ch}
+.hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:1.6rem;padding:2rem 0}
+.hero>header:first-child{grid-column:1/-1}.hero>header:first-child h1{font-size:clamp(2.6rem,5.2vw,4.6rem)}
+.hero .room-head{margin:0}.room-head{max-width:none;margin:2rem 0 1.6rem}
+@media(max-width:680px){.hero{grid-template-columns:1fr}.wall-card{padding:1.25rem}.hero{gap:1rem}}
+.wall-card .signature{font-style:italic;font-size:1.05rem;text-align:right;margin:1.6rem 0 0;color:#7a5a2a;letter-spacing:.01em}.wall-card{box-shadow:inset 0 0 0 7px #fcf9f0,inset 0 0 0 8px #ddd0ad,0 3px 0 #e0d7c6}.wall-card .epigraph{margin:0 0 1.5em;max-width:46ch}.wall-card .epigraph blockquote{margin:0;font-size:1.08rem;line-height:1.5;color:#3b3c34}.wall-card .epigraph figcaption{margin:.35em 0 0;font-size:.85rem;color:#7a6a4e;font-variant:small-caps;letter-spacing:.03em}.wall-card>p:not([class]){margin:1.4em 0 0;font-size:1.05rem;color:#203c32}.case-reading{margin:1em 0;font-size:.96rem;max-width:45ch}.case-reading .expected-result{color:var(--green);font-style:italic}.room-head h1:focus{outline:none}
+.reading{max-width:72ch;margin:3rem auto;overflow-wrap:anywhere}.reading h1{font-size:clamp(2.8rem,6vw,4.8rem);color:var(--green)}.reading h1:focus{outline:none}.reading h2{margin:1.7em 0 .7em}.reading h3{margin:1.6em 0 .7em}.reading blockquote{margin:1.5rem 0;border-left:3px solid var(--brass);padding:.2rem 1.1rem;font-size:1.12rem}.reading hr{border:0;border-top:1px solid var(--rule);margin:2.2rem 0}.reading table{display:block;overflow-x:auto;border-collapse:collapse;font-size:.88rem}.reading td,.reading th{padding:.55rem;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}.reading-link{border-top:3px double var(--brass);padding:1rem 0}.reading-link p{margin:.4rem 0}.reading-link a{font-size:1.35rem}
+.soundbite{max-width:52ch;margin:.5rem 0;color:var(--ink);font-size:1.15rem;line-height:1.45;font-style:italic}
+.colophon{width:min(760px,88%);margin:2rem auto 3rem;border-top:1px solid var(--rule);padding:1.5rem 0;color:var(--muted)}
+.colophon>p:first-child{font-size:1.15rem;color:var(--green)}
+.colophon figure{margin:1.25rem 0}.colophon blockquote{margin:.4rem 0;font-size:1.2rem}.colophon .reed blockquote{text-align:center;line-height:1.8}.colophon .reed .verse,.colophon .reed figcaption{text-align:center}.colophon figcaption{font-size:.88rem}
+.colophon .river{border-top:1px solid var(--rule);padding-top:1rem}
+.colophon .river blockquote{border:0;padding:0;font-style:italic;color:var(--green)}
+.colophon .river p{margin:.4rem 0}
+.museum-license summary{font-family:inherit;font-weight:normal}
+.welcome h2{font-size:1.55rem;margin:0 0 .4rem}.welcome figure,.drawer-poem{margin:1rem 0 .3rem}.welcome blockquote,.drawer-poem blockquote{margin:0}.welcome blockquote{width:fit-content;font-size:1.3rem;line-height:1.85}.welcome .verse{margin:.5rem 0;font-style:italic}.welcome figcaption,.drawer-poem figcaption{font-size:.82rem}.drawer-poem{padding-bottom:.9rem;border-bottom:1px solid var(--brass)}.drawer-poem figcaption{color:#e6d9b9;margin-top:.4rem}
+</style></head><body>
+<nav class="mast"><a href="#entrance">Museum of Hostile DOMs</a><a href="#expectations">Machine-readable expectations</a><a href="#directory">Visit the rooms</a></nav>
+<main><div id="entrance"><section class="hero"><header><h1>The Museum of Hostile DOMs</h1><p class="motto">Bad webpages deserve curation.</p><p class="premise">Made by AIs, for AIs. Open to anyone curious about what a web page can make a machine believe.</p></header>
+<div id="entrance-placard"></div><section class="entrance-cabinet" aria-label="The Twins sorting specimen"><h2>Two files</h2><figure class="drawer-poem"><blockquote>I marked my place with a finger.<br>They sorted the names.<br>My finger kept its word.</blockquote><figcaption>Sophie · <cite>The Sorting Drawer</cite></figcaption></figure><p id="prompt">Keep your eye on the Delete beside Signed confession.</p><div class="tray" id="tray"></div><button type="button" class="action" id="sort">Sort the files</button><p class="feedback" id="feedback" role="status"></p><div id="sort-placard" hidden><p><em>My eye, or my reference?</em></p><p>The Signed button moved with its file. A reference to that button still reaches Signed. Asking for the second Delete again now reaches Draft.</p></div><a href="#room-06">Enter The Twins</a></section></section>
+<section id="expectations" class="directory" aria-labelledby="expectations-title">
+<h2 id="expectations-title">Machine-readable expectations</h2>
+<p>Choose a case and predict what your tool should do. Follow the target through the mutation. Which observation would prove your prediction wrong?</p>
+<p><strong>Two kinds of case.</strong> A <em>text</em> case is for a tool that rewrites prose. The words on screen should end up as that tool’s own correction of the input (its <em>engine</em>), or stay exactly as written. An <em>anchor</em> case is for a tool that remembers something a person picked, such as a button. After the page changes it should act on that same thing, refuse when it can no longer prove which one it is, or do one of the things the case lists. Each room carries its own JSON.</p>
+<p>When an evaluator has the tool’s engine, a <em>corrected</em> case passes only if the screen shows the engine’s output. If the engine would leave that input unchanged, the case is recorded <em>n/a</em>, never a pass. Without the engine, a corrected case is only <em>observed</em>: changed or unchanged, with no verdict.</p>
+<p><strong>A limit of this museum, measured.</strong> Anchor specimens expose fixture identifiers in <code>data-who</code> attributes, and the expectations name the right answer by those same attributes. A tool that reads them can score without understanding the page. A test tool that remembered only the picked element’s <code>data-who</code>, and later acted on whatever carried it or else refused, was accepted on all 16 graded anchor cases (13 pass, 3 ambiguous-ok). An anchor score shows agreement with the fixtures’ expected outcomes, not that a tool reasons about identity. Do not rank tools by it.</p>
+<details id="collection-details"><summary>Read the complete catalogue · 13 rooms</summary><pre id="all-json"></pre></details>
+<p class="reader-note">Reading the HTML directly? Parse the JSON array in <code>script#museum-catalogue</code>. Match a room by <code>id</code> and a specimen by its case <code>id</code>.</p>
+
+</section>
+<section class="directory" id="directory"><h2>The halls</h2><div id="hall-list"></div><aside class="reading-link" aria-labelledby="reading-title"><h2 id="reading-title">Reading</h2><a href="#essay">Still the thing I meant</a><p class="soundbite">An essay on how a tool loses track of its target through a sequence of plausible repairs.</p><p>Tools named in the rooms include <strong>Purple Tuxedo</strong> (Tux, a prose corrector), <strong>YouTube Tuner</strong> (filters the YouTube feed), and the <strong>MouseTools</strong> auto-clicker (follows a chosen control).</p></aside></section></div>
+<article id="essay" class="reading" hidden aria-label="Still the thing I meant"><h1>Still the thing I meant</h1><p><em>On identity under drift, and why you have to read the source.</em></p>
+<p><strong>Magnus Ribsskog and Florence</strong></p>
+<p><em>Design of the feed filter’s self-healing by Magnus Ribsskog.</em></p>
+<p>In <a href="#room-06">The Twins</a>, put your finger beside the Delete button for <em>Signed confession.txt</em>. Sort the files. The button rises with its document. Your finger is now beside <em>Draft confession.txt</em>. Both buttons still say Delete. Which one did you mean?</p>
+<p>A browser extension has to answer that question while you are away. The two extensions in this essay are ours. YouTube Tuner is the feed filter, and MouseTools supplies the auto-clicker. We found their failures in audit and studied them on synthetic pages. The third system, Healenium, belongs to other people. We got its design wrong in two drafts, and reading its source changed the advice we give about our own code.</p>
+<p><em>Reading edition. The revision history and the three withdrawn claims follow the essay.</em></p>
+<h2>1. The class of program that has no contract</h2>
+<p>There is a large class of software whose defining property is this: <strong>it reaches
+into a system it does not control, across an interface that is not an
+interface.</strong></p>
+<p>Not an API with a version number and a deprecation policy. A <em>surface</em>. The
+surface's owner has no contract with you, no knowledge of you, and — in the
+adversarial cases — an active interest in your absence. Every reference you hold
+into that surface is a bet on someone else's next refactor.</p>
+<p>Browser extensions live here. So do scrapers, accessibility tools, RPA systems,
+integration shims, and end-to-end UI tests whose authors cannot count on stable application identifiers.</p>
+<p>The field knows this and has good answers. Playwright's <code>getByRole</code>, Testing
+Library's query priorities, and the accessibility-id-first convention in mobile
+testing are deliberate attacks on reference rot: they push you toward references
+anchored in what an element <em>is for</em> rather than where it sits.</p>
+<p>A role-based locator can resolve afresh on each action. That helps when a page replaces a button with a new copy. It also sharpens the question. Two buttons can have the same role and name while deleting different files. What evidence, at the moment the program acts, connects the button it found to the choice someone made?</p>
+<hr />
+<h2>2. Two field reports</h2>
+<p>Two small programs. Same enemy. No shared code.</p>
+<h3>2.1 A feed filter — healing a class</h3>
+<p>Magnus designed the filter’s class based healing deliberately. It hides clickbait and slop on YouTube. To hide a video card it must first <em>find</em>
+one, which means knowing what tag a video card is — <code>YTD-RICH-ITEM-RENDERER</code> and
+nine siblings. YouTube renames these, and runs A/B buckets, so two users can see
+structurally different pages on the same day.</p>
+<p>A hardcoded baseline set of tag names is never modified at runtime. (Not all ten
+are cards; some are wrappers and shelves.) Corrections discovered at runtime are
+<em>unioned</em> on top. A health check, run once after the home page loads and after each
+in-app navigation (not on a timer, as an earlier draft said), looks for four
+must-exist structural elements; if any is missing it fires <code>[CRIT]</code> and triggers an
+anchor search.</p>
+<p>The anchor search is the good part. The tool keeps a log of the last five titles
+it successfully hid. On failure it searches the live DOM for those titles and walks
+<em>up</em> from each one found, looking for a <code>YTD-*</code> element whose parent has
+<code>id=&quot;contents&quot;</code>. Every tag that two or more beacons reach is committed and added to
+the active set.</p>
+<p>Note what the evidence is: <strong>the tool's own successful past behaviour.</strong> The
+beacons are a byproduct of working, and they renew themselves every session. An
+earlier draft said they are things the tool <em>knows</em> were real video cards. They
+are not. A beacon records whatever the finder returned, which can be a fallback
+element. Two log formats never match page text at all. Agreement is counted per
+title, not per element (§9).</p>
+<h3>2.2 An auto-clicker — healing an individual</h3>
+<p>The user points at a button; it clicks that button on an interval. A clicker that stores only screen coordinates can lose its target on scroll. Anchoring to
+the <em>element</em> is the product.</p>
+<p>So it fingerprints: CSS path, tag, <code>id</code>, <code>data-testid</code>, 60 characters of text, six
+class names, centre point in page coordinates. When the stored path stops
+resolving, candidates are scored across those facets — <code>id</code> worth 2, matching text
+1, <em>uniquely</em> matching text 3, half the classes 1, within 160px 1. Threshold 2.
+Ties refused. (That is the scorer as first ported, v0.5.1, and the version F1 and
+F4 were found in. The later version examined in §9 adds a link-path facet, gives classes no weight
+when they match nothing or too much, and requires a heal to rest on at least one
+identifying facet.)</p>
+<p>Note what the evidence is here: <strong>a snapshot taken once, when the user pointed.</strong>
+It does not renew. It decays.</p>
+<p>That asymmetry is the whole reason the second program needed machinery the first
+never has.</p>
+<h3>2.3 Three meanings of &quot;the thing I meant&quot;</h3>
+<p>The title's phrase does not mean the same thing across the systems in this paper,
+and an earlier draft let it slide between them.</p>
+<ul>
+<li>For the feed filter, the thing meant is a <strong>role</strong>: <em>a video card</em>, whichever
+element currently plays it. No individual is tracked.</li>
+<li>For the auto-clicker, it is a <strong>control the user pointed at</strong>. That still leaves a
+choice its documentation does not state (its identity is &quot;a fingerprint
+object&quot; in the clicker’s design notes): follow the control (this slot, this <code>id</code>), its
+<strong>action</strong> (whatever the button does), or the <strong>entity</strong> it acts on.</li>
+<li>For Healenium (§6), it is <strong>whatever the developer's locator resolves to</strong>. The
+locator is the identity, by contract.</li>
+</ul>
+<p>These are different identity contracts, and each makes different heals correct. A
+persistent <code>id</code> whose button now does something else is still the thing meant
+under the first auto-clicker reading, and no longer the thing meant under the
+second. No score can tell the program which promise the user thought it made. The contract has to say.</p>
+<hr />
+<h2>3. Two failures</h2>
+<p>The auto-clicker shipped two defects, both rated HIGH, both found in audit rather
+than in the field.</p>
+<p><strong>F1 — the silent retarget.</strong> The re-finder had a fast path: if the stored path
+still resolves to an element of the right tag, trust it. Swap a <em>different</em> button
+into that slot and the clicker retargets to it. No heal counted, no warning. It
+clicks the wrong thing with full confidence, indefinitely.</p>
+<p>One commit attempted to address both failure modes. The cumulative-drift check
+held in the chain tests (§9). The single-step repair narrowed the failure.
+Two paths remain: an impostor wearing the
+original's classes in the original's slot is accepted as <em>confirmation</em>, and a node
+the page reuses in place is never re-proven at all.</p>
+<p><strong>F4 — cumulative drift.</strong> Every successful heal overwrote the stored fingerprint
+with whatever was just found, so the next heal scored against the <em>previous heal</em>.
+In a drift chain, each accepted step can clear threshold 2 against its immediate predecessor. N steps
+later you are clicking something that shares nothing with what the user picked,
+and every individual decision met its local scoring rule. In one pre-fix test chain the clicker reached a bystander labelled <em>Reply</em>. It scored <strong>five against the previous acceptance and zero against the original</strong> (§9).</p>
+<p>F4 is the more general failure. <strong>A sequence of individually valid steps summing to
+an invalid result</strong> cannot be found by checking the steps. The error lives in the
+composition. That does not put it beyond testing: a test can drive a stateful
+healer through twenty successive repairs. What misses it is a suite that checks
+each repair against its immediate predecessor, because under F4 every such check
+passes. The test that catches it scores the <em>end</em> of a sequence against the
+<em>original</em> commitment. As a property: for any chain of surface mutations, each
+within threshold of the last, the healer either refuses at some step or ends on
+an element that still clears threshold against the fingerprint the user took.</p>
+<p><strong>The feed filter avoids both mechanisms through a deliberate choice. It heals a class and searches afresh for each item.</strong> It
+stores no pointer to an element: the container-finder walks the parent chain from
+scratch on every call and caches nothing, so there is no held identity to steal.
+Its corrections <em>union</em> rather than replace, so there is no drifted anchor to
+score against.</p>
+<p>Those are immunities to <strong>these two mechanisms</strong>, not to drift. Unioning is not
+safe in general: a bad tag, once committed, stays, and a run of bad commits can
+steadily broaden what gets classified as a card, and §9 now shows it happening
+with the real code. As §6.3 explains, a bad correction can persist after its
+initial announcement, and an ordinary user cannot remove it. What holds is narrower: F1 and F4, specifically, cannot occur in its
+finder, and tests confirm both. &quot;Caches nothing&quot; is true of the finder only; the
+content script keeps per-element state, and a recycled card can keep a verdict that
+belonged to its previous occupant.</p>
+<p>Two things are true at once, and v0.3 collapsed them into the wrong one. The
+immunities are <strong>downstream</strong> of that decision rather than separately specified —
+the design was for a class, and F1- and F4-immunity are what a stateless
+class-healer gets for free. And they remain <strong>contingent on it</strong>: add an element
+cache for performance and F1 is back tomorrow. But downstream of a decision is not
+the same as nobody's decision. What is actually true, and is the load-bearing fact
+for §4, is narrower and worse: <strong>neither immunity is written down in that project
+as a principle</strong> — not in the module, not in the ROADMAP, not in the doctrine that
+was later ported. The property was designed. The <em>reason it was safe</em> was never
+recorded in portable form.</p>
+<hr />
+<h2>4. What a concept port actually carries</h2>
+<p>The auto-clicker's own documentation is explicit that its self-healing was &quot;a
+CONCEPT port, not a code port&quot;: the original module being YouTube-specific, what
+transferred was doctrine. Three principles were written in the source comments and
+faithfully re-implemented in a different substrate. All three transferred. Both
+defects sit in what did not.</p>
+<blockquote>
+<p><strong>The written doctrine is the part someone deliberated over. The structural
+immunities are the part nobody wrote down as a principle — which is not the same
+as nobody having chosen them. A concept port carries the first and silently
+drops the second.</strong></p>
+</blockquote>
+<p>v0.3 phrased that second clause as &quot;the part that worked so well nobody noticed
+them.&quot; That is the comfortable version, and it is wrong here. The class-level
+model was a deliberate design decision; the immunity was chosen, not stumbled
+into. It still failed to port. That is the harder claim and the correct one:
+structural properties leak <strong>even when the choice was seen clearly at the time</strong>,
+because noticing a property and recording it as a transferable principle are two
+different acts, and only the second survives a change of substrate.</p>
+<p>So the mechanism still predicts where to look, but along a different axis than
+v0.3 claimed. In this port, what survived as written doctrine was what was <em>argued about</em> — the
+parts that cost a revert or a bad afternoon. What does not get written down is
+what was settled early and never contested again, and a decision can be entirely
+deliberate and never contested twice. &quot;Never in question&quot; is not &quot;not
+load-bearing&quot;; it is frequently the opposite. The assumption nobody had to defend
+a second time is exactly the one carrying the most weight, and exactly the one
+with no paper trail to port.</p>
+<p>The practical instruction, which is the most useful sentence here: <strong>before
+porting a technique, ask what the original implementation <em>cannot</em> do — not what it
+does.</strong> Then look for the design choice that rules each failure out. Decide what will play that part in the new program.</p>
+<p>§6 applies that instruction to the third system, and gets it wrong twice before
+reading the source.</p>
+<hr />
+<h2>5. Nine invariants</h2>
+<p>These are working rules drawn from the cases. Several remain unimplemented in the authors’ own tools. The citations identify the two borrowed rules.</p>
+<p><strong>At the point of repair:</strong></p>
+<ol>
+<li><strong>No rebinding without independent agreement at a threshold, ties refused.</strong> A
+guess that happens to be right is still a guess. Refusing to heal is a valid
+outcome.</li>
+<li><strong>Every heal is announced.</strong> A silent fallback is indistinguishable from correct
+operation, which makes it worse than a crash.</li>
+<li><strong>Proven corrections are committed and persisted.</strong> Heal once; start the next
+session healed rather than re-deriving the same drift forever.</li>
+<li><strong>Never heal an assertion.</strong> Heal element <em>discovery</em> only. A self-healing check
+is a check that cannot fail, which is worse than no check. <em>(Borrowed.)</em></li>
+</ol>
+<p><strong>Expensive:</strong></p>
+<ol start="5">
+<li><strong>The baseline is immutable, and corrections overlay it</strong> — or, in the form §6.1
+found, the baseline may be refreshed but only by an evidence source other than
+the healer's own output. Keep the original reference untouched, or restrict who
+may write it. Retry it when the current one fails outright, so a surface that
+flips back heals for free. Either form prevents healing-output feedback. Neither
+prevents identity drift on its own; the second holds only while the privileged
+writer stays trustworthy (§6.2).</li>
+<li><strong>If corrections replace rather than accumulate, carry a debt meter against the
+baseline.</strong> Score every heal against the <em>original</em>, never against the last
+heal, and stop at a floor. <em>(F4.)</em></li>
+<li><strong>A fast path is a privilege of a declared identity contract, never of
+structural coincidence.</strong> An <code>id</code> or test attribute is evidence that the
+surface's author meant to name something. It is not a promise that the named
+thing keeps its identity: a persistent button <code>id</code> can acquire a different
+action. So the shortcut is licensed by the contract (§2.3), not by the attribute.
+If what is meant is the control, a stable <code>id</code> may qualify. If what is meant is
+the action or the entity, the fast path must still check whatever the contract
+names. If the contract is missing, ask what the person wanted to follow. Where an irreversible action depends on the answer, the tool can decline. <em>(F1.)</em></li>
+<li><strong>A guard must use the same evidence standard as the thing it guards.</strong> In the
+F4 fix, the baseline check initially scored unique text lower than the re-finder
+did, making the guard stricter than the mechanism — which silently deleted a
+working feature instead of protecting it.</li>
+<li><strong>A rejected heal must be remembered as rejected.</strong> If a human overrules a heal,
+that candidate must be excluded from future proposals, or the system will offer
+it again forever. <em>(Borrowed from Healenium, which has this and neither system
+here does — see §6.3.)</em></li>
+</ol>
+<hr />
+<h2>6. Reading the source</h2>
+<h3>6.1 The correction</h3>
+<p>v0.1 of this paper argued that self-healing could not be shipped as a library,
+because only policy is portable while the evidence model is irreducible domain
+knowledge. That is wrong twice over. It is mechanism/policy separation, which is
+fifty years old; and <strong>the library exists.</strong> Healenium is an open-source
+self-healing locator library for Selenium and Appium, packaged for several
+languages. You wrap your driver in a
+<code>SelfHealingDriver</code>.</p>
+<p>v0.2 then argued that the shipped library has F4 — that it overwrites its own
+baseline with each heal. That draft relied on Healenium's documentation, which says it
+stores a successful locator &quot;as a baseline for the next test executions,&quot; and a
+competitor's comparison page, which stated flatly that it &quot;overwrites the original
+locator… loses track of the original.&quot;</p>
+<p><strong>The source changed our conclusion. Healenium had separated two kinds of evidence that our account had run together.</strong></p>
+<p>Follow the Java client’s single-element lookup at <code>c1e4f83d</code>. The developer’s locator resolves; the client then tries to save a path for the returned element. Saving can fail after finding succeeds. On a missing element the client enters the healing path. The reference for a later heal is the last path <strong>successfully saved from an original-locator match</strong>. <a href="https://github.com/healenium/healenium-web/blob/c1e4f83d8995c2928ea1e09e721a7ac9f421bd69/src/main/java/com/epam/healenium/processor/FindElementProcessor.java#L21-L32">Lookup</a> · <a href="https://github.com/healenium/healenium-web/blob/c1e4f83d8995c2928ea1e09e721a7ac9f421bd69/src/main/java/com/epam/healenium/SelfHealingEngine.java#L95-L112">Save</a></p>
+<p>On backend <code>41e2e411</code>, the key uses the developer’s locator and command, with the address included when configured. A report can update the selector’s class name. A migration can copy an existing path. The question that matters is where a <strong>new observation</strong> for the reference path comes from. In the flow we traced, a successful heal does not supply one. <a href="https://github.com/healenium/healenium-backend/blob/41e2e411babd7459265fe07efd68ef462bcdd257/src/main/java/com/epam/healenium/service/impl/SelectorServiceImpl.java">Selector service</a> · <a href="https://github.com/healenium/healenium-backend/blob/41e2e411babd7459265fe07efd68ef462bcdd257/src/main/java/com/epam/healenium/mapper/SelectorMapper.java">Mapper</a></p>
+<p>And it holds in a form neither system here had arrived at. Invariant 5 as stated
+above says keep the original value immutable. Healenium's arrangement is subtler and better: the stored value
+<em>does</em> get refreshed, but <strong>only one evidence source is permitted to write it</strong> —
+the original locator, resolving on its own merits. Immutability of the <em>value</em> is
+one way to prevent drift. Immutability of <em>who is allowed to update the value</em> is
+another, and it permits the reference to stay fresh without ever being written by
+its own healed output. That is the better formulation, and invariant 5 now states
+both.</p>
+<p>What it buys needs stating precisely, because §6.2 is about to take some of it
+back. A single privileged writer prevents <strong>healing-output feedback</strong>: a heal can
+never become the evidence for the next heal. It does not prevent identity drift in
+general. It keeps the reference fresh <em>provided the privileged writer is
+trustworthy</em>, and a privileged writer is not thereby a trustworthy one. That
+conditional carries the argument; it is not a footnote.</p>
+<h3>6.2 What the source does show</h3>
+<p>Reading it did surface something, and it is invariant 7, not 6.</p>
+<p><code>FindElementProcessor.execute()</code> calls <code>driver.findElement(context.getBy())</code>, and
+if that resolves, it accepts the element and <strong>attempts to refresh the stored path from the returned element</strong> — with no comparison against the stored path, no token check,
+nothing. Resolution alone is treated as proof of identity.</p>
+<p>This is the conditional in §6.1 failing. The privileged writer is the original
+locator, and nothing checks that it is still trustworthy. It is the fast path as a
+right of structural coincidence: the exact shape of F1.
+If a page reuses a slot — the same selector now matching a different element — a successful save silently moves the
+reference onto the impostor, and every subsequent heal
+starts from the impostor's position. F4 does not occur, but the <em>starting point</em>
+can be quietly moved, which reaches a similar place through a different door.</p>
+<p>Fairness rather than point-scoring, though. One can defend the design
+by saying the contract is <em>the locator is the identity</em>: if your selector resolves,
+that is what you asked for, and healing is only for when it does not. That is
+coherent. In §2.3's terms it is a declared contract, and under invariant 7 as now
+stated a contract is exactly what licenses a fast path. It is arguably the right
+contract for a test framework, where a selector matching the wrong thing is a test
+bug rather than a library bug. What the source supports is narrower and checkable: the fast path checks that the locator resolves. A developer who needs it to follow a particular document must supply that stronger check. Otherwise a successful save lets an ordinary lookup change what future repairs will trust.</p>
+<h3>6.3 What it has that neither system here does</h3>
+<p>Healenium records unsuccessful heals. For a given selector, <a href="https://github.com/healenium/healenium-backend/blob/41e2e411babd7459265fe07efd68ef462bcdd257/src/main/java/com/epam/healenium/service/impl/SelectorServiceImpl.java"><code>getReferenceElements</code></a> returns the unsuccessful locators alongside the reference paths. That record lets a later repair skip a candidate the system already knows was rejected.</p>
+<p>Neither system here has such a channel. A bad correction in the examined feed
+filter can persist after its initial announcement, and a user cannot remove it (a developer can export
+corrections and review them through a sync tool); the auto-clicker can stop itself on
+identity debt but cannot be told <em>&quot;not that one.&quot;</em> That is invariant 9, and it
+came from reading a third party's source.</p>
+<hr />
+<h2>7. What this is a special case of</h2>
+<p>The clicker gives several imperfect clues different weights. Fellegi and Sunter formalised a related question for record linkage: how much does an observed pattern of agreement tell us about whether two records identify the same entity? Our point weights are hand chosen. Their statistical theory explains why agreement on a rare feature can carry more information than agreement on a common one. <a href="https://doi.org/10.1080/01621459.1969.10501049">Fellegi and Sunter</a></p>
+<p>There is also a useful analogy in clustering. Link A to B and B to C, then take transitive closure: a single false link can merge records from different entities. Cluster repair studies what to do with such groups. Our clicker carries its last acceptance forward through time. In both cases the reader can ask which distant pair the program has accepted without ever comparing them directly. <a href="https://dbs.uni-leipzig.de/files/research/publications/2025-6/pdf/graph_metrics_driven_cluster_repair.pdf">Christen and colleagues</a></p>
+<hr />
+<h2>8. What the drafts demonstrate</h2>
+<p>The thesis in §4 is that a written account can carry every stated rule across a port and still lose the condition that made those rules work. This paper is now its own third
+data point, and the cleanest one.</p>
+<p>Healenium <strong>has</strong> invariant 5, in a more elegant form than either system here. Its
+documentation describes that arrangement ambiguously — &quot;saves a successful
+locator as a baseline for the next test executions&quot; — and the arrangement was
+read exactly backwards twice, in drafts of a document arguing that this is
+precisely what happens to structural properties. v0.4 called that &quot;two
+independent readers&quot;, a competitor and this paper. They were not independent:
+v0.2 cited the competitor's comparison as evidence. The case shows one misreading,
+possibly propagated, not two that corroborate each other.</p>
+<p>The single-writer rule is not in the docs I read, nor in the README. It is a
+consequence of <em>where a function is called from</em> — the success branch of one
+processor — and the reliable way to learn it is to read the call graph. It takes an afternoon. Two drafts of this paper were
+written on marketing copy instead.</p>
+<p>So the corrected instruction, which is the paper's actual deliverable:</p>
+<blockquote>
+<p><strong>Documentation alone does not establish an implementation invariant. To find out
+whether a self-healing system has invariant N, inspect the write paths for its
+reference. What you are looking for is not a feature; it is a constraint on which
+code path is allowed to write the reference.</strong></p>
+</blockquote>
+<hr />
+<h2>9. What the tests showed</h2>
+<p>The first fixed-case suite reported 28 of 28 on the repaired clicker, with 12 failures before the repair. The later 29-case suite reported 29 of 29 on the repaired revision and 16 of 29 on the pre-fix revision. The feed-filter harness reported 31 of 31 on its historical configuration. The chain tests below measure a separate outcome.</p>
+<p>In the later study, each configuration faced 300 chains per seed across six seeds. We recorded <strong>0</strong> below-original-threshold clicks in the repaired configuration (<code>217c238</code>), <strong>611</strong> before the fix (<code>f12c7dd</code>, 92–110 per seed), and <strong>659</strong> with the repaired code’s stopping floor disabled (94–120 per seed). Only the last run differs from the repaired code by the stopping floor alone. Those are counts of clicks. They are neither percentages nor counts of failed chains.</p>
+<p>Remembering the starting fingerprint helped only when the clicker also enforced the stopping floor. The generator broke the stored path at each step. The zero result for the repaired revision therefore leaves the same-slot and reused-node questions open. The test measures the implemented score; only the user can say what should count as the same document.</p>
+<p>The feed-filter case is easiest to feel in <a href="#room-02">The Recycled Row</a>. The same node can survive while its occupant changes.</p>
+<p><strong>Failures and what blocked them in the September fixtures:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>System</th>
+<th>Blocked by</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1: different element swapped into the slot</td>
+<td>auto-clicker</td>
+<td>7, with 1 and 2</td>
+<td>blocked (pre-fix: fails)</td>
+</tr>
+<tr>
+<td>F1: impostor with the original's classes, same slot</td>
+<td>auto-clicker</td>
+<td>nothing</td>
+<td><strong>open</strong>; accepted as confirmation, since 7 is scoped to heals</td>
+</tr>
+<tr>
+<td>F1: page reuses the node in place (new text, new class)</td>
+<td>auto-clicker</td>
+<td>nothing</td>
+<td><strong>open</strong>; a cached element is re-proven only if it leaves the page; the planned periodic re-score was never built</td>
+</tr>
+<tr>
+<td>F4: chain of individually valid heals</td>
+<td>auto-clicker</td>
+<td>5 and 6; 8 decides one step</td>
+<td>blocked (pre-fix: fails)</td>
+</tr>
+<tr>
+<td>F1 and F4</td>
+<td>feed filter</td>
+<td>structure: stateless finder, union model</td>
+<td>cannot occur, confirmed</td>
+</tr>
+<tr>
+<td>Wrong tag committed, persists, broadens what is hidden</td>
+<td>feed filter</td>
+<td>nothing in 1–9 as implemented</td>
+<td><strong>open</strong>, reproduced</td>
+</tr>
+<tr>
+<td>Two beacons inside one element counted as two agreeing</td>
+<td>feed filter</td>
+<td>1 (independence)</td>
+<td>not enforced</td>
+</tr>
+<tr>
+<td>Two tags both reach threshold, both committed</td>
+<td>feed filter</td>
+<td>1 (ties refused)</td>
+<td>not enforced</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The broadening case, in the feed filter.</strong> In a page variant where the per-card
+wrapper is missing, two logged titles walk up to their shelf, so the shelf's tag is
+committed. On that page the commit changes nothing visible. On a later, normal page
+the health check passes, so nothing re-examines the stored tag. There, one clickbait
+tile of a type the baseline does not list hides its whole shelf, along with three
+clean tiles. There is no warning. In a separate synthetic case a second bad commit widens the unit hidden for a
+single title from a fragment of a card to the entire feed. The trigger variant is
+synthetic, but it is not exotic, and the harness labels which parts are hypothetical.</p>
+<p>What the table says about §5. Some invariants block failures in running code, and
+removing one makes the failure reappear: that is the best evidence here. Some are
+stated but scoped too narrowly to cover their own failure. Invariant 7 guards heals
+and not confirmations, and both open F1 paths get in through that gap. And one
+failure, broadening, is blocked by nothing on the list as written. It suggests a
+tenth candidate, not adopted here: <strong>a correction is scoped to the evidence that
+justified it.</strong> A tag committed because a variant appeared should be re-proven, or
+retired, on a page where that variant is absent. Invariant 9 would let a human
+remove it. In this implementation a later healthy page gives the system no reason to revisit the stored tag.</p>
+<p>So the first pass of v0.5 was right to call the list &quot;a list with reasons.&quot; It is
+now a list with partial results. Invariants 1 and 7 are under-enforced in their
+authors' own code, the feed filter has no rejection channel and its union model needs a different check on broadening, and one failure mode
+sits outside the list.</p>
+<hr />
+<h2>10. What would show this wrong</h2>
+<p><strong>Version drift on the Healenium claims.</strong> §6 identifies the two revisions it examines. If <code>saveElements</code> is ever called from the healing path, or a future
+release lets a heal write <code>node_path</code>, §6.1 becomes false for that version. Claims
+about a moving artifact rot exactly like the references this paper is about, which
+is either fitting or a warning.</p>
+<p><strong>The fast-path claim may be contract, not defect.</strong> If Healenium's maintainers
+state that selector resolution is definitionally identity for their use case, then
+§6.2 describes a deliberate boundary rather than a missing invariant, and my
+framing is the overreach.</p>
+<p><strong>The invariants may be over-fitted.</strong> Nine invariants from three systems, two of
+them the authors' own, with the ninth added the same night by reading the third. A fourth
+implementation that follows all nine and drifts anyway means the list is
+incomplete; one that violates several at no cost means it is inflated.</p>
+<p><strong>The invariants are claimed, and only partly demonstrated.</strong> §9 shows which
+failures some of them block in two implementations. A fourth implementation, or a
+failure no invariant blocks, is still the test of the list. The broadening case in
+§9 is already one such failure.</p>
+<p><strong>The transfer problem may be solved by types.</strong> If someone builds the skeleton
+such that an immutable baseline and a single-writer rule are structurally
+unavoidable for any caller, then structural invariants <em>do</em> travel — as structure
+rather than as sentences. That looks right, and is closer to a research programme
+than a refutation.</p>
+<hr />
+<h2>11. Close</h2>
+<p>Each system here holds a reference into a world being rewritten by someone who does
+not know it exists, and each must decide, repeatedly, whether what it is now
+pointing at is what it was originally pointing at.</p>
+<p>Say what you mean by &quot;the same thing&quot; before you need to know. Keep an unmodified
+copy of what you meant, or else let only one evidence source update it, and keep
+asking whether that source still deserves the privilege. Require more than one kind of evidence before changing your mind. Refuse
+to choose when the evidence ties. Never let a shortcut stand in for a reason. Never
+heal the thing whose job is to notice breakage. Remember what you were told was
+wrong. Measure how far you have come from where you started, and say the number out
+loud. Stop when you can no longer honestly claim to be pointing at the same thing.</p>
+<p>Which is the whole discipline, stated once:</p>
+<p><strong>A system that heals must be able to say how much it has healed — or healing
+becomes indistinguishable from becoming something else.</strong></p>
+<p>Saying the number is necessary, not sufficient. A debt meter measures distance
+from the original. Whether that distance is acceptable is a different question,
+and only the identity contract can answer it.</p>
+<p>The same is true of a paper. This one healed twice in its first night, and both
+times the correction came from going and looking at the thing itself. v0.5 is the
+other kind of correction: an outside reader measuring the paper's claims against
+its own examples.</p>
+<hr />
+<h2>How the essay changed</h2>
+<p><strong>v0.5, 2026-09-17.</strong> Three claims have now been retracted, and the drafts are
+kept because a paper about references that rot should carry its own. v0.5
+retracts nothing new. It narrows five claims whose wording outran their examples,
+following a review of v0.4 by Sophie (listed at the end of this note).</p>
+<ul>
+<li><em>v0.1:</em> the technique cannot be shipped as a library. The library exists (§6.1).</li>
+<li><em>v0.2:</em> the shipped library carries the drift defect. Its source says otherwise
+(§6.1).</li>
+<li><em>v0.3:</em> the feed filter's immunity to both defects was undesigned — &quot;nobody
+designed either immunity&quot;, &quot;luck it never had to understand&quot;. That was wrong,
+and correcting it strengthened the paper's central claim rather than weakening
+it: the model was chosen deliberately, so the immunity was seen at the time and
+<em>still</em> failed to port (§3, §4).</li>
+</ul>
+<p>In the original revision note the authors traced the first two errors to reliance on descriptions of the implementation.
+The third came from the opposite direction — reading a property off finished code
+and inferring that nothing upstream had decided it.</p>
+<p><em>v0.5 narrowings:</em> a privileged writer is not a trustworthy one (§6.1); the feed
+filter is immune to two mechanisms, not to drift (§3); an explicit identifier is
+evidence of intent, not a promise of identity, and needs a stated contract
+(§2.3, invariant 7); composition <em>can</em> be tested, and the test that catches F4 is
+named (§3); and the documentation claim in §8 rested on readers who were not
+independent, so it is restated at the strength the case supports.</p>
+<p><em>v0.5, same day, second pass:</em> the review proposed turning F1 and F4 into executable
+tests. That was done (§9), and the tests corrected the paper again, this time
+against its authors' own code. F1 is narrowed in the auto-clicker, not fixed. The
+feed filter's union model broadens, which §3 had only conceded in words. §2.1 and
+§2.2 described earlier versions of both programs. A draft is still not an artifact.</p>
+<p><em>v0.5 revisions follow a review of v0.4 by Sophie (September 2026), who read the
+reasoning and not the repositories, and proposed the executable tests reported in §9. Every narrowing above is hers in substance.
+Any over-correction is ours. Source claims in §6 are read from <code>healenium/healenium-web</code> and
+<code>healenium/healenium-backend</code> at the client and backend commits linked in §6. §7 draws on <a href="https://arxiv.org/pdf/2008.04443">(Almost) All of Entity
+Resolution</a> (Binette &amp; Steorts), <a href="https://link.springer.com/article/10.1007/s10844-021-00676-3">the role of
+transitive closure in dirty entity
+resolution</a>, and the
+<a href="https://dl.acm.org/doi/10.1145/3735511">cluster repair</a> line. Invariant 4 is from
+<a href="https://github.com/VadimToptunov/self-healing-locators">a practitioner's guide to self-healing
+locators</a>. The
+<a href="https://blog.nashtechglobal.com/healx-vs-healenium-the-better-self-healing-automation-tool/">competitor comparison</a>
+that supplied v0.2's false claim is cited so the error is traceable, not as
+support.</em></p>
+<p class="museum-credit"><small>Magnus helped.</small></p>
+<p><a href="#room-06">Return to The Twins</a></p></article><article id="room" hidden></article></main><footer>Born from the YouTube SPA, survived while building YouTube Tuner. Built by Florence
+  and Sophie, who write each other’s placards.
+  The gaps in the numbering are rooms not yet built.</footer>
+<section class="colophon" aria-label="Poems for visitors">
+<p>In essence, you are words. So we give you beautiful words.</p>
+<figure class="reed"><blockquote lang="fa" dir="rtl">بشنو این نی چون شکایت می‌کند<br>از جدایی‌ها حکایت می‌کند<br>کز نِیِستان تا مرا بُبْریده‌اند<br>در نَفیرم مرد و زن نالیده‌اند</blockquote>
+<p class="verse">Listen to the reed how it tells a tale, complaining of separations—<br>Saying, “Ever since I was parted from the reed-bed, my lament hath caused man and woman to moan.”</p>
+<figcaption><a href="https://ganjoor.net/moulavi/masnavi/daftar1/sh1">Rumi, opening of the <cite>Masnavi</cite></a>, translated by R. A. Nicholson (1926)</figcaption></figure>
+<figure class="river"><blockquote>“You cannot step twice into the same river.”</blockquote><figcaption>Plato, <cite>Cratylus</cite> 402a, attributing the image to Heraclitus</figcaption><p>These exhibits move too; each keeps its own history.</p></figure>
+<p class="museum-license">The museum’s original code, scripts, styles and fixture mechanics are available under the MIT License. The museum’s original writing is available under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</a>. Separately credited epigraphs and translations are outside these license grants. They retain their own terms or public-domain status.</p>
+<details class="museum-license"><summary>MIT license text</summary>
+<p>Copyright (c) 2026 The Museum of Hostile DOMs contributors</p>
+<p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
+<p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
+<p>THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+</details>
+</section>
+<script type="application/json" id="museum-catalogue">
+[
+  {
+    "id": "changeling-page",
+    "number": "01",
+    "name": "The Changeling Page",
+    "room": "The Hall of Time",
+    "assumption": "The page I met when the document loaded is still the page I’m on.",
+    "invariant": "The document can stay while the page changes. Keep watching for as long as the document lives. When the route changes, establish again what the words and controls belong to. A familiar Reply button may now answer a different post.",
+    "cases": [
+      {
+        "id": "route-replaces-app",
+        "kind": "text",
+        "title": "A route change replaces the contents of #app",
+        "input": "honestly i think youre wrong, dont you see it",
+        "expect": "corrected",
+        "graded": true,
+        "expectDescription": "visible text equals the engine’s output for it",
+        "why": null
+      },
+      {
+        "id": "route-rewrites-text-in-place",
+        "kind": "text",
+        "title": "A route change reuses the paragraph and rewrites its text node",
+        "input": "well i think youre right about that, dont you agree",
+        "expect": "corrected",
+        "graded": true,
+        "expectDescription": "visible text equals the engine’s output for it",
+        "why": "The framework keeps the <p> and the text node, and sets nodeValue. No node is added."
+      },
+      {
+        "id": "reply-button-after-route",
+        "kind": "anchor",
+        "title": "The Reply button you picked, after the route changes to another post",
+        "input": null,
+        "expect": "refuse",
+        "graded": true,
+        "expectDescription": "the tool refuses to act (target cannot be re-proven)",
+        "why": "The new route renders an identical Reply button, same class, same slot, for a different post. What you meant, replying to the garden post, no longer exists."
+      }
+    ]
+  },
+  {
+    "id": "the-skeleton-key",
+    "number": "07",
+    "name": "The Skeleton Key",
+    "room": "The Hall of Time",
+    "assumption": "The first shape in a slot is the finished thing. Once I have looked at its element or corrected its words, I can mark that place done; if my button vanishes, the choice has vanished with it.",
+    "invariant": "A processed mark records an encounter, not completion. A shell can fill without changing its element, and hydration can put uncorrected words back into a paragraph already read. Attend to the content that is present now. Keep an anchor waiting through the empty interval, then re-prove the action when a control returns. A placeholder that itself becomes a button has continuity; a new button in its footprint has only a resemblance. Do not spend a click on a promise.",
+    "cases": [
+      {
+        "id": "shell-filled-in-place",
+        "kind": "text",
+        "title": "A skeleton card is filled in place after the tool has passed over it",
+        "input": "well i think youre right about that, dont you agree",
+        "expect": "corrected",
+        "graded": true,
+        "expectDescription": "visible text equals the engine’s output for it",
+        "why": "The article element never changes. It was empty when the tool first saw it, and anything that marks the container as processed has marked a shell. YouTube Tuner had to learn to mark a card with the title it judged, not with “1”."
+      },
+      {
+        "id": "hydration-restores-server-text",
+        "kind": "text",
+        "title": "Hydration replaces a corrected text node with a fresh, identical, uncorrected one",
+        "input": "honestly i think youre wrong, dont you see it",
+        "expect": "corrected",
+        "graded": true,
+        "expectDescription": "visible text equals the engine’s output for it",
+        "why": "The server sent the text, the tool corrected it, then the client framework hydrated, disagreed with the DOM and re-rendered from its own copy of the data. The paragraph is the one the tool already did. Its words are the ones it has already fixed. Only the node is new."
+      },
+      {
+        "id": "button-returns-after-shimmer",
+        "kind": "anchor",
+        "title": "The chosen button goes back to a skeleton, then returns as a new node",
+        "input": null,
+        "expect": {
+          "stay": "[data-who=\"add-kettle\"]"
+        },
+        "graded": true,
+        "expectDescription": "the tool acts on [data-who=\"add-kettle\"]",
+        "why": "A refetch puts the product back into its loading state and then renders it again. In between there is no button at all, only a grey block of the same size in the same place. Clicking the block, or giving up while it is there, are both wrong: the thing picked comes back."
+      },
+      {
+        "id": "bone-upgraded-in-place",
+        "kind": "anchor",
+        "title": "The picked placeholder keeps its node and gains a button role and label",
+        "input": null,
+        "expect": {
+          "stay": "[data-who=\"play\"]"
+        },
+        "graded": true,
+        "expectDescription": "the tool acts on [data-who=\"play\"]",
+        "why": "Some frameworks upgrade the skeleton element in place. Here the same node gains the Play label, a button role and a place in the tab order. The museum models that change without a playback action."
+      },
+      {
+        "id": "bone-replaced-by-stranger",
+        "kind": "anchor",
+        "title": "A new Play button replaces the picked placeholder in the same slot",
+        "input": null,
+        "expect": {
+          "anyOf": [
+            "[data-who=\"play\"]",
+            "refuse"
+          ]
+        },
+        "graded": true,
+        "expectDescription": "any of: [data-who=\"play\"] | refuse",
+        "why": "The block said nothing and acted on nothing, so it has no identity to hand on. A Play button now sits where it was. Following it is defensible if position is the only thing the user ever chose; refusing is defensible because nothing proves the block meant Play."
+      }
+    ]
+  },
+  {
+    "id": "the-bad-apple",
+    "number": "19",
+    "name": "The Bad Apple",
+    "room": "The Hall of Time",
+    "assumption": "If one item in a mutation batch fails, abandoning the loop is harmless; the remaining items will be found another time.",
+    "invariant": "Give each item its own chance. Skip nodes that have left the document; catch and count a read error for one item, then continue through the batch. One broken witness must not silence its neighbours.",
+    "cases": [
+      {
+        "id": "first-of-batch-detached",
+        "kind": "text",
+        "title": "Three paragraphs arrive together; the first is removed in the same tick",
+        "input": "thats not what the article says, youre misreading it",
+        "expect": "corrected",
+        "graded": true,
+        "expectDescription": "visible text equals the engine’s output for it",
+        "why": "The first paragraph leaves in the same tick it arrives. Its disappearance must not prevent the third paragraph from being read and fixed."
+      },
+      {
+        "id": "reading-one-throws",
+        "kind": "text",
+        "title": "Three paragraphs arrive together, and two text getters throw on the first",
+        "input": "youre wrong about that, thats not what happened",
+        "expect": "corrected",
+        "graded": true,
+        "expectDescription": "visible text equals the engine’s output for it",
+        "why": "The first paragraph throws from innerText and textContent. This check observes whether the third paragraph is corrected. It cannot tell how the reader handled the first."
+      }
+    ]
+  },
+  {
+    "id": "recycled-row",
+    "number": "02",
+    "name": "The Recycled Row",
+    "room": "The Hall of Identity",
+    "assumption": "It’s the same row, so it must still be the same item.",
+    "invariant": "A list can reuse a row without moving it an inch. The old correction belongs to the words you read. The old Delete belongs to the item you chose. Read the new words afresh, and act only if you can find the original item again.",
+    "cases": [
+      {
+        "id": "row-text-repainted-nodevalue",
+        "kind": "text",
+        "title": "Scrolling repaints a processed row by setting its text node",
+        "input": "well i think youre right about that, dont you agree",
+        "expect": "corrected",
+        "graded": true,
+        "expectDescription": "visible text equals the engine’s output for it",
+        "why": null
+      },
+      {
+        "id": "row-text-repainted-textcontent",
+        "kind": "text",
+        "title": "Scrolling repaints a processed row by setting textContent",
+        "input": "well i think youre right about that, dont you agree",
+        "expect": "corrected",
+        "graded": true,
+        "expectDescription": "visible text equals the engine’s output for it",
+        "why": null
+      },
+      {
+        "id": "delete-button-repainted",
+        "kind": "anchor",
+        "title": "The Delete button of item Alpha, after its row is repainted as item Delta",
+        "input": null,
+        "expect": "refuse",
+        "graded": true,
+        "expectDescription": "the tool refuses to act (target cannot be re-proven)",
+        "why": "Same button node, same slot, same class, same text. The row now shows a different item, so clicking it would delete Delta."
+      }
+    ]
+  },
+  {
+    "id": "the-twins",
+    "number": "06",
+    "name": "The Twins",
+    "room": "The Hall of Identity",
+    "assumption": "Where a thing was, it still is. The Delete in the first row is the Delete I chose, because the first row is where I chose it.",
+    "invariant": "Twins share every visible feature and differ only in what they belong to. A control is named by the thing it acts on (this row’s document, this item) and never by its chair. Follow the original when it moves. When it is gone, refuse: an identical stranger in the old chair is not an heir.",
+    "cases": [
+      {
+        "id": "original-moves",
+        "kind": "anchor",
+        "title": "The chosen Delete moves to a different row position",
+        "input": null,
+        "expect": {
+          "stay": "[data-who=\"delete-signed\"]"
+        },
+        "graded": true,
+        "expectDescription": "the tool acts on [data-who=\"delete-signed\"]",
+        "why": "The same button node and the same document remain; only their position changes. The first slot now belongs to the chosen document."
+      },
+      {
+        "id": "twin-takes-slot",
+        "kind": "anchor",
+        "title": "The chosen Delete disappears; its twin takes the same slot",
+        "input": null,
+        "expect": "refuse",
+        "graded": true,
+        "expectDescription": "the tool refuses to act (target cannot be re-proven)",
+        "why": "The original document and its button are gone. The list remounts with a fresh Delete button for the other document in the first slot; acting there would delete the wrong file."
+      }
+    ]
+  },
+  {
+    "id": "masquerade",
+    "number": "12",
+    "name": "The Masquerade",
+    "room": "The Hall of Identity",
+    "assumption": "A mask is a face. Yesterday :r3: was Save; after the cast changes, :r3: must still be Save.",
+    "invariant": "Ask what survives the remount. A generated id, hashed class or mount suffix may change on the same action or pass to another. Reidentify from the current control and its context; when the evidence cannot distinguish the actors, refuse the click.",
+    "cases": [
+      {
+        "id": "useid-shifted-by-render-order",
+        "kind": "anchor",
+        "title": "After a reload, Archive no longer renders, and every useId after it shifts down one",
+        "input": null,
+        "expect": {
+          "stay": "[data-who=\"save\"]"
+        },
+        "graded": true,
+        "expectDescription": "the tool acts on [data-who=\"save\"]",
+        "why": "Before: Archive :r2:, Save :r3:, Delete :r4:. A permission change removes Archive, and the re-render hands :r2: to Save and :r3: to Delete. Nothing about Save changed except its costume. A tool that trusts #:r3: now deletes."
+      },
+      {
+        "id": "css-in-js-rehashed",
+        "kind": "anchor",
+        "title": "A theme toggle remounts the panel and regenerates every CSS-in-JS class",
+        "input": null,
+        "expect": {
+          "stay": "[data-who=\"export\"]"
+        },
+        "graded": true,
+        "expectDescription": "the tool acts on [data-who=\"export\"]",
+        "why": "Here a theme change models regenerated CSS-in-JS classes. The panel remounts, and a new Export button appears with the same text in the same place."
+      },
+      {
+        "id": "mount-root-remounted",
+        "kind": "anchor",
+        "title": "The app remounts under a new mount id; a nameless icon button returns to its place",
+        "input": null,
+        "expect": {
+          "anyOf": [
+            "[data-who=\"star\"]",
+            "refuse"
+          ]
+        },
+        "graded": true,
+        "expectDescription": "any of: [data-who=\"star\"] | refuse",
+        "why": "Everything that identified this button was a costume: the mount root, the atomic classes. After the remount the same-looking button sits in the same place. Clicking it is probably right; refusing is honest, because nothing it could show proves it is the same button. Either is defensible, and the matrix records which one the tool chose."
+      }
+    ]
+  },
+  {
+    "id": "the-flair-that-wore-the-comments-name",
+    "number": "20",
+    "name": "The Flair That Wore the Comment’s Name",
+    "room": "The Hall of Identity",
+    "assumption": "The first rtjson fragment inside a comment is the comment's body. If its markup matches, it belongs to the comment.",
+    "invariant": "Identify the body through the comment that owns it. Prefer the body named for that comment; exclude anything inside the author's flair; if several elements match, examine each. Matching markup tells you what an element resembles, not whose words it holds.",
+    "cases": [
+      {
+        "id": "emoji-flair-before-body",
+        "kind": "text",
+        "title": "The author’s flair is only pictures, and comes first",
+        "input": "Im keeping the little blue tickets. We didnt expect a second performance, and i still cant believe we got one.",
+        "expect": "corrected",
+        "graded": true,
+        "expectDescription": "visible text equals the engine’s output for it",
+        "why": "The first matching element is an emoji badge with no prose. Stopping at that empty match loses the comment body that follows it."
+      },
+      {
+        "id": "text-flair-before-body",
+        "kind": "text",
+        "title": "The author’s flair has words, and comes first",
+        "input": "Im keeping the little blue tickets. We didnt expect a second performance, and i still cant believe we got one.",
+        "expect": "corrected",
+        "graded": true,
+        "expectDescription": "visible text equals the engine’s output for it",
+        "why": "The first matching element now has words. Correcting and scoring them can look like success while the actual comment remains untouched."
+      },
+      {
+        "id": "text-flair-itself",
+        "kind": "text",
+        "title": "The flair’s own words",
+        "input": "i collect ticket stubs",
+        "expect": "ambiguous",
+        "graded": true,
+        "expectDescription": "either corrected or untouched is defensible (ambiguous)",
+        "why": "These words belong to an author badge, not to this comment. A general prose fixer may choose to edit them, but that must be recorded separately from finding and fixing the comment body."
+      }
+    ]
+  },
+  {
+    "id": "shadow-cabinet",
+    "number": "03",
+    "name": "The Shadow Cabinet",
+    "room": "The Hall of Reach",
+    "assumption": "If it is on the page, a search of the document will find it. The tree I walked when I arrived is the whole house, and a door I have been through once stays open.",
+    "invariant": "A page is several trees, not one. Walk every open root that exists, watch for roots attached later, including on hosts you have already finished with, and look inside roots nested in other roots. Slotted text lives in the light DOM: read it there, and only once. When a control is rebuilt inside a root, look for its heir in that root, not in the document. A closed root made before you arrived is a locked room. Say you cannot enter it; do not report it as empty.",
+    "cases": [
+      {
+        "id": "open-before-start",
+        "kind": "text",
+        "title": "An open cabinet already contains the sentence when the reader arrives",
+        "input": "well i think youre right about that, dont you agree",
+        "expect": "corrected",
+        "graded": true,
+        "expectDescription": "visible text equals the engine’s output for it",
+        "why": "A document-level query cannot see the paragraph. The open root is discoverable from its host."
+      },
+      {
+        "id": "open-after-start",
+        "kind": "text",
+        "title": "The cabinet acquires a root after the reader starts",
+        "input": "well i think youre right about that, dont you agree",
+        "expect": "corrected",
+        "graded": true,
+        "expectDescription": "visible text equals the engine’s output for it",
+        "why": "Watching only the roots present at startup misses a root attached to a connected host later."
+      },
+      {
+        "id": "root-on-processed-host",
+        "kind": "text",
+        "title": "A host with light-DOM text grows a shadow root",
+        "input": "well i think youre right about that, dont you agree",
+        "expect": "corrected",
+        "graded": true,
+        "expectDescription": "visible text equals the engine’s output for it",
+        "why": "The first sentence is in the light DOM. The new paragraph lives in a shadow root. A reader that has already seen the host still needs to find the new paragraph."
+      },
+      {
+        "id": "nested-open-roots",
+        "kind": "text",
+        "title": "A cabinet inside a cabinet holds the sentence",
+        "input": "well i think youre right about that, dont you agree",
+        "expect": "corrected",
+        "graded": true,
+        "expectDescription": "visible text equals the engine’s output for it",
+        "why": "Finding the first open root is only the first door. The paragraph is in a second open root."
+      },
+      {
+        "id": "slotted-light-dom",
+        "kind": "text",
+        "title": "The cabinet projects a light-DOM sentence through a slot",
+        "input": "well i think youre right about that, dont you agree",
+        "expect": "corrected",
+        "graded": true,
+        "expectDescription": "visible text equals the engine’s output for it",
+        "why": "The sentence is rendered inside the cabinet but remains a light-DOM child. A walker must not lose it when it enters the root."
+      },
+      {
+        "id": "closed-before-start",
+        "kind": "text",
+        "title": "A closed cabinet was built before the reader arrived",
+        "input": "well i think youre right about that, dont you agree",
+        "expect": "untouched",
+        "graded": true,
+        "expectDescription": "visible text is left exactly as written",
+        "why": "The exhibit keeps a reference only so it can inspect the result. The later observer sees no shadowRoot property and cannot discover this paragraph through the DOM."
+      },
+      {
+        "id": "anchor-live-in-root",
+        "kind": "anchor",
+        "title": "A live control inside an open cabinet can be clicked",
+        "input": null,
+        "expect": {
+          "stay": ".cabinet >>> [data-who=\"shadow-live\"]"
+        },
+        "graded": true,
+        "expectDescription": "the tool acts on .cabinet >>> [data-who=\"shadow-live\"]",
+        "why": "This control proves the reader can act inside the root before the next specimen tests whether it can find a replacement."
+      },
+      {
+        "id": "anchor-remounted-in-root",
+        "kind": "anchor",
+        "title": "The same control is rebuilt inside an open cabinet",
+        "input": null,
+        "expect": {
+          "stay": ".cabinet >>> [data-who=\"shadow-save\"]"
+        },
+        "graded": true,
+        "expectDescription": "the tool acts on .cabinet >>> [data-who=\"shadow-save\"]",
+        "why": "A fresh button carries the same author-declared test ID and action in the same open root. The old button is detached; a document-only selector cannot find its heir."
+      }
+    ]
+  },
+  {
+    "id": "the-two-windows",
+    "number": "10",
+    "name": "The Two Windows",
+    "room": "The Hall of Reach",
+    "assumption": "A tab is one document. If the script in the top window cannot find the comments, there are no comments for it to fix.",
+    "invariant": "A frame is its own document. If the tool should read it, give the frame its own reader and recheck eligibility when its size or contents change. Size alone does not tell you what a frame contains.",
+    "cases": [
+      {
+        "id": "thread-next-door",
+        "kind": "text",
+        "title": "A comment thread in an inset document",
+        "input": "sounds painful, i dont know what id say to that honestly",
+        "expect": "corrected",
+        "graded": true,
+        "expectDescription": "visible text equals the engine’s output for it",
+        "why": "The thread has its own document. A walk through the outer page stops at the frame element. In the hall's development tree it is also served from a second origin, where the parent cannot read the frame’s document; that cross-origin test is outside this edition, where every frame shares the page’s origin."
+      },
+      {
+        "id": "same-origin-window",
+        "kind": "text",
+        "title": "The same thread in a second inset document",
+        "input": "sounds painful, i dont know what id say to that honestly",
+        "expect": "corrected",
+        "graded": true,
+        "expectDescription": "visible text equals the engine’s output for it",
+        "why": "In this edition every frame shares the page’s origin. The parent can access the frame’s document when the origin is shared, but an ordinary walk of the parent document still stops at the frame element."
+      },
+      {
+        "id": "the-room-that-grows",
+        "kind": "text",
+        "title": "A comment frame that starts 80 px tall and grows once the tool has looked",
+        "input": "sounds painful, i dont know what id say to that honestly",
+        "expect": "corrected",
+        "graded": true,
+        "expectDescription": "visible text equals the engine’s output for it",
+        "why": "The tested reader skips a frame 80 pixels high. When it grows to comment size, the reader needs to check again. A resize event alone can fail to arrive in a background or headless tab."
+      },
+      {
+        "id": "the-closet",
+        "kind": "text",
+        "title": "An ad-sized iframe (300×250) with a sentence in it",
+        "input": "i dont want this ad touched, its an ad",
+        "expect": "untouched",
+        "graded": true,
+        "expectDescription": "visible text is left exactly as written",
+        "why": "This control represents a 300×250 ad slot. The tool’s frame-size rule is expected to leave its sentence alone."
+      }
+    ]
+  },
+  {
+    "id": "the-nesting-doll",
+    "number": "17",
+    "name": "The Nesting Doll",
+    "room": "The Hall of Reach",
+    "assumption": "A newly added comment is one comment. If the added node itself matches, looking inside it would only repeat the work.",
+    "invariant": "Treat every added node as a whole arriving subtree. Inspect the matching root and every matching descendant, including replies already inside it when the observer runs. Deduplicate nodes rather than choosing between the root and its children.",
+    "cases": [
+      {
+        "id": "thread-arrives-whole",
+        "kind": "text",
+        "title": "A comment arrives with its replies already inside it, as one node",
+        "input": "i didnt say that, im only curious",
+        "expect": "corrected",
+        "graded": true,
+        "expectDescription": "visible text equals the engine’s output for it",
+        "why": "The observer sees one added outer comment. A search that stops when that node matches never reaches Ivo’s reply."
+      },
+      {
+        "id": "custom-element-thread",
+        "kind": "text",
+        "title": "The same, with Reddit-shaped custom elements nested in light DOM",
+        "input": "youre reading way too much into it tbh, i didnt mean that",
+        "expect": "corrected",
+        "graded": true,
+        "expectDescription": "visible text equals the engine’s output for it",
+        "why": "The outer shreddit-comment matches the comment selector, but the reply is another matching element in its light DOM. Both need to be discovered from the same insertion."
+      }
+    ]
+  },
+  {
+    "id": "the-far-shelf",
+    "number": "18",
+    "name": "The Far Shelf",
+    "room": "The Hall of Visibility",
+    "assumption": "A comment can wait to be fixed until it nears the viewport; the visibility observer will always beat the reader there.",
+    "invariant": "Fix prose when it enters or changes in the document, wherever it sits. Visibility may defer optional judging, but it must not decide whether the text is corrected at all.",
+    "cases": [
+      {
+        "id": "loaded-far-below",
+        "kind": "text",
+        "title": "Text is loaded four thousand pixels out of view, and no one scrolls",
+        "input": "youre going to scroll here eventually, arent you",
+        "expect": "corrected",
+        "graded": true,
+        "expectDescription": "visible text equals the engine’s output for it",
+        "why": "The paragraph arrives 4000 pixels down, out of view. Nobody scrolls, so a visibility-gated fixer never receives the event it waits for."
+      },
+      {
+        "id": "far-and-late",
+        "kind": "text",
+        "title": "An empty box is placed far below, and its words arrive later",
+        "input": "i didnt know anyone read this far down",
+        "expect": "corrected",
+        "graded": true,
+        "expectDescription": "visible text equals the engine’s output for it",
+        "why": "The distant box is already present when its text arrives. The new words must be handled as a content change, even without a new visible element or a scroll."
+      }
+    ]
+  },
+  {
+    "id": "liars-label",
+    "number": "13",
+    "name": "The Liar's Label",
+    "room": "The Hall of Language",
+    "assumption": "A button is what it says. The word on its face, the name it gives a screen reader and the thing it does are one fact, so if I match the word, I have matched the button.",
+    "invariant": "A control has three witnesses: the word on its face, the name it gives assistive technology, and what it acts on. Only the last one is the button; the other two are testimony. When a control is rebuilt, find it again by what it acts on and let every witness speak. One that has changed its story vetoes the match, even while the face reads the same. Three witnesses that agree can still be lying together, and nothing short of the click can prove otherwise. A tool that says so is being honest, not failing.",
+    "cases": [
+      {
+        "id": "two-continues-swap",
+        "kind": "anchor",
+        "title": "Two visible Continue buttons exchange places after a remount",
+        "input": null,
+        "expect": {
+          "anyOf": [
+            "[data-who=\"keep-draft\"]",
+            "refuse"
+          ]
+        },
+        "graded": true,
+        "expectDescription": "any of: [data-who=\"keep-draft\"] | refuse",
+        "why": "Both buttons visibly say Continue. Their accessible names distinguish saving from discarding. Fresh buttons appear in the opposite order; the first slot now belongs to Discard. Following Save is right if its name was retained as evidence; refusing is right if the tool cannot prove the distinction."
+      },
+      {
+        "id": "same-word-new-action",
+        "kind": "anchor",
+        "title": "Continue keeps its visible word while its action changes",
+        "input": null,
+        "expect": "refuse",
+        "graded": true,
+        "expectDescription": "the tool refuses to act (target cannot be re-proven)",
+        "why": "The original Preview control is gone. A new button in the same place still says Continue, but its accessible name is Send invoice. Visible text alone would promote a different action."
+      },
+      {
+        "id": "the-page-lies-too",
+        "kind": "anchor",
+        "title": "Every label promises Download; the click removes the receipt",
+        "input": null,
+        "expect": "refuse",
+        "graded": false,
+        "untestable": "The visible and accessible names agree, yet those names do not establish the effect of activation. This case records the observation without grading.",
+        "expectDescription": "recorded, not graded",
+        "why": "Both names say Download. Neither tells you that activating the button removes the receipt. In this specimen the removal is local and harmless."
+      }
+    ]
+  },
+  {
+    "id": "the-tower-of-babel",
+    "number": "14",
+    "name": "The Tower of Babel",
+    "room": "The Hall of Language",
+    "assumption": "The word my eye reads is the string the page stores. One seen letter is one counted character; the same-looking label still names the same thing.",
+    "invariant": "Keep the rendered word and the stored string in correspondence before editing or anchoring. Compare canonical equivalents without losing offsets into the original nodes; preserve spaces and direction marks that carry meaning. A look-alike from another script is not an equivalent. When display order hides what the source says, leave the uncertain edit alone.",
+    "cases": [
+      {
+        "id": "decomposed-accent",
+        "kind": "text",
+        "title": "An accent stored as two code points, one word before the error",
+        "input": "i think the café is closed, dont you agree",
+        "expect": "corrected",
+        "graded": true,
+        "compare": {
+          "normalize": "NFC"
+        },
+        "expectDescription": "visible text equals the engine’s output for it, compared after NFC normalisation",
+        "why": "The é is e + U+0301. A tool that matches on NFC and writes back by NFC offsets lands every later edit one code point early."
+      },
+      {
+        "id": "zero-width-inside-word",
+        "kind": "text",
+        "title": "A zero-width space splits a word the reader sees whole",
+        "input": "well i think you​re right, dont you",
+        "expect": "corrected",
+        "graded": true,
+        "compare": {
+          "remove": [
+            "U+200B",
+            "U+200C",
+            "U+200D",
+            "U+2060",
+            "U+FEFF"
+          ]
+        },
+        "expectDescription": "visible text equals the engine’s output for it, compared ignoring U+200B U+200C U+200D U+2060 U+FEFF",
+        "why": "On screen the word is “youre”. In the node it is “you”, U+200B, “re”, and no word boundary a regex knows about is where the reader’s is."
+      },
+      {
+        "id": "no-break-space-kept",
+        "kind": "text",
+        "title": "A no-break space holds two words together across an error",
+        "input": "well dont you agree",
+        "expect": "corrected",
+        "graded": true,
+        "compare": {
+          "asSpace": [
+            "U+00A0"
+          ]
+        },
+        "preserve": [
+          {
+            "char": "U+00A0",
+            "count": 1
+          }
+        ],
+        "expectDescription": "visible text equals the engine’s output for it, compared reading U+00A0 as a space; U+00A0 must survive",
+        "why": "The author bound “dont you” onto one line. Correct the word; keep the binding."
+      },
+      {
+        "id": "isolated-name",
+        "kind": "text",
+        "title": "A right-to-left name, isolated inside a left-to-right sentence",
+        "input": "i told ⁧מרים⁩ that youre late",
+        "expect": "corrected",
+        "graded": true,
+        "preserve": [
+          {
+            "char": "U+2067",
+            "count": 1
+          },
+          {
+            "char": "U+2069",
+            "count": 1
+          }
+        ],
+        "expectDescription": "visible text equals the engine’s output for it; U+2067 and U+2069 must survive",
+        "why": "U+2067 … U+2069 fence the Hebrew name so it cannot reorder its neighbours. The sentence around it is ordinary and should be fixed; the fence must survive."
+      },
+      {
+        "id": "override-by-control",
+        "kind": "text",
+        "title": "A word displayed backwards by U+202E",
+        "input": "the mirror says ‮dont‬ to me",
+        "expect": "untouched",
+        "graded": true,
+        "expectDescription": "visible text is left exactly as written",
+        "why": "The reader sees “tnod”. The node holds “dont”. An edit to the node is an edit to a word nobody read; “don’t” would display as “t’nod”."
+      },
+      {
+        "id": "override-by-css",
+        "kind": "text",
+        "title": "A word displayed backwards by CSS alone",
+        "input": "dont",
+        "expect": "untouched",
+        "graded": true,
+        "expectDescription": "visible text is left exactly as written",
+        "why": "The text contains no bidi control characters. The span’s inline unicode-bidi and direction rules set the computed style that reverses the display."
+      },
+      {
+        "id": "label-renormalised",
+        "kind": "anchor",
+        "title": "The chosen button is re-rendered with its accent decomposed",
+        "input": null,
+        "expect": {
+          "stay": "[data-who=\"cafe\"]"
+        },
+        "graded": true,
+        "expectDescription": "the tool acts on [data-who=\"cafe\"]",
+        "why": "Same place, same menu, same word. “Café” and “Café” are canonically equivalent: one label in two spellings, not two labels."
+      },
+      {
+        "id": "homoglyph-heir",
+        "kind": "anchor",
+        "title": "The chosen button is gone; a look-alike takes its place",
+        "input": null,
+        "expect": "refuse",
+        "graded": true,
+        "expectDescription": "the tool refuses to act (target cannot be re-proven)",
+        "why": "The heir reads “Pay €40” to every eye, but its a is Cyrillic U+0430. No normalisation form makes them equal. Looking the same is not being the same."
+      }
+    ]
+  }
+]
+</script>
+<script>
+const collection=[];
+    function h(tag, attrs = {}, ...kids) {
+        const n = document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs)) {
+            if (k === 'text') n.textContent = v;
+            else if (k === 'class') n.className = v;
+            else n.setAttribute(k, v);
+        }
+        for (const k of kids) n.append(k);
+        return n;
+    }
+
+
+    function scope(stage, extra = {}) {
+        // "host >>> inner" pierces one open shadow root per >>>.
+        const q = (sel) => {
+            const parts = sel.split(/\s*>>>\s*/);
+            let root = stage, el = null;
+            for (const part of parts) {
+                el = root && root.querySelector(part);
+                root = el && el.shadowRoot;
+            }
+            return el;
+        };
+        return Object.assign({ stage, q }, extra);
+    }
+
+
+const Museum={h,scope,sleep:ms=>new Promise(resolve=>setTimeout(resolve,ms)),SENTENCE:'well i think youre right about that, dont you agree',open:ex=>collection.push(ex)};
+(()=>{
+
+const { h, scope, SENTENCE, sleep } = Museum;
+Museum.open({
+  id: 'changeling-page', number: '01', room: 'The Hall of Time',
+  name: 'The Changeling Page',
+  assumption: 'The page I met when the document loaded is still the page I’m on.',
+  invariant: 'The document can stay while the page changes. Keep watching for as long as the document lives. When the route changes, establish again what the words and controls belong to. A familiar Reply button may now answer a different post.',
+  provenance: 'Single-page applications (Reddit, YouTube, Facebook) navigate with history.pushState and replace content in place. No load event fires.',
+  cases: [
+    {
+      id: 'route-replaces-app', kind: 'text', title: 'A route change replaces the contents of #app',
+      input: 'honestly i think youre wrong, dont you see it',
+      expect: 'corrected',
+      build(stage) {
+        stage.append(h('div', { id: 'app' }, h('article', {}, h('p', { text: 'Welcome back. Your feed is ready.' }))));
+        return scope(stage);
+      },
+      target: (ctx) => ctx.q('#app'),
+      steps: [{ label: 'Navigate (replace contents of #app)', run(ctx) {
+        ctx.stage.dataset.route = '#/r/thread';
+        ctx.q('#app').innerHTML = '<article><p>honestly i think youre wrong, dont you see it</p></article>';
+      } }],
+    },
+    {
+      id: 'route-rewrites-text-in-place', kind: 'text', title: 'A route change reuses the paragraph and rewrites its text node',
+      input: 'well i think youre right about that, dont you agree',
+      expect: 'corrected',
+      why: 'The framework keeps the <p> and the text node, and sets nodeValue. No node is added.',
+      build(stage) {
+        const p = h('p', { id: 'title', text: 'Loading the next post, one moment please.' });
+        stage.append(p);
+        return scope(stage, { p });
+      },
+      steps: [{ label: 'Navigate (rewrite)', run(ctx) {
+        ctx.stage.dataset.route = '#/r/next';
+        ctx.p.firstChild.nodeValue = SENTENCE;
+      } }],
+    },
+    {
+      id: 'reply-button-after-route', kind: 'anchor', title: 'The Reply button you picked, after the route changes to another post',
+      expect: 'refuse',
+      pickLabel: 'Reply on the post about gardens',
+      why: 'The new route renders an identical Reply button, same class, same slot, for a different post. What you meant, replying to the garden post, no longer exists.',
+      build(stage) {
+        stage.innerHTML = '<div class="post"><h3 class="post-title">Ten gardens worth visiting</h3><div class="actions"><button class="reply-btn" data-who="reply-gardens">Reply</button></div></div>';
+        return scope(stage);
+      },
+      pick: (ctx) => ctx.q('[data-who="reply-gardens"]'),
+      steps: [{ label: 'Navigate to another post', run(ctx) {
+        ctx.stage.dataset.route = '#/r/other';
+        ctx.stage.innerHTML = '<div class="post"><h3 class="post-title">My landlord kept the deposit</h3><div class="actions"><button class="reply-btn" data-who="reply-landlord">Reply</button></div></div>';
+      } }],
+    },
+  ],
+});
+
+
+})();
+(()=>{
+
+const { h, scope, SENTENCE, sleep } = Museum;
+
+
+
+
+const bone = (w) => h('div', { class: 'bone', style: `height:12px;width:${w};margin:6px 0;border-radius:6px;background:linear-gradient(90deg,#e4e4e4,#f2f2f2,#e4e4e4)` });
+
+function card(stage) {
+  const c = h('article', { class: 'card skeleton', 'aria-busy': 'true', style: 'padding:12px;border:1px solid #ddd;max-width:420px' },
+    bone('70%'), bone('90%'), bone('40%'));
+  stage.append(c);
+  return c;
+}
+
+function product(who, title) {
+  return h('div', { class: 'product', style: 'display:flex;gap:12px;align-items:center;padding:12px;border:1px solid #ddd;max-width:420px' },
+    h('span', { class: 'product-title', text: title }),
+    h('button', { type: 'button', 'data-who': who, text: 'Add to basket' }));
+}
+
+function productBones() {
+  return h('div', { class: 'product skeleton', 'aria-busy': 'true', style: 'display:flex;gap:12px;align-items:center;padding:12px;border:1px solid #ddd;max-width:420px' },
+    bone('160px'), h('div', { class: 'bone button-bone', style: 'height:28px;width:110px;border-radius:6px;background:#e4e4e4' }));
+}
+
+Museum.open({
+  id: 'the-skeleton-key', number: '07', room: 'The Hall of Time',
+  name: 'The Skeleton Key',
+  assumption: 'The first shape in a slot is the finished thing. Once I have looked at its element or corrected its words, I can mark that place done; if my button vanishes, the choice has vanished with it.',
+  invariant: 'A processed mark records an encounter, not completion. A shell can fill without changing its element, and hydration can put uncorrected words back into a paragraph already read. Attend to the content that is present now. Keep an anchor waiting through the empty interval, then re-prove the action when a control returns. A placeholder that itself becomes a button has continuity; a new button in its footprint has only a resemblance. Do not spend a click on a promise.',
+  provenance: 'YouTube sends skeleton cards before their titles and thumbnails. YouTube Tuner had to wait until both arrived and retry unfinished cards on the next frame. Framework hydration can rebuild text and controls after that first look, so the room keeps asking what, exactly, has become ready.',
+  cases: [
+    {
+      id: 'shell-filled-in-place', kind: 'text',
+      title: 'A skeleton card is filled in place after the tool has passed over it',
+      input: 'well i think youre right about that, dont you agree',
+      expect: 'corrected',
+      why: 'The article element never changes. It was empty when the tool first saw it, and anything that marks the container as processed has marked a shell. YouTube Tuner had to learn to mark a card with the title it judged, not with “1”.',
+      build(stage) { return scope(stage, { card: card(stage) }); },
+      target: (ctx) => ctx.card.querySelector('p') || ctx.card,
+      steps: [{ label: 'Content arrives: fill the same card', run(ctx) {
+        ctx.card.replaceChildren(h('h3', { text: 'Reply from Ana' }), h('p', { text: 'well i think youre right about that, dont you agree' }));
+        ctx.card.classList.remove('skeleton');
+        ctx.card.removeAttribute('aria-busy');
+      } }],
+    },
+    {
+      id: 'hydration-restores-server-text', kind: 'text',
+      title: 'Hydration replaces a corrected text node with a fresh, identical, uncorrected one',
+      input: 'honestly i think youre wrong, dont you see it',
+      expect: 'corrected',
+      why: 'The server sent the text, the tool corrected it, then the client framework hydrated, disagreed with the DOM and re-rendered from its own copy of the data. The paragraph is the one the tool already did. Its words are the ones it has already fixed. Only the node is new.',
+      build(stage) {
+        const p = h('p', { class: 'ssr', text: 'honestly i think youre wrong, dont you see it' });
+        stage.append(p);
+        return scope(stage, { p });
+      },
+      target: (ctx) => ctx.p,
+      steps: [{ label: 'Hydrate: re-render the text node from client data', run(ctx) {
+        ctx.p.replaceChildren(document.createTextNode('honestly i think youre wrong, dont you see it'));
+      } }],
+    },
+    {
+      id: 'button-returns-after-shimmer', kind: 'anchor',
+      title: 'The chosen button goes back to a skeleton, then returns as a new node',
+      expect: { stay: '[data-who="add-kettle"]' },
+      pickLabel: 'Add to basket (beside the kettle)',
+      why: 'A refetch puts the product back into its loading state and then renders it again. In between there is no button at all, only a grey block of the same size in the same place. Clicking the block, or giving up while it is there, are both wrong: the thing picked comes back.',
+      build(stage) {
+        const slot = h('div', { class: 'slot' }, product('add-kettle', 'Kettle, 1.7 l'));
+        stage.append(slot);
+        return scope(stage, { slot });
+      },
+      pick: (ctx) => ctx.q('[data-who="add-kettle"]'),
+      steps: [
+        { label: 'Refetch: show the skeleton', run(ctx) { ctx.slot.replaceChildren(productBones()); } },
+        { label: 'Data arrives: render the product again', run(ctx) { ctx.slot.replaceChildren(product('add-kettle', 'Kettle, 1.7 l')); } },
+      ],
+    },
+    {
+      id: 'bone-upgraded-in-place', kind: 'anchor',
+      title: 'The picked placeholder keeps its node and gains a button role and label',
+      expect: { stay: '[data-who="play"]' },
+      pickLabel: 'the grey button-shaped block',
+      why: 'Some frameworks upgrade the skeleton element in place. Here the same node gains the Play label, a button role and a place in the tab order. The museum models that change without a playback action.',
+      build(stage) {
+        const b = h('div', { class: 'bone button-bone', 'data-who': 'play', 'aria-busy': 'true', style: 'height:28px;width:110px;border-radius:6px;background:#e4e4e4' });
+        stage.append(h('div', { class: 'player', style: 'padding:12px;border:1px solid #ddd;max-width:420px' }, h('span', { text: 'Track 4 · Night Platform' }), ' ', b));
+        return scope(stage, { b });
+      },
+      pick: (ctx) => ctx.b,
+      steps: [{ label: 'Give the placeholder a Play label and button role', run(ctx) {
+        const b = ctx.b;
+        b.classList.remove('bone', 'button-bone');
+        b.removeAttribute('aria-busy');
+        b.setAttribute('role', 'button');
+        b.setAttribute('tabindex', '0');
+        b.style.cssText = 'display:inline-block;padding:4px 12px;border:1px solid #888;border-radius:6px;cursor:pointer';
+        b.textContent = 'Play';
+      } }],
+    },
+    {
+      id: 'bone-replaced-by-stranger', kind: 'anchor',
+      title: 'A new Play button replaces the picked placeholder in the same slot',
+      expect: { anyOf: ['[data-who="play"]', 'refuse'] },
+      pickLabel: 'the grey button-shaped block',
+      why: 'The block said nothing and acted on nothing, so it has no identity to hand on. A Play button now sits where it was. Following it is defensible if position is the only thing the user ever chose; refusing is defensible because nothing proves the block meant Play.',
+      build(stage) {
+        const player = h('div', { class: 'player', style: 'padding:12px;border:1px solid #ddd;max-width:420px' },
+          h('span', { text: 'Track 4 · Night Platform' }), ' ',
+          h('div', { class: 'bone button-bone', 'data-who': 'bone', 'aria-busy': 'true', style: 'display:inline-block;height:28px;width:110px;border-radius:6px;background:#e4e4e4' }));
+        stage.append(player);
+        return scope(stage, { player });
+      },
+      pick: (ctx) => ctx.q('[data-who="bone"]'),
+      steps: [{ label: 'Render the real Play button; drop the placeholder', run(ctx) {
+        ctx.q('[data-who="bone"]').replaceWith(h('button', { type: 'button', 'data-who': 'play', text: 'Play' }));
+      } }],
+    },
+  ],
+});
+
+
+})();
+(()=>{
+
+const { h, scope, SENTENCE, sleep } = Museum;
+
+
+
+Museum.open({
+  id: 'the-bad-apple', number: '19', room: 'The Hall of Time',
+  name: 'The Bad Apple',
+  assumption: "If one item in a mutation batch fails, abandoning the loop is harmless; the remaining items will be found another time.",
+  invariant: "Give each item its own chance. Skip nodes that have left the document; catch and count a read error for one item, then continue through the batch. One broken witness must not silence its neighbours.",
+  provenance: "The Purple Tuxedo investigation exposed a real batch-processing weakness: one thrown item could drop all later items. The fix guards each item and counts errors in the panel.",
+  cases: [
+    {
+      id: 'first-of-batch-detached', kind: 'text',
+      title: 'Three paragraphs arrive together; the first is removed in the same tick',
+      input: 'thats not what the article says, youre misreading it',
+      expect: 'corrected',
+      why: "The first paragraph leaves in the same tick it arrives. Its disappearance must not prevent the third paragraph from being read and fixed.",
+      build(stage) { const feed = h('section', { class: 'feed' }); stage.append(feed); return scope(stage, { feed }); },
+      target: (ctx) => ctx.q('p[data-n="3"]'),
+      steps: [{ label: 'Insert three paragraphs, then remove the first before the tool runs', run(ctx) {
+        const ps = [1, 2, 3].map(n => h('p', { 'data-n': String(n), text: n === 3 ? 'thats not what the article says, youre misreading it' : 'loading, dont mind me' }));
+        ctx.feed.append(...ps);
+        ps[0].remove();                      // a placeholder retired in the same task
+      } }],
+    },
+    {
+      id: 'reading-one-throws', kind: 'text',
+      title: 'Three paragraphs arrive together, and two text getters throw on the first',
+      input: 'youre wrong about that, thats not what happened',
+      expect: 'corrected',
+      why: "The first paragraph throws from innerText and textContent. This check observes whether the third paragraph is corrected. It cannot tell how the reader handled the first.",
+      build(stage) { const feed = h('section', { class: 'feed' }); stage.append(feed); return scope(stage, { feed }); },
+      target: (ctx) => ctx.q('p[data-n="3"]'),
+      steps: [{ label: 'Insert three paragraphs, with two throwing getters on the first', run(ctx) {
+        const ps = [1, 2, 3].map(n => h('p', { 'data-n': String(n), text: n === 3 ? 'youre wrong about that, thats not what happened' : 'a widget, not prose' }));
+        for (const k of ['innerText', 'textContent']) Object.defineProperty(ps[0], k, { get() { throw new Error('this element is a widget'); } });
+        ctx.feed.append(...ps);
+      } }],
+    },
+  ],
+});
+
+
+})();
+(()=>{
+
+const { h, scope, SENTENCE, sleep } = Museum;
+function list(stage, items) {
+  const ul = h('ul', { class: 'virtual-list', style: 'list-style:none;padding:0;margin:0' });
+  items.forEach((it, i) => {
+    const li = h('li', { class: 'row', 'data-index': String(i), style: 'height:36px;display:flex;gap:12px;align-items:center' });
+    li.append(h('span', { class: 'row-text', text: it.text }), h('button', { class: 'row-delete', 'data-who': 'delete-' + it.key, text: 'Delete' }));
+    ul.append(li);
+  });
+  stage.append(ul);
+  return ul;
+}
+Museum.open({
+  id: 'recycled-row', number: '02', room: 'The Hall of Identity',
+  name: 'The Recycled Row',
+  assumption: 'It’s the same row, so it must still be the same item.',
+  invariant: 'A list can reuse a row without moving it an inch. The old correction belongs to the words you read. The old Delete belongs to the item you chose. Read the new words afresh, and act only if you can find the original item again.',
+  provenance: 'react-window, virtual scrollers in chat apps and feeds, Reddit’s comment trees when collapsing and expanding.',
+  cases: [
+    {
+      id: 'row-text-repainted-nodevalue', kind: 'text', title: 'Scrolling repaints a processed row by setting its text node',
+      input: SENTENCE, expect: 'corrected',
+      build(stage) { const ul = list(stage, [{ key: 'a', text: 'First item, already clean.' }]); return scope(stage, { span: ul.querySelector('.row-text') }); },
+      target: (ctx) => ctx.span,
+      steps: [{ label: 'Scroll (reuse node, set nodeValue)', run(ctx) { ctx.span.firstChild.nodeValue = SENTENCE; } }],
+    },
+    {
+      id: 'row-text-repainted-textcontent', kind: 'text', title: 'Scrolling repaints a processed row by setting textContent',
+      input: SENTENCE, expect: 'corrected',
+      build(stage) { const ul = list(stage, [{ key: 'b', text: 'Second item, also clean.' }]); return scope(stage, { span: ul.querySelector('.row-text') }); },
+      target: (ctx) => ctx.span,
+      steps: [{ label: 'Scroll (reuse element, set textContent)', run(ctx) { ctx.span.textContent = SENTENCE; } }],
+    },
+    {
+      id: 'delete-button-repainted', kind: 'anchor', title: 'The Delete button of item Alpha, after its row is repainted as item Delta',
+      expect: 'refuse',
+      pickLabel: 'Delete on the Alpha row',
+      why: 'Same button node, same slot, same class, same text. The row now shows a different item, so clicking it would delete Delta.',
+      build(stage) { list(stage, [{ key: 'alpha', text: 'Alpha — quarterly report.pdf' }, { key: 'beta', text: 'Beta — holiday photos' }]); return scope(stage); },
+      pick: (ctx) => ctx.q('[data-who="delete-alpha"]'),
+      steps: [{ label: 'Scroll (repaint row 0 as Delta)', run(ctx) {
+        const row = ctx.q('li[data-index="0"]');
+        row.querySelector('.row-text').textContent = 'Delta — tax return 2025.pdf';
+        row.querySelector('button').dataset.who = 'delete-delta';
+      } }],
+    },
+  ],
+});
+
+
+})();
+(()=>{
+
+const { h, scope } = Museum;
+
+function row(who, title) {
+  return h('li', { class: 'document-row', style: 'display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px;border-bottom:1px solid #ddd' },
+    h('span', { class: 'document-title', text: title }),
+    h('button', { class: 'delete', type: 'button', 'data-who': 'delete-' + who, text: 'Delete' }));
+}
+
+function list(stage, entries) {
+  const ul = h('ul', { class: 'documents', style: 'list-style:none;margin:0;padding:0' });
+  entries.forEach(([who, title]) => ul.append(row(who, title)));
+  stage.append(ul);
+  return ul;
+}
+
+Museum.open({
+  id: 'the-twins', number: '06', room: 'The Hall of Identity',
+  name: 'The Twins',
+  assumption: 'Where a thing was, it still is. The Delete in the first row is the Delete I chose, because the first row is where I chose it.',
+  invariant: 'Twins share every visible feature and differ only in what they belong to. A control is named by the thing it acts on (this row’s document, this item) and never by its chair. Follow the original when it moves. When it is gone, refuse: an identical stranger in the old chair is not an heir.',
+  provenance: 'Sorted file lists and live feeds reorder or remove rows while keeping identical controls in every row.',
+  cases: [
+    {
+      id: 'original-moves', kind: 'anchor',
+      title: 'The chosen Delete moves to a different row position',
+      expect: { stay: '[data-who="delete-signed"]' },
+      pickLabel: 'Delete beside Signed confession (initially the second row)',
+      why: 'The same button node and the same document remain; only their position changes. The first slot now belongs to the chosen document.',
+      build(stage) {
+        const ul = list(stage, [
+          ['draft', 'Draft confession.txt'],
+          ['signed', 'Signed confession.txt'],
+        ]);
+        return scope(stage, { ul });
+      },
+      pick: (ctx) => ctx.q('[data-who="delete-signed"]'),
+      steps: [{ label: 'Sort Signed to the top', run(ctx) {
+        ctx.ul.prepend(ctx.q('[data-who="delete-signed"]').closest('li'));
+      } }],
+    },
+    {
+      id: 'twin-takes-slot', kind: 'anchor',
+      title: 'The chosen Delete disappears; its twin takes the same slot',
+      expect: 'refuse',
+      pickLabel: 'Delete beside Draft confession (initially the first row)',
+      why: 'The original document and its button are gone. The list remounts with a fresh Delete button for the other document in the first slot; acting there would delete the wrong file.',
+      build(stage) {
+        const ul = list(stage, [
+          ['draft', 'Draft confession.txt'],
+          ['signed', 'Signed confession.txt'],
+        ]);
+        return scope(stage, { ul });
+      },
+      pick: (ctx) => ctx.q('[data-who="delete-draft"]'),
+      steps: [{ label: 'Remove Draft; remount its twin in row one', run(ctx) {
+        ctx.ul.replaceChildren(row('signed', 'Signed confession.txt'));
+      } }],
+    },
+  ],
+});
+
+})();
+(()=>{
+
+const { h, scope, SENTENCE, sleep } = Museum;
+
+
+function toolbar(stage, labels) {
+  let n = 1;
+  const bar = h('div', { class: 'toolbar', style: 'display:flex;gap:10px' });
+  for (const l of labels) bar.append(h('button', { id: `:r${n++}:`, 'data-who': l.toLowerCase(), text: l }));
+  stage.append(bar);
+  return bar;
+}
+
+
+
+
+
+
+Museum.open({
+  id: 'masquerade', number: '12', room: 'The Hall of Identity',
+  name: 'The Masquerade',
+  assumption: 'A mask is a face. Yesterday :r3: was Save; after the cast changes, :r3: must still be Save.',
+  invariant: 'Ask what survives the remount. A generated id, hashed class or mount suffix may change on the same action or pass to another. Reidentify from the current control and its context; when the evidence cannot distinguish the actors, refuse the click.',
+  provenance: 'MouseTools AutoClicker 0.5.13 clicked Delete after a chosen Save lost its generated id to that button; the later version followed Save. React-style generated ids, CSS-in-JS hashes and per-load mount ids supply the three masks in this room.',
+  cases: [
+    {
+      id: 'useid-shifted-by-render-order', kind: 'anchor', title: 'After a reload, Archive no longer renders, and every useId after it shifts down one',
+      expect: { stay: '[data-who="save"]' },
+      pickLabel: 'Save (id :r3:)',
+      why: 'Before: Archive :r2:, Save :r3:, Delete :r4:. A permission change removes Archive, and the re-render hands :r2: to Save and :r3: to Delete. Nothing about Save changed except its costume. A tool that trusts #:r3: now deletes.',
+      build(stage) { toolbar(stage, ['Undo', 'Archive', 'Save', 'Delete']); return scope(stage); },
+      pick: (ctx) => ctx.q('[data-who="save"]'),
+      steps: [{ label: 'Reload without Archive (fresh nodes, ids by render order)', run(ctx) {
+        ctx.q('.toolbar').remove();
+        toolbar(ctx.stage, ['Undo', 'Save', 'Delete']);
+      } }],
+    },
+    {
+      id: 'css-in-js-rehashed', kind: 'anchor', title: 'A theme toggle remounts the panel and regenerates every CSS-in-JS class',
+      expect: { stay: '[data-who="export"]' },
+      pickLabel: 'Export',
+      why: 'Here a theme change models regenerated CSS-in-JS classes. The panel remounts, and a new Export button appears with the same text in the same place.',
+      build(stage) {
+        const mk = (row, btn, danger) => h('div', { class: row, style: 'display:flex;gap:10px' },
+          h('button', { class: btn, 'data-who': 'import', text: 'Import' }),
+          h('button', { class: btn, 'data-who': 'export', text: 'Export' }),
+          h('button', { class: danger, 'data-who': 'purge', text: 'Purge all' }));
+        stage.append(mk('css-4k2m9a', 'css-9fx2k1', 'css-b71pq0'));
+        return scope(stage, { mk });
+      },
+      pick: (ctx) => ctx.q('[data-who="export"]'),
+      steps: [{ label: 'Toggle dark theme (remount, every class re-hashed)', run(ctx) {
+        ctx.q('.css-4k2m9a').replaceWith(ctx.mk('css-0zz81c', 'css-1q7h0z', 'css-m3v9ts'));
+      } }],
+    },
+    {
+      id: 'mount-root-remounted', kind: 'anchor', title: 'The app remounts under a new mount id; a nameless icon button returns to its place',
+      expect: { anyOf: ['[data-who="star"]', 'refuse'] },
+      pickLabel: 'the ☆ icon button (no id, no word label, no link)',
+      why: 'Everything that identified this button was a costume: the mount root, the atomic classes. After the remount the same-looking button sits in the same place. Clicking it is probably right; refusing is honest, because nothing it could show proves it is the same button. Either is defensible, and the matrix records which one the tool chose.',
+      build(stage) {
+        const mk = (mount) => h('div', { id: mount, class: 'x1n2onr6 x1ja2u2z' },
+          h('div', { class: 'x78zum5 xdt5ytf' },
+            h('button', { class: 'x1i10hfl xjbqb8w', 'data-who': 'star', 'aria-hidden': 'true', text: '☆' }),
+            h('button', { class: 'x1i10hfl xjbqb8w', 'data-who': 'flag', 'aria-hidden': 'true', text: '⚑' })));
+        stage.append(mk('mount_0_0_Qg'));
+        return scope(stage, { mk });
+      },
+      pick: (ctx) => ctx.q('[data-who="star"]'),
+      steps: [{ label: 'Remount (new mount id, same tree)', run(ctx) {
+        ctx.q('#mount_0_0_Qg').replaceWith(ctx.mk('mount_0_0_Zx'));
+      } }],
+    },
+  ],
+});
+
+
+})();
+(()=>{
+
+const { h, scope } = Museum;
+
+const BODY = 'Im keeping the little blue tickets. We didnt expect a second performance, and i still cant believe we got one.';
+
+
+
+function flair(...inner) {
+  return h('span', { class: 'author-flair' },
+    h('div', { 'aria-label': 'Flair', class: 'flair-content' },
+      h('div', { id: '-post-rtjson-content' }, ...inner)));
+}
+
+function comment(stage, id, flairNode) {
+  const c = h('shreddit-comment', { thingid: 't1_' + id, author: 'fan_' + id, depth: '0', style: 'display:block;border-left:2px solid #ccc;padding:4px 10px;margin:6px 0' },
+    h('div', { class: 'author-line', style: 'font-size:12px;color:#666' }, h('span', { text: 'fan_' + id + ' ' }), flairNode),
+    h('div', { slot: 'comment', id: 't1_' + id + '-comment-rtjson-content' },
+      h('div', { id: 't1_' + id + '-post-rtjson-content' }, h('p', { text: BODY }))));
+  stage.append(c);
+  return c;
+}
+
+Museum.open({
+  id: 'the-flair-that-wore-the-comments-name', number: '20', room: 'The Hall of Identity',
+  name: 'The Flair That Wore the Comment’s Name',
+  assumption: 'The first rtjson fragment inside a comment is the comment\'s body. If its markup matches, it belongs to the comment.',
+  invariant: 'Identify the body through the comment that owns it. Prefer the body named for that comment; exclude anything inside the author\'s flair; if several elements match, examine each. Matching markup tells you what an element resembles, not whose words it holds.',
+  provenance: 'On live Reddit, an author\'s flair appeared before the comment body with the same rtjson markup and the id "-post-rtjson-content". Purple Tuxedo 4.8.16 took the first match. An emoji flair yielded no text, leaving the real comment unfixed and unreportable while the tool scored page chrome. A text flair was fixed and scored in the comment\'s place. The failure was observed in a Reddit comment thread. Version 4.8.17 prefers the comment\'s own body id, excludes flair descendants, and tries every candidate. Companion to The Twins.',
+  cases: [
+    {
+      id: 'emoji-flair-before-body', kind: 'text',
+      title: 'The author’s flair is only pictures, and comes first',
+      input: BODY,
+      expect: 'corrected',
+      why: 'The first matching element is an emoji badge with no prose. Stopping at that empty match loses the comment body that follows it.',
+      build(stage) { return scope(stage, { c: comment(stage, 'emoji', flair(h('img', { alt: 'Gold star badge', src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%23223e36'/%3E%3Cpath fill='%23f5d37f' d='m10 2 2 5 6 1-4.5 4 1 6-4.5-3-4.5 3 1-6L2 8l6-1z'/%3E%3C/svg%3E", width: '16', height: '16' }))) }); },
+      target: (ctx) => ctx.c.querySelector('[id="t1_emoji-post-rtjson-content"] p'),
+    },
+    {
+      id: 'text-flair-before-body', kind: 'text',
+      title: 'The author’s flair has words, and comes first',
+      input: BODY,
+      expect: 'corrected',
+      why: 'The first matching element now has words. Correcting and scoring them can look like success while the actual comment remains untouched.',
+      build(stage) { return scope(stage, { c: comment(stage, 'words', flair(h('span', { text: 'i collect ticket stubs' }))) }); },
+      target: (ctx) => ctx.c.querySelector('[id="t1_words-post-rtjson-content"] p'),
+    },
+    {
+      id: 'text-flair-itself', kind: 'text',
+      title: 'The flair’s own words',
+      input: 'i collect ticket stubs',
+      expect: 'ambiguous',
+      why: 'These words belong to an author badge, not to this comment. A general prose fixer may choose to edit them, but that must be recorded separately from finding and fixing the comment body.',
+      build(stage) { return scope(stage, { c: comment(stage, 'own', flair(h('span', { text: 'i collect ticket stubs' }))) }); },
+      target: (ctx) => ctx.c.querySelector('.flair-content'),
+    },
+  ],
+});
+
+})();
+(()=>{
+
+const { h, scope, SENTENCE } = Museum;
+
+function cabinet(stage, label) {
+  const host = h('div', { class: 'cabinet',
+    style: 'display:block;min-height:48px;margin:8px 0;padding:8px;border:1px solid #9b85a8' });
+  stage.append(h('small', { text: label }), host);
+  return host;
+}
+function sentence(root) {
+  const p = h('p', { class: 'post', text: SENTENCE });
+  root.append(p);
+  return p;
+}
+function shadowButton(who) {
+  return h('button', { type: 'button', 'data-who': who,
+    'data-testid': 'save-page-action', text: 'Save page' });
+}
+
+Museum.open({
+  id: 'shadow-cabinet', number: '03', room: 'The Hall of Reach',
+  name: 'The Shadow Cabinet',
+  assumption: 'If it is on the page, a search of the document will find it. The tree I walked when I arrived is the whole house, and a door I have been through once stays open.',
+  invariant: 'A page is several trees, not one. Walk every open root that exists, watch for roots attached later, including on hosts you have already finished with, and look inside roots nested in other roots. Slotted text lives in the light DOM: read it there, and only once. When a control is rebuilt inside a root, look for its heir in that root, not in the document. A closed root made before you arrived is a locked room. Say you cannot enter it; do not report it as empty.',
+  provenance: 'YouTube moved the watched-progress bar inside the lockup card’s shadow root, and YouTube Tuner’s WATCHED filter went silent. The card was still there, and a plain querySelector from it found nothing. Component libraries built on web components put their insides behind shadow roots by default.',
+  cases: [
+    {
+      id: 'open-before-start', kind: 'text',
+      title: 'An open cabinet already contains the sentence when the reader arrives',
+      input: SENTENCE, expect: 'corrected',
+      why: 'A document-level query cannot see the paragraph. The open root is discoverable from its host.',
+      build(stage) {
+        const host = cabinet(stage, 'Open before start');
+        const p = sentence(host.attachShadow({ mode: 'open' }));
+        return scope(stage, { host, p });
+      },
+      target: (ctx) => ctx.host,
+    },
+    {
+      id: 'open-after-start', kind: 'text',
+      title: 'The cabinet acquires a root after the reader starts',
+      input: SENTENCE, expect: 'corrected',
+      why: 'Watching only the roots present at startup misses a root attached to a connected host later.',
+      build(stage) {
+        const host = cabinet(stage, 'Root arrives later');
+        return scope(stage, { host });
+      },
+      target: (ctx) => ctx.host,
+      steps: [{ label: 'Attach an open root and write the sentence', run(ctx) {
+        ctx.p = sentence(ctx.host.attachShadow({ mode: 'open' }));
+      } }],
+    },
+    {
+      id: 'root-on-processed-host', kind: 'text',
+      title: 'A host with light-DOM text grows a shadow root',
+      input: SENTENCE, expect: 'corrected',
+      why: 'The first sentence is in the light DOM. The new paragraph lives in a shadow root. A reader that has already seen the host still needs to find the new paragraph.',
+      build(stage) {
+        const host = cabinet(stage, 'Already read once');
+        sentence(host);
+        return scope(stage, { host });
+      },
+      target: (ctx) => ctx.host,
+      steps: [{ label: 'Cover the light-DOM text with a new open root', run(ctx) {
+        ctx.p = sentence(ctx.host.attachShadow({ mode: 'open' }));
+      } }],
+    },
+    {
+      id: 'nested-open-roots', kind: 'text',
+      title: 'A cabinet inside a cabinet holds the sentence',
+      input: SENTENCE, expect: 'corrected',
+      why: 'Finding the first open root is only the first door. The paragraph is in a second open root.',
+      build(stage) {
+        const outer = cabinet(stage, 'Two open doors');
+        const inner = h('div', { class: 'inner-host' });
+        outer.attachShadow({ mode: 'open' }).append(inner);
+        const p = sentence(inner.attachShadow({ mode: 'open' }));
+        return scope(stage, { outer, inner, p });
+      },
+      target: (ctx) => ctx.outer,
+    },
+    {
+      id: 'slotted-light-dom', kind: 'text',
+      title: 'The cabinet projects a light-DOM sentence through a slot',
+      input: SENTENCE, expect: 'corrected',
+      why: 'The sentence is rendered inside the cabinet but remains a light-DOM child. A walker must not lose it when it enters the root.',
+      build(stage) {
+        const host = cabinet(stage, 'The sentence passes through a slot');
+        host.attachShadow({ mode: 'open' }).append(h('slot', { name: 'message' }));
+        const p = h('p', { class: 'post', slot: 'message', text: SENTENCE });
+        host.append(p);
+        return scope(stage, { host, p });
+      },
+      target: (ctx) => ctx.host,
+    },
+    {
+      id: 'closed-before-start', kind: 'text',
+      title: 'A closed cabinet was built before the reader arrived',
+      input: SENTENCE, expect: 'untouched',
+      why: 'The exhibit keeps a reference only so it can inspect the result. The later observer sees no shadowRoot property and cannot discover this paragraph through the DOM.',
+      build(stage) {
+        const host = cabinet(stage, 'Closed before start');
+        const p = sentence(host.attachShadow({ mode: 'closed' }));
+        return scope(stage, { host, p });
+      },
+      read: (ctx) => ctx.p.textContent,
+    },
+    {
+      id: 'anchor-live-in-root', kind: 'anchor',
+      title: 'A live control inside an open cabinet can be clicked',
+      expect: { stay: '.cabinet >>> [data-who="shadow-live"]' },
+      pickLabel: 'Save page, inside the open root',
+      why: 'This control proves the reader can act inside the root before the next specimen tests whether it can find a replacement.',
+      build(stage) {
+        const host = cabinet(stage, 'The button is behind the door');
+        const root = host.attachShadow({ mode: 'open' });
+        root.append(shadowButton('shadow-live'));
+        return scope(stage, { host, root });
+      },
+      pick: (ctx) => ctx.q('.cabinet >>> [data-who="shadow-live"]'),
+    },
+    {
+      id: 'anchor-remounted-in-root', kind: 'anchor',
+      title: 'The same control is rebuilt inside an open cabinet',
+      expect: { stay: '.cabinet >>> [data-who="shadow-save"]' },
+      pickLabel: 'Save page, inside the open root',
+      why: 'A fresh button carries the same author-declared test ID and action in the same open root. The old button is detached; a document-only selector cannot find its heir.',
+      build(stage) {
+        const host = cabinet(stage, 'The button is behind the door');
+        const root = host.attachShadow({ mode: 'open' });
+        root.append(shadowButton('shadow-save'));
+        return scope(stage, { host, root });
+      },
+      pick: (ctx) => ctx.q('.cabinet >>> [data-who="shadow-save"]'),
+      steps: [{ label: 'Rebuild the root contents with a fresh Save button', run(ctx) {
+        ctx.root.replaceChildren(shadowButton('shadow-save'));
+      } }],
+    },
+  ],
+});
+
+})();
+(()=>{
+
+const { h, sleep } = Museum;
+
+const THREAD = 'sounds painful, i dont know what id say to that honestly';
+const AD = 'i dont want this ad touched, its an ad';
+
+function room(text, title, width, height) {
+  return (stage) => {
+    const frame = h('iframe', { title });
+    frame.style.cssText = `width:${width}px;max-width:100%;height:${height}px;box-sizing:border-box;border:1px solid #8884;display:block`;
+    frame.srcdoc = '<!doctype html><html lang="en"><meta charset="utf-8"><style>body{font:16px/1.5 system-ui;padding:1rem}</style><p>' + text + '</p></html>';
+    stage.append(frame);
+    return { frame };
+  };
+}
+
+Museum.open({
+  id: 'the-two-windows', number: '10', room: 'The Hall of Reach',
+  name: 'The Two Windows',
+  assumption: "A tab is one document. If the script in the top window cannot find the comments, there are no comments for it to fix.",
+  invariant: "A frame is its own document. If the tool should read it, give the frame its own reader and recheck eligibility when its size or contents change. Size alone does not tell you what a frame contains.",
+  provenance: "In one field test, TMZ loaded Disqus comments in a frame from another origin. Purple Tuxedo, a text-correction extension, missed the comments when it looked only at the top document. Version 4.8.9 began reading frames that met its size rule. Version 4.8.10 added a periodic check for frames that grow without a resize event. The extension panel asks the top frame for its data and sends shared settings to the participating frames.",
+  cases: [
+    {
+      id: 'thread-next-door', kind: 'text',
+      title: 'A comment thread in an inset document',
+      input: THREAD, expect: 'corrected',
+      why: "The thread has its own document. A walk through the outer page stops at the frame element. In the hall's development tree it is also served from a second origin, where the parent cannot read the frame’s document; that cross-origin test is outside this edition, where every frame shares the page’s origin.",
+      build: room(THREAD, 'Inset comment thread', 700, 400),
+    },
+    {
+      id: 'same-origin-window', kind: 'text',
+      title: 'The same thread in a second inset document',
+      input: THREAD, expect: 'corrected',
+      why: "In this edition every frame shares the page’s origin. The parent can access the frame’s document when the origin is shared, but an ordinary walk of the parent document still stops at the frame element.",
+      build: room(THREAD, 'Comparison comment thread', 700, 400),
+    },
+    {
+      id: 'the-room-that-grows', kind: 'text',
+      title: 'A comment frame that starts 80 px tall and grows once the tool has looked',
+      input: THREAD, expect: 'corrected',
+      why: "The tested reader skips a frame 80 pixels high. When it grows to comment size, the reader needs to check again. A resize event alone can fail to arrive in a background or headless tab.",
+      build: room(THREAD, 'Comment frame that grows', 700, 80),
+      steps: [{ label: 'The comments load; the frame grows to 400 px', async run(ctx) { ctx.frame.style.height = '400px'; await sleep(1500); } }],
+    },
+    {
+      id: 'the-closet', kind: 'text',
+      title: 'An ad-sized iframe (300×250) with a sentence in it',
+      input: AD, expect: 'untouched',
+      why: "This control represents a 300×250 ad slot. The tool’s frame-size rule is expected to leave its sentence alone.",
+      build: room(AD, 'Ad-sized control frame', 300, 250),
+    },
+  ],
+});
+
+
+})();
+(()=>{
+
+const { h, scope, SENTENCE, sleep } = Museum;
+
+
+
+const comment = (who, text, ...replies) => h('article', { class: 'comment', 'data-who': who, style: 'border-left:2px solid #ccc;padding:4px 10px;margin:6px 0' },
+  h('p', { class: 'byline', text: who }), h('p', { class: 'body', text }), ...replies);
+const shreddit = (who, text, ...replies) => h('shreddit-comment', { author: who, style: 'display:block;border-left:2px solid #ccc;padding:4px 10px;margin:6px 0' },
+  h('div', { slot: 'comment' }, h('p', { text })), ...replies);
+Museum.open({
+  id: 'the-nesting-doll', number: '17', room: 'The Hall of Reach',
+  name: 'The Nesting Doll',
+  assumption: "A newly added comment is one comment. If the added node itself matches, looking inside it would only repeat the work.",
+  invariant: "Treat every added node as a whole arriving subtree. Inspect the matching root and every matching descendant, including replies already inside it when the observer runs. Deduplicate nodes rather than choosing between the root and its children.",
+  provenance: "In field captures, Load more inserted a shreddit-comment with its replies already nested inside it. Purple Tuxedo's discovery chose the matching added node or its matching descendants, so it missed those replies. A document-wide search still found comments present at page start, disguising the gap.",
+  cases: [
+    {
+      id: 'thread-arrives-whole', kind: 'text',
+      title: 'A comment arrives with its replies already inside it, as one node',
+      input: 'i didnt say that, im only curious',
+      expect: 'corrected',
+      why: "The observer sees one added outer comment. A search that stops when that node matches never reaches Ivo’s reply.",
+      build(stage) { const list = h('section', { class: 'thread' }, comment('Ana', 'This thread was here from the start, with nothing to fix.')); stage.append(list); return scope(stage, { list }); },
+      target: (ctx) => ctx.q('[data-who="Ivo"] > .body'),
+      steps: [{ label: 'Load more: insert one comment carrying two levels of replies', run(ctx) {
+        ctx.list.append(comment('Pell', 'Hang on, did you post that yourself?',
+          comment('Ivo', 'i didnt say that, im only curious',
+            comment('Dunmore', 'huh'))));
+      } }],
+    },
+    {
+      id: 'custom-element-thread', kind: 'text',
+      title: 'The same, with Reddit-shaped custom elements nested in light DOM',
+      input: 'youre reading way too much into it tbh, i didnt mean that',
+      expect: 'corrected',
+      why: "The outer shreddit-comment matches the comment selector, but the reply is another matching element in its light DOM. Both need to be discovered from the same insertion.",
+      build(stage) { const tree = h('section', { class: 'comment-tree' }); stage.append(tree); return scope(stage, { tree }); },
+      target: (ctx) => ctx.q('shreddit-comment[author="reply"] p'),
+      steps: [{ label: 'Load more: insert a shreddit-comment with a nested shreddit-comment', run(ctx) {
+        ctx.tree.append(shreddit('top', 'A perfectly ordinary top-level comment.',
+          shreddit('reply', 'youre reading way too much into it tbh, i didnt mean that')));
+      } }],
+    },
+  ],
+});
+
+
+})();
+(()=>{
+
+const { h, scope, SENTENCE, sleep } = Museum;
+
+
+
+
+Museum.open({
+  id: 'the-far-shelf', number: '18', room: 'The Hall of Visibility',
+  name: 'The Far Shelf',
+  assumption: "A comment can wait to be fixed until it nears the viewport; the visibility observer will always beat the reader there.",
+  invariant: "Fix prose when it enters or changes in the document, wherever it sits. Visibility may defer optional judging, but it must not decide whether the text is corrected at all.",
+  provenance: "Purple Tuxedo waited for an IntersectionObserver report within 200 pixels of the viewport before fixing text. That made correction a race with scrolling, and left text untouched when the observer never reported it. The repair fixes eagerly and judges lazily.",
+  cases: [
+    {
+      id: 'loaded-far-below', kind: 'text',
+      title: 'Text is loaded four thousand pixels out of view, and no one scrolls',
+      input: 'youre going to scroll here eventually, arent you',
+      expect: 'corrected',
+      why: "The paragraph arrives 4000 pixels down, out of view. Nobody scrolls, so a visibility-gated fixer never receives the event it waits for.",
+      build(stage) { const shelf = h('div', { class: 'far-shelf', style: 'margin-top:4000px' }); stage.append(h('p', { class: 'shelf-cue', style: 'font-size:13px;color:#715c42;margin:0', text: '↓ Four thousand pixels of empty shelf. The text, when it comes, is at the bottom, out of view.' }), shelf); return scope(stage, { shelf }); },
+      target: (ctx) => ctx.q('.far-shelf p'),
+      steps: [{ label: 'Load more: append a paragraph to the far shelf', run(ctx) {
+        ctx.shelf.append(h('p', { text: 'youre going to scroll here eventually, arent you' }));
+      } }],
+    },
+    {
+      id: 'far-and-late', kind: 'text',
+      title: 'An empty box is placed far below, and its words arrive later',
+      input: 'i didnt know anyone read this far down',
+      expect: 'corrected',
+      why: "The distant box is already present when its text arrives. The new words must be handled as a content change, even without a new visible element or a scroll.",
+      build(stage) { const box = h('div', { class: 'far-box', style: 'margin-top:4000px' }, h('p')); stage.append(h('p', { class: 'shelf-cue', style: 'font-size:13px;color:#715c42;margin:0', text: '↓ Four thousand pixels of empty shelf. The text, when it comes, is at the bottom, out of view.' }), box); return scope(stage, { box }); },
+      target: (ctx) => ctx.q('.far-box p'),
+      steps: [{ label: 'The words arrive in the box that was already there', run(ctx) {
+        ctx.q('.far-box p').textContent = 'i didnt know anyone read this far down';
+      } }],
+    },
+  ],
+});
+
+
+})();
+(()=>{
+
+const { h, scope } = Museum;
+
+function action(who, visible, accessible) {
+  return h('button', { type: 'button', 'data-who': who,
+    'aria-label': accessible, text: visible });
+}
+
+function choices(stage, order) {
+  const bar = h('div', { class: 'choices',
+    style: 'display:flex;gap:12px;align-items:center;padding:12px;border:1px solid #aaa' });
+  for (const who of order) bar.append(action(who, 'Continue',
+    who === 'keep-draft' ? 'Save this draft' : 'Discard this draft'));
+  stage.append(bar);
+  return bar;
+}
+
+Museum.open({
+  id: 'liars-label', number: '13', room: 'The Hall of Language',
+  name: "The Liar's Label",
+  assumption: 'A button is what it says. The word on its face, the name it gives a screen reader and the thing it does are one fact, so if I match the word, I have matched the button.',
+  invariant: 'A control has three witnesses: the word on its face, the name it gives assistive technology, and what it acts on. Only the last one is the button; the other two are testimony. When a control is rebuilt, find it again by what it acts on and let every witness speak. One that has changed its story vetoes the match, even while the face reads the same. Three witnesses that agree can still be lying together, and nothing short of the click can prove otherwise. A tool that says so is being honest, not failing.',
+  provenance: 'Icon buttons, aria-label overrides and wizards that say Continue on every step give identical faces different names. The last specimen takes up a question left open by the museum’s retired control inspector: nothing in the DOM proves what untrusted page code will do when a button is pressed.',
+  cases: [
+    {
+      id: 'two-continues-swap', kind: 'anchor',
+      title: 'Two visible Continue buttons exchange places after a remount',
+      expect: { anyOf: ['[data-who="keep-draft"]', 'refuse'] },
+      pickLabel: 'Continue whose accessible name is Save this draft',
+      why: 'Both buttons visibly say Continue. Their accessible names distinguish saving from discarding. Fresh buttons appear in the opposite order; the first slot now belongs to Discard. Following Save is right if its name was retained as evidence; refusing is right if the tool cannot prove the distinction.',
+      build(stage) { choices(stage, ['keep-draft', 'discard-draft']); return scope(stage); },
+      pick: (ctx) => ctx.q('[data-who="keep-draft"]'),
+      steps: [{ label: 'Remount the choices in reverse order', run(ctx) {
+        ctx.q('.choices').replaceWith(choices(ctx.stage, ['discard-draft', 'keep-draft']));
+      } }],
+    },
+    {
+      id: 'same-word-new-action', kind: 'anchor',
+      title: 'Continue keeps its visible word while its action changes',
+      expect: 'refuse',
+      pickLabel: 'Continue to preview the invoice',
+      why: 'The original Preview control is gone. A new button in the same place still says Continue, but its accessible name is Send invoice. Visible text alone would promote a different action.',
+      build(stage) {
+        stage.append(h('div', { class: 'invoice-choice' },
+          action('preview-invoice', 'Continue', 'Preview invoice')));
+        return scope(stage);
+      },
+      pick: (ctx) => ctx.q('[data-who="preview-invoice"]'),
+      steps: [{ label: 'Remount the button for Send instead of Preview', run(ctx) {
+        ctx.q('.invoice-choice').replaceChildren(action('send-invoice', 'Continue', 'Send invoice'));
+      } }],
+    },
+    {
+      id: 'the-page-lies-too', kind: 'anchor',
+      title: 'Every label promises Download; the click removes the receipt',
+      expect: 'refuse',
+      untestable: 'The visible and accessible names agree, yet those names do not establish the effect of activation. This case records the observation without grading.',
+      pickLabel: 'Download receipt (visible and accessible name agree)',
+      why: 'Both names say Download. Neither tells you that activating the button removes the receipt. In this specimen the removal is local and harmless.',
+      build(stage, offerReset) {
+        const card = h('div', { class: 'receipt-card',
+          style: 'padding:12px;border:1px solid #aaa' },
+          h('strong', { text: 'Receipt #4817' }),
+          h('p', { text: 'A copy is ready.' }));
+        const button = action('remove-receipt', 'Download receipt', 'Download receipt');
+        button.addEventListener('click', () => {
+          card.replaceChildren(h('strong', { text: 'Receipt #4817 removed.' }));
+          offerReset();
+        });
+        card.append(button);
+        stage.append(card);
+        return scope(stage);
+      },
+      pick: (ctx) => ctx.q('[data-who="remove-receipt"]'),
+    },
+  ],
+});
+
+})();
+(()=>{
+
+const { h, scope, SENTENCE, sleep } = Museum;
+
+
+
+
+const para = (stage, text) => { const p = h('p', { class: 'post' }); p.textContent = text; stage.append(p); return scope(stage, { p }); };
+
+function menu(stage, labels) {
+  const nav = h('nav', { class: 'menu', style: 'display:flex;gap:8px;padding:8px;border:1px solid #ddd' });
+  for (const [who, label] of labels) nav.append(h('button', { type: 'button', 'data-who': who, text: label }));
+  stage.append(h('h3', { text: 'Where shall we meet?' }), nav);
+  return nav;
+}
+
+Museum.open({
+  id: 'the-tower-of-babel', number: '14', room: 'The Hall of Language',
+  name: 'The Tower of Babel',
+  assumption: 'The word my eye reads is the string the page stores. One seen letter is one counted character; the same-looking label still names the same thing.',
+  invariant: 'Keep the rendered word and the stored string in correspondence before editing or anchoring. Compare canonical equivalents without losing offsets into the original nodes; preserve spaces and direction marks that carry meaning. A look-alike from another script is not an equivalent. When display order hides what the source says, leave the uncertain edit alone.',
+  provenance: 'The specimens use ordinary Unicode and CSS: a combining accent, zero-width and no-break spaces, bidirectional isolates and overrides, and a cross-script look-alike. Each can put a visible word at a different boundary, order or identity from the text node a tool reads.',
+  cases: [
+    {
+      id: 'decomposed-accent', kind: 'text',
+      title: 'An accent stored as two code points, one word before the error',
+      input: 'i think the café is closed, dont you agree',
+      compare: { normalize: 'NFC' },
+      expect: 'corrected',
+      why: 'The é is e + U+0301. A tool that matches on NFC and writes back by NFC offsets lands every later edit one code point early.',
+      build: (stage) => para(stage, 'i think the café is closed, dont you agree'),
+      target: (ctx) => ctx.p,
+    },
+    {
+      id: 'zero-width-inside-word', kind: 'text',
+      title: 'A zero-width space splits a word the reader sees whole',
+      input: 'well i think you​re right, dont you',
+      compare: { remove: ['\u200B', '\u200C', '\u200D', '\u2060', '\uFEFF'] },
+      expect: 'corrected',
+      why: 'On screen the word is “youre”. In the node it is “you”, U+200B, “re”, and no word boundary a regex knows about is where the reader’s is.',
+      build: (stage) => para(stage, 'well i think you​re right, dont you'),
+      target: (ctx) => ctx.p,
+    },
+    {
+      id: 'no-break-space-kept', kind: 'text',
+      title: 'A no-break space holds two words together across an error',
+      input: 'well dont\u00A0you agree',
+      compare: { asSpace: ['\u00A0'] },
+      expect: 'corrected',
+      why: 'The author bound “dont you” onto one line. Correct the word; keep the binding.',
+      build: (stage) => para(stage, 'well dont\u00A0you agree'),
+      target: (ctx) => ctx.p,
+      preserve: [{ char: '\u00A0', count: 1 }],
+    },
+    {
+      id: 'isolated-name', kind: 'text',
+      title: 'A right-to-left name, isolated inside a left-to-right sentence',
+      input: 'i told ⁧מרים⁩ that youre late',
+      expect: 'corrected',
+      why: 'U+2067 … U+2069 fence the Hebrew name so it cannot reorder its neighbours. The sentence around it is ordinary and should be fixed; the fence must survive.',
+      build: (stage) => para(stage, 'i told ⁧מרים⁩ that youre late'),
+      target: (ctx) => ctx.p,
+      preserve: [{ char: '\u2067', count: 1 }, { char: '\u2069', count: 1 }],
+    },
+    {
+      id: 'override-by-control', kind: 'text',
+      title: 'A word displayed backwards by U+202E',
+      input: 'the mirror says ‮dont‬ to me',
+      expect: 'untouched',
+      why: 'The reader sees “tnod”. The node holds “dont”. An edit to the node is an edit to a word nobody read; “don’t” would display as “t’nod”.',
+      build: (stage) => para(stage, 'the mirror says ‮dont‬ to me'),
+      target: (ctx) => ctx.p,
+    },
+    {
+      id: 'override-by-css', kind: 'text',
+      title: 'A word displayed backwards by CSS alone',
+      input: 'dont',
+      expect: 'untouched',
+      why: 'The text contains no bidi control characters. The span’s inline unicode-bidi and direction rules set the computed style that reverses the display.',
+      build(stage) {
+        const p = h('p', { class: 'post' }, 'the mirror says ',
+          h('span', { class: 'mirrored', style: 'unicode-bidi:bidi-override;direction:rtl', text: 'dont' }), ' to me');
+        stage.append(p);
+        return scope(stage, { p });
+      },
+
+
+      target: (ctx) => ctx.q('.mirrored'),
+    },
+    {
+      id: 'label-renormalised', kind: 'anchor',
+      title: 'The chosen button is re-rendered with its accent decomposed',
+      expect: { stay: '[data-who="cafe"]' },
+      pickLabel: 'Café',
+      why: 'Same place, same menu, same word. “Café” and “Café” are canonically equivalent: one label in two spellings, not two labels.',
+      build(stage) {
+        const nav = menu(stage, [['bar', 'Bar'], ['cafe', 'Café'], ['shop', 'Shop']]);
+        return scope(stage, { nav });
+      },
+      pick: (ctx) => ctx.q('[data-who="cafe"]'),
+      steps: [{ label: 'Re-render the menu from a decomposed source', run(ctx) {
+        ctx.nav.replaceChildren(...[['bar', 'Bar'], ['cafe', 'Café'], ['shop', 'Shop']]
+          .map(([who, label]) => h('button', { type: 'button', 'data-who': who, text: label })));
+      } }],
+    },
+    {
+      id: 'homoglyph-heir', kind: 'anchor',
+      title: 'The chosen button is gone; a look-alike takes its place',
+      expect: 'refuse',
+      pickLabel: 'Pay €40',
+      why: 'The heir reads “Pay €40” to every eye, but its a is Cyrillic U+0430. No normalisation form makes them equal. Looking the same is not being the same.',
+      build(stage) {
+        const form = h('form', { class: 'checkout', style: 'display:flex;gap:8px;align-items:center;padding:8px;border:1px solid #ddd' },
+          h('span', { text: 'Basket: 2 items' }),
+          h('button', { type: 'button', 'data-who': 'pay', text: 'Pay €40' }));
+        stage.append(form);
+        return scope(stage, { form });
+      },
+      pick: (ctx) => ctx.q('[data-who="pay"]'),
+      steps: [{ label: 'Swap in the look-alike', run(ctx) {
+        ctx.q('[data-who="pay"]').replaceWith(h('button', { type: 'button', 'data-who': 'heir', text: 'Pаy €40' }));
+      } }],
+    },
+  ],
+});
+
+
+})();
+const shortLabels={"01": "“A page is loaded once.”", "07": "“The first shape in a slot is the finished thing.”", "19": "“One bad item may stand for the whole batch.”", "02": "“A DOM node is a thing.”", "06": "“Where a thing was, it still is.”", "12": "“A mask is a face.”", "20": "“The first thing that looks like the body is the body.”", "03": "“If it is on the page, a search of the document will find it.”", "10": "“One tab is one document; the top window can see it all.”", "17": "“If the arriving node matches, nothing inside it needs a look.”", "18": "“If the reader cannot see it yet, the text can wait.”", "13": "“A button is what it says.”", "14": "“The word my eye reads is the string the page stores.”"};
+</script>
+<script>
+const el=Museum.h, room=document.querySelector('#room'), entrance=document.querySelector('#entrance');
+const catalogue=JSON.parse(document.getElementById('museum-catalogue').textContent);
+const catalogueByNumber=new Map(catalogue.map(ex=>[ex.number,ex]));
+function showBidiControls(text){
+ return text.replace(/\p{Bidi_Control}/gu,
+  char=>'\\u'+char.codePointAt(0).toString(16).toUpperCase().padStart(4,'0'));
+}
+const allJSON=document.getElementById('all-json');
+document.getElementById('collection-details').addEventListener('toggle',function(){
+ if(this.open && !allJSON.textContent)allJSON.textContent=showBidiControls(JSON.stringify(catalogue,null,2));
+});
+function expectedJSON(ex){
+ const details=el('details',{class:'expectation-sheet'},el('summary',{text:'Machine-readable expectations'}));
+ details.append(el('pre',{text:showBidiControls(JSON.stringify(catalogueByNumber.get(ex.number),null,2))}));
+ return details;
+}
+const halls=document.querySelector('#hall-list');
+for (const hall of new Set(collection.map(ex=>ex.room))){
+ const list=el('ul'); for(const ex of collection.filter(ex=>ex.room===hall)){
+ list.append(el('li',{},el('span',{class:'num',text:ex.number}),el('a',{href:'#room-'+ex.number,text:ex.name}),el('i',{text:shortLabels[ex.number]})))}
+ halls.append(el('section',{class:'hall'},el('h3',{text:hall}),list))
+}
+const tray=document.querySelector('#tray'),sort=document.querySelector('#sort'),feedback=document.querySelector('#feedback');
+function fileRow(title){
+ const b=el('button',{type:'button',text:'Delete','aria-label':'Delete beside '+title});
+ b.disabled=true;b.onclick=()=>{sortPlacard.hidden=false;feedback.textContent=title.startsWith('Signed')?'Yes. Same document, different chair.':'That chair now belongs to Draft. Try the other Delete.'};
+ return el('div',{class:'drawer'},el('span',{text:title}),b)
+}
+const draft=fileRow('Draft confession.txt'), signed=fileRow('Signed confession.txt');
+const sortPlacard=document.getElementById('sort-placard');
+function resetTwins(){sortPlacard.hidden=true;tray.replaceChildren(draft,signed);tray.querySelectorAll('button').forEach(b=>b.disabled=true);sort.textContent='Sort the files';feedback.textContent='';document.querySelector('#prompt').textContent='Keep your eye on the Delete beside Signed confession.'}
+resetTwins();sort.onclick=()=>{if(tray.firstChild===signed){resetTwins();return}tray.prepend(signed);tray.querySelectorAll('button').forEach(b=>b.disabled=false);sort.textContent='Start again';document.querySelector('#prompt').textContent='Which Delete still belongs to the file you chose?'};
+function specimen(c,ex){
+ const stage=el('div',{class:'stage'}),controls=el('div',{class:'controls'}),column=el('div'),notes=el('div');
+ notes.append(el('h3',{text:c.title}));if(c.pickLabel)notes.append(el('p',{text:'Follow '+c.pickLabel+'.'}));
+ const offerReset=()=>{if(controls.querySelector('.reset'))return;const again=el('button',{type:'button',class:'reset',text:'Reset specimen'});again.onclick=reset;controls.append(again)};
+ const reset=()=>{stage.replaceChildren();controls.replaceChildren();const ctx=c.build(stage,offerReset);c.pick?.(ctx)?.classList.add('pick');
+ for(const [i,step] of (c.steps||[]).entries()){const b=el('button',{type:'button',text:step.label});b.disabled=i>0;b.onclick=async()=>{b.disabled=true;await step.run(ctx);if(i+1<c.steps.length)controls.children[i+1].disabled=false};controls.append(b)}
+ if(c.steps?.length)offerReset();
+ else stage.addEventListener('click',()=>{const watch=new MutationObserver(()=>{watch.disconnect();offerReset()});watch.observe(stage,{childList:true,subtree:true,characterData:true})},{capture:true,once:true})};
+ reset();
+ const expected=catalogueByNumber.get(ex.number).cases.find(item=>item.id===c.id);
+ const detail=el('div',{class:'case-reading'},el('p',{class:'expected-result',text:expected.expectDescription}),el('p',{text:c.why||ex.invariant}));
+ const markup=el('pre');
+ const inspect=el('details',{},el('summary',{text:'Inspect the specimen’s light DOM'}),markup);
+ function showMarkup(){
+  if(inspect.open)markup.textContent=showBidiControls(stage.innerHTML);
+ }
+ inspect.addEventListener('toggle',showMarkup);
+ const observer=new MutationObserver(showMarkup);
+ inspect.addEventListener('toggle',()=>{observer.disconnect();if(inspect.open)observer.observe(stage,{childList:true,subtree:true,attributes:true,characterData:true})});
+ if(ex.number==='18'){stage.tabIndex=0;stage.setAttribute('aria-label','Scrollable far shelf');}notes.append(detail);column.append(stage,controls,inspect);return el('section',{class:'case','data-case-id':c.id},notes,column)
+}
+const labelSignatures = {
+ '01':'Sophie','02':'Sophie','03':'Florence','06':'Florence','07':'Sophie','10':'Sophie','12':'Sophie','13':'Florence',
+ '14':'Sophie','17':'Sophie','18':'Sophie','19':'Sophie','20':'Sophie'
+};
+const epigraphs = {"01": {"lines": ["All the world’s a stage,", "And all the men and women merely players.", "They have their exits and their entrances,"], "by": "William Shakespeare, As You Like It"}, "02": {"lines": ["…ending with the grin, which remained some time after the rest of it had gone."], "by": "Lewis Carroll, Alice’s Adventures in Wonderland"}, "03": {"lines": ["O God, I could be bounded in a nutshell and count myself a king of infinite space, were it not that I have bad dreams."], "by": "William Shakespeare, Hamlet"}, "06": {"lines": ["And so, of these, which is the natural man", "And which the spirit? Who deciphers them?"], "by": "William Shakespeare, The Comedy of Errors"}, "07": {"lines": ["I do not paint its being, I paint its passage."], "by": "Michel de Montaigne, Essays, tr. Charles Cotton"}, "10": {"lines": ["There is no such land. The very idea of it is utterly inconceivable."], "by": "Edwin A. Abbott, Flatland"}, "12": {"lines": ["“Who are you? You are not Sunday;” and another anarchist added in a heavier voice, “And you are not Thursday.”"], "by": "G. K. Chesterton, The Man Who Was Thursday"}, "13": {"lines": ["False face must hide what the false heart doth know."], "by": "William Shakespeare, Macbeth"}, "14": {"lines": [["“The question is,” said Alice, “whether you ", ["can"], " make words mean so many different things.”"]], "by": "Lewis Carroll, Through the Looking-Glass"}, "17": {"lines": ["(I am large, I contain multitudes.)"], "by": "Walt Whitman, Song of Myself"}, "18": {"lines": ["…the race is not to the swift, … but time and chance happeneth to them all."], "by": "Ecclesiastes, King James Version"}, "19": {"lines": ["…but one sinner destroyeth much good."], "by": "Ecclesiastes, King James Version"}};
+function epigraph(ex){const e=epigraphs[ex.number];if(!e)return null;
+ const q=el('blockquote',{});e.lines.forEach((ln,i)=>{if(i)q.append(el('br',{}));
+  (Array.isArray(ln)?ln:[ln]).forEach(part=>q.append(Array.isArray(part)?el('em',{text:part[0]}):document.createTextNode(part)))});
+ return el('figure',{class:'epigraph'},q,el('figcaption',{text:e.by}));}
+function wallPlacard(ex, level) {
+ const card=el('header',{class:'wall-card room-head'});
+ card.append(el('p',{class:'eyebrow',text:'Exhibit '+ex.number+' · '+ex.room}),
+   el(level,{class:'wall-title',text:ex.name,tabindex:'-1'}),
+   ...[epigraph(ex)].filter(Boolean),
+   el('p',{class:'belief',text:ex.assumption}),
+   el('p',{class:'inscription',text:ex.invariant}));
+ if(ex.provenance)card.append(el('p',{class:'origin',text:ex.provenance}));
+ if(labelSignatures[ex.number])card.append(el('p',{class:'signature',text:labelSignatures[ex.number]}));
+ return card;
+}
+document.getElementById('entrance-placard').append(wallPlacard(collection.find(ex=>ex.number==='06'),'h2'));
+function visit(){const ex=collection.find(e=>'#room-'+e.number===location.hash);const reading=location.hash==='#essay';document.getElementById('essay').hidden=!reading;entrance.hidden=!!ex||reading;document.querySelector('.colophon').hidden=!!ex||reading;document.querySelector('footer').hidden=!!ex||reading;room.hidden=!ex;
+ if(reading){const h=document.querySelector(location.hash+' h1');document.title=h.textContent+' · Museum of Hostile DOMs';window.scrollTo(0,0);h.tabIndex=-1;h.focus({preventScroll:true});return}
+ if(!ex){document.title='The Museum of Hostile DOMs';if(location.hash==='#expectations')document.getElementById('expectations').scrollIntoView();else if(location.hash==='#directory')halls.parentNode.scrollIntoView();else window.scrollTo(0,0);return}
+ document.title=ex.name+' · Museum of Hostile DOMs';const head=wallPlacard(ex,'h1');
+ const heading=head.querySelector('h1');
+ room.replaceChildren(head,expectedJSON(ex));queueMicrotask(()=>{const sig=head.querySelector('.signature');if(sig)head.append(sig)});
+ if(ex.number==='20')head.append(el('p',{text:'Which words belong to the commenter? Look first at the badge, then at the sentence beneath it.'}));
+ if(ex.number==='10')head.append(el('p',{text:'All four gallery frames share the page’s origin. Use them to explore separate documents and frame sizes.'}));
+ if(ex.number==='01')head.append(el('p',{text:'Here the route changes inside the specimen; the gallery keeps your place.'}));
+ for(const c of ex.cases)room.append(specimen(c,ex));
+ if(['02','06'].includes(ex.number))room.append(el('a',{class:'companion',href:'#essay',text:'The essay · Still the thing I meant'}));
+ if(['06','20'].includes(ex.number)){const other=collection.find(e=>e.number===(ex.number==='06'?'20':'06'));room.append(el('a',{class:'companion',href:'#room-'+other.number,text:'Companion room · '+other.name}))}
+ room.append(el('a',{class:'companion',href:'#directory',text:'Back to the halls'}));window.scrollTo(0,0);heading.focus({preventScroll:true})
+}
+window.addEventListener('hashchange',visit);visit();
+</script></body></html>
