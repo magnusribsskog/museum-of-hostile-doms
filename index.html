@@ -9,7 +9,7 @@ colophon carries the notices. Credited epigraphs and translations have
 their own terms or public-domain status.
 -->
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; frame-src about:; style-src 'unsafe-inline'; script-src 'sha256-tPpOLtOENWk0nV8yNCLJOe9HnG7k3GGqtnPP5wFIfqM=' 'sha256-wI032ARyMCwIfPQZeFYZI3E+aOqsUW3k2xBgMlo4wHY='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; frame-src about:; style-src 'unsafe-inline'; script-src 'sha256-tPpOLtOENWk0nV8yNCLJOe9HnG7k3GGqtnPP5wFIfqM=' 'sha256-byfsTj4VA6CHEwoPbjBkQHGaq7jdh/n+SuneRN7N5UA='">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Museum of Hostile DOMs</title>
 <style>
@@ -2431,6 +2431,7 @@ function wallPlacard(ex, level) {
  return card;
 }
 document.getElementById('entrance-placard').append(wallPlacard(collection.find(ex=>ex.number==='06'),'h2'));
+if(location.protocol==='file:')document.querySelector('nav[aria-label="Online reading pages"]')?.remove(); // a downloaded copy has no rooms.html or essay.html beside it, and the halls and essay are here
 function visit(){const ex=collection.find(e=>'#room-'+e.number===location.hash);const reading=location.hash==='#essay';document.getElementById('essay').hidden=!reading;entrance.hidden=!!ex||reading;document.querySelector('.colophon').hidden=!!ex||reading;document.querySelector('footer').hidden=!!ex||reading;room.hidden=!ex;
  if(reading){const h=document.querySelector(location.hash+' h1');document.title=h.textContent+' · Museum of Hostile DOMs';window.scrollTo(0,0);h.tabIndex=-1;h.focus({preventScroll:true});return}
  if(!ex){document.title='The Museum of Hostile DOMs';if(location.hash==='#expectations')document.getElementById('expectations').scrollIntoView();else if(location.hash==='#directory')halls.parentNode.scrollIntoView();else window.scrollTo(0,0);return}
