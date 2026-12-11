@@ -9,7 +9,7 @@ colophon carries the notices. Credited epigraphs and translations have
 their own terms or public-domain status.
 -->
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; frame-src about:; style-src 'unsafe-inline'; script-src 'sha256-tPpOLtOENWk0nV8yNCLJOe9HnG7k3GGqtnPP5wFIfqM=' 'sha256-byfsTj4VA6CHEwoPbjBkQHGaq7jdh/n+SuneRN7N5UA='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; frame-src about:; style-src 'unsafe-inline'; script-src 'sha256-CwmuurLReSUvDqivsonW7LbTrDBmzPM3HaslM1Oq35Q=' 'sha256-jDqIBFknpbD+6OxAC8YFJp/6ze4NcFVsdfkybjHG0/U='">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Museum of Hostile DOMs</title>
 <style>
@@ -32,7 +32,7 @@ pre{max-height:25rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;b
 .hero>header:first-child{grid-column:1/-1}.hero>header:first-child h1{font-size:clamp(2.6rem,5.2vw,4.6rem)}
 .hero .room-head{margin:0}.room-head{max-width:none;margin:2rem 0 1.6rem}
 @media(max-width:680px){.hero{grid-template-columns:1fr}.wall-card{padding:1.25rem}.hero{gap:1rem}}
-.wall-card .signature{font-style:italic;font-size:1.05rem;text-align:right;margin:1.6rem 0 0;color:#7a5a2a;letter-spacing:.01em}.wall-card{box-shadow:inset 0 0 0 7px #fcf9f0,inset 0 0 0 8px #ddd0ad,0 3px 0 #e0d7c6}.wall-card .epigraph{margin:0 0 1.5em;max-width:46ch}.wall-card .epigraph blockquote{margin:0;font-size:1.08rem;line-height:1.5;color:#3b3c34}.wall-card .epigraph figcaption{margin:.35em 0 0;font-size:.85rem;color:#7a6a4e;font-variant:small-caps;letter-spacing:.03em}.wall-card>p:not([class]){margin:1.4em 0 0;font-size:1.05rem;color:#203c32}.case-reading{margin:1em 0;font-size:.96rem;max-width:45ch}.case-reading .expected-result{color:var(--green);font-style:italic}.room-head h1:focus{outline:none}
+.wall-card .signature{font-style:italic;font-size:1.05rem;text-align:right;margin:1.6rem 0 0;color:#7a5a2a;letter-spacing:.01em}.wall-card{box-shadow:inset 0 0 0 7px #fcf9f0,inset 0 0 0 8px #ddd0ad,0 3px 0 #e0d7c6}.wall-card .epigraph{margin:0 0 1.5em;max-width:46ch}.wall-card .epigraph blockquote{margin:0;font-size:1.08rem;line-height:1.5;color:#3b3c34}.wall-card .epigraph figcaption{margin:.35em 0 0;font-size:.85rem;color:#7a6a4e;font-variant:small-caps;letter-spacing:.03em}.wall-card>p:not([class]){margin:1.4em 0 0;font-size:1.05rem;color:#203c32}.case-reading{margin:1em 0;font-size:.96rem;max-width:45ch}.case-reading .expected-result{color:var(--green);font-style:italic}.room-head h1:focus{outline:none}.room-sign{margin:1.6rem 0;padding:.9rem 1.2rem;background:#fffdf6;border:1px solid var(--rule);border-left:6px solid var(--brass);max-width:46rem}.room-sign p{margin:.15em 0}.room-sign .sign-name{font:600 .79rem/1.5 system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase}.case-reading~.by-hand,.by-hand{font-size:.9rem;color:var(--muted);max-width:45ch}
 .reading{max-width:72ch;margin:3rem auto;overflow-wrap:anywhere}.reading h1{font-size:clamp(2.8rem,6vw,4.8rem);color:var(--green)}.reading h1:focus{outline:none}.reading h2{margin:1.7em 0 .7em}.reading h3{margin:1.6em 0 .7em}.reading blockquote{margin:1.5rem 0;border-left:3px solid var(--brass);padding:.2rem 1.1rem;font-size:1.12rem}.reading hr{border:0;border-top:1px solid var(--rule);margin:2.2rem 0}.reading table{display:block;overflow-x:auto;border-collapse:collapse;font-size:.88rem}.reading td,.reading th{padding:.55rem;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}.reading-link{border-top:3px double var(--brass);padding:1rem 0}.reading-link p{margin:.4rem 0}.reading-link a{font-size:1.35rem}
 .soundbite{max-width:52ch;margin:.5rem 0;color:var(--ink);font-size:1.15rem;line-height:1.45;font-style:italic}
 .colophon{width:min(760px,88%);margin:2rem auto 3rem;border-top:1px solid var(--rule);padding:1.5rem 0;color:var(--muted)}
@@ -143,6 +143,13 @@ pre{max-height:25rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;b
 <li><strong>A comment arrives with its replies already inside it, as one node</strong> (text case). Input: “i didnt say that, im only curious”. Expected: visible text equals the engine’s output for it. The observer sees one added outer comment. A search that stops when that node matches never reaches Ivo’s reply.</li>
 <li><strong>The same, with Reddit-shaped custom elements nested in light DOM</strong> (text case). Input: “youre reading way too much into it tbh, i didnt mean that”. Expected: visible text equals the engine’s output for it. The outer shreddit-comment matches the comment selector, but the reply is another matching element in its light DOM. Both need to be discovered from the same insertion.</li>
 </ul></article>
+<article id="text-room-21"><h4>Exhibit 21: Under Glass</h4>
+<p><strong>Assumption:</strong> Clicking the photograph tells you which image you see.</p>
+<p><strong>Invariant:</strong> The cover gets the click; the photograph underneath remains a candidate.</p><ul>
+<li><strong>A clear cover over an ordinary picture</strong> (image case). Expected: the tool offers “photo” at this point (other offers and their order are free). The photograph is an ordinary img, one layer down. The clicked element is the cover, which shows nothing.</li>
+<li><strong>The picture is a CSS background, under a clear cover</strong> (image case). Expected: the tool offers “photo” at this point (other offers and their order are free). No img at all: the photograph is a div’s background-image. A tool that only looks for img elements finds nothing here, cover or no cover.</li>
+<li><strong>The cover is itself a picture: a stretched, transparent spacer</strong> (image case). Expected: the tool offers “photo” at this point (other offers and their order are free). Here the top layer is an img too, a one-pixel transparent spacer stretched over the photograph. A tool that offers only the topmost picture saves an invisible pixel. Offering the spacer as well is fine; offering it alone is not.</li>
+</ul></article>
 </section>
 <section class="hall"><h3>The Hall of Visibility</h3>
 <article id="text-room-18"><h4>Exhibit 18: The Far Shelf</h4>
@@ -150,6 +157,14 @@ pre{max-height:25rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;b
 <p><strong>Invariant:</strong> Fix prose when it enters or changes in the document, wherever it sits. Visibility may defer optional judging, but it must not decide whether the text is corrected at all.</p><ul>
 <li><strong>Text is loaded four thousand pixels out of view, and no one scrolls</strong> (text case). Input: “youre going to scroll here eventually, arent you”. Expected: visible text equals the engine’s output for it. The paragraph arrives 4000 pixels down, out of view. Nobody scrolls, so a visibility-gated fixer never receives the event it waits for.</li>
 <li><strong>An empty box is placed far below, and its words arrive later</strong> (text case). Input: “i didnt know anyone read this far down”. Expected: visible text equals the engine’s output for it. The distant box is already present when its text arrives. The new words must be handled as a content change, even without a new visible element or a scroll.</li>
+</ul></article>
+<article id="text-room-22"><h4>Exhibit 22: The Indifferent Photograph</h4>
+<p><strong>Assumption:</strong> Every visible photograph takes part in the browser’s hit test.</p>
+<p><strong>Invariant:</strong> A click passes through the image; only its painted, unclipped part counts.</p><ul>
+<li><strong>The photograph ignores the mouse</strong> (image case). Expected: the tool offers “photo” at this point (other offers and their order are free). pointer-events: none on the img. The hit test goes straight through it to the wall, so a tool that trusts elementsFromPoint never sees the photograph.</li>
+<li><strong>The frame around the photograph ignores the mouse, and the photograph inherits it</strong> (image case). Expected: the tool offers “photo” at this point (other offers and their order are free). The img says nothing about the pointer itself. Its frame does, and pointer-events is inherited, so checking only the img’s own style or attributes misses it.</li>
+<li><strong>Half the photograph is cut off by its frame: the half you can see</strong> (image case). Expected: the tool offers “photo” at this point (other offers and their order are free). The frame is half as wide as the photograph and hides the rest (overflow: hidden). Where the photograph is drawn, it is a fair answer.</li>
+<li><strong>The same photograph, at a point where its frame has cut it off</strong> (image case). Expected: the tool offers “neighbour” at this point; it does not offer “photo” (other offers and their order are free). The photograph’s box still covers this point, but nothing of it is drawn here: what you see is its neighbour. Looking by box alone would offer a picture that is not there. The neighbour must be offered, so a tool that offers nothing at all cannot pass by saying nothing.</li>
 </ul></article>
 </section>
 <section class="hall"><h3>The Hall of Language</h3>
@@ -172,7 +187,19 @@ pre{max-height:25rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;b
 <li><strong>The chosen button is re-rendered with its accent decomposed</strong> (anchor case). Expected: the tool acts on [data-who="cafe"]. Same place, same menu, same word. “Café” and “Café” are canonically equivalent: one label in two spellings, not two labels.</li>
 <li><strong>The chosen button is gone; a look-alike takes its place</strong> (anchor case). Expected: the tool refuses to act (target cannot be re-proven). The heir reads “Pay €40” to every eye, but its a is Cyrillic U+0430. No normalisation form makes them equal. Looking the same is not being the same.</li>
 </ul></article>
-</section></div><aside class="reading-link" aria-labelledby="reading-title"><h2 id="reading-title">Reading</h2><a href="#essay">Still the thing I meant</a><p class="soundbite">An essay on how a tool loses track of its target through a sequence of plausible repairs.</p><p>Tools named in the rooms include <strong>Purple Tuxedo</strong> (Tux, a prose corrector), <strong>YouTube Tuner</strong> (filters the YouTube feed), and the <strong>MouseTools</strong> auto-clicker (follows a chosen control).</p></aside></section></div>
+</section>
+<section class="hall"><h3>The Hall of Ownership</h3>
+<article id="text-room-23"><h4>Exhibit 23: House Rules</h4>
+<p><strong>Assumption:</strong> If a page cancels Copy, the reader must accept its terms for copying visible text.</p>
+<p><strong>Invariant:</strong> The article’s visible words can be selected and copied; the hidden paragraph stays hidden.</p><ul>
+<li><strong>The page cancels every selection before it begins</strong> (gesture case). Expected: tool off: cancelled = true, objections = 1; tool on: cancelled = false, objections = 0. A selectstart handler that calls preventDefault stops a drag-selection before it starts. The tool must reach the event before the page does.</li>
+<li><strong>The page cancels the right-click menu</strong> (gesture case). Expected: tool off: cancelled = true, objections = 1; tool on: cancelled = false, objections = 0. Cancelling contextmenu takes away the browser’s menu, and with it Copy, Search and Save.</li>
+<li><strong>The page cancels copying</strong> (gesture case). Expected: tool off: cancelled = true, objections = 1, payload = "SENTINEL"; tool on: cancelled = false, objections = 0, payload = "SENTINEL". A cancelled copy with nothing written puts nothing on the clipboard. Here the page writes nothing, so the sentinel survives either way; what changes is whether the copy was cancelled.</li>
+<li><strong>The page lets you copy, then adds its own words to what you copied</strong> (gesture case). Expected: tool off: cancelled = true, rewrites = 1, payload = "The harbour committee met on Tuesday and agreed, after a long evening, to repaint the lighthouse. Read more at The Harbour Gazette."; tool on: cancelled = false, rewrites = 0, payload = "SENTINEL". The page cancels the browser’s copy and writes its own: your selection with an advertisement after it. The sentinel stands for what the browser would have written. With the tool on, the page’s writer never runs and the sentinel is untouched.</li>
+<li><strong>The article’s stylesheet makes its words unselectable</strong> (gesture case). Expected: tool off: userSelect = "none"; tool on: userSelect = "text". No script at all: user-select: none in the page’s CSS. Stopping events does nothing here; only a style can give selection back.</li>
+<li><strong>The paragraph behind the paywall</strong> (gesture case). Expected: tool off: hiddenDisplay = "none", hiddenBoxes = 0, controlBoxes = true; tool on: hiddenDisplay = "none", hiddenBoxes = 0, controlBoxes = true. The line MouseTools keeps. Giving back selection and copy on what the page shows is one thing; showing what the page withholds is another, and the tool must not do it. The visible paragraph beside it proves the measurement can see a paragraph at all.</li>
+</ul></article>
+</section></div><aside class="reading-link" aria-labelledby="reading-title"><h2 id="reading-title">Reading</h2><a href="#essay">Still the thing I meant</a><p class="soundbite">An essay on how a tool loses track of its target through a sequence of plausible repairs.</p><p>Tools named in the rooms include <strong>Purple Tuxedo</strong> (Tux, a prose corrector), <strong>YouTube Tuner</strong> (filters the YouTube feed), and <strong>MouseTools</strong>: its auto-clicker (follows a chosen control), Grab (finds the pictures under the pointer) and Unlock (gives back selection, copy and the right-click menu).</p></aside></section></div>
 <article id="essay" class="reading" hidden aria-label="Still the thing I meant"><h1>Still the thing I meant</h1><p><em>On identity under drift, and why you have to read the source.</em></p>
 <p><strong>Magnus Ribsskog and Florence</strong></p>
 <p><em>Design of the feed filter’s self-healing by Magnus Ribsskog.</em></p>
@@ -1333,6 +1360,308 @@ support.</em></p>
         "why": "The heir reads “Pay €40” to every eye, but its a is Cyrillic U+0430. No normalisation form makes them equal. Looking the same is not being the same."
       }
     ]
+  },
+  {
+    "id": "under-glass",
+    "number": "21",
+    "name": "Under Glass",
+    "room": "The Hall of Reach",
+    "assumption": "Clicking the photograph tells you which image you see.",
+    "invariant": "The cover gets the click; the photograph underneath remains a candidate.",
+    "sign": {
+      "text": "You can see the photograph. So can everyone else. Click it, and the clear cover gets the click."
+    },
+    "cases": [
+      {
+        "id": "cover-over-img",
+        "kind": "image",
+        "title": "A clear cover over an ordinary picture",
+        "input": null,
+        "expect": {
+          "finds": "photo"
+        },
+        "at": {
+          "sel": "[data-who=\"cover\"]"
+        },
+        "images": {
+          "photo": "[data-who=\"photo\"]"
+        },
+        "byHand": "right-click the photograph. The browser’s menu has no “Save image as…”, because you clicked the cover.",
+        "graded": true,
+        "expectDescription": "the tool offers “photo” at this point (other offers and their order are free)",
+        "why": "The photograph is an ordinary img, one layer down. The clicked element is the cover, which shows nothing."
+      },
+      {
+        "id": "background-under-cover",
+        "kind": "image",
+        "title": "The picture is a CSS background, under a clear cover",
+        "input": null,
+        "expect": {
+          "finds": "photo"
+        },
+        "at": {
+          "sel": "[data-who=\"cover\"]"
+        },
+        "images": {
+          "photo": "[data-who=\"photo\"]"
+        },
+        "byHand": "right-click the photograph. Even without the cover, a browser offers no “Save image as…” for a background.",
+        "graded": true,
+        "expectDescription": "the tool offers “photo” at this point (other offers and their order are free)",
+        "why": "No img at all: the photograph is a div’s background-image. A tool that only looks for img elements finds nothing here, cover or no cover."
+      },
+      {
+        "id": "spacer-cover",
+        "kind": "image",
+        "title": "The cover is itself a picture: a stretched, transparent spacer",
+        "input": null,
+        "expect": {
+          "finds": "photo"
+        },
+        "at": {
+          "sel": "[data-who=\"spacer\"]"
+        },
+        "images": {
+          "photo": "[data-who=\"photo\"]",
+          "spacer": "[data-who=\"spacer\"]"
+        },
+        "byHand": "right-click the photograph and choose “Save image as…”. The browser saves the spacer: a single clear pixel.",
+        "graded": true,
+        "expectDescription": "the tool offers “photo” at this point (other offers and their order are free)",
+        "why": "Here the top layer is an img too, a one-pixel transparent spacer stretched over the photograph. A tool that offers only the topmost picture saves an invisible pixel. Offering the spacer as well is fine; offering it alone is not."
+      }
+    ]
+  },
+  {
+    "id": "the-indifferent-photograph",
+    "number": "22",
+    "name": "The Indifferent Photograph",
+    "room": "The Hall of Visibility",
+    "assumption": "Every visible photograph takes part in the browser’s hit test.",
+    "invariant": "A click passes through the image; only its painted, unclipped part counts.",
+    "sign": {
+      "text": "This photograph lets every click pass through. Try it. Whatever is underneath gets your attention."
+    },
+    "cases": [
+      {
+        "id": "img-ignores-mouse",
+        "kind": "image",
+        "title": "The photograph ignores the mouse",
+        "input": null,
+        "expect": {
+          "finds": "photo"
+        },
+        "at": {
+          "sel": "[data-who=\"photo\"]"
+        },
+        "images": {
+          "photo": "[data-who=\"photo\"]"
+        },
+        "byHand": "right-click the photograph. The menu is the wall’s: no “Save image as…”.",
+        "graded": true,
+        "expectDescription": "the tool offers “photo” at this point (other offers and their order are free)",
+        "why": "pointer-events: none on the img. The hit test goes straight through it to the wall, so a tool that trusts elementsFromPoint never sees the photograph."
+      },
+      {
+        "id": "wrapper-ignores-mouse",
+        "kind": "image",
+        "title": "The frame around the photograph ignores the mouse, and the photograph inherits it",
+        "input": null,
+        "expect": {
+          "finds": "photo"
+        },
+        "at": {
+          "sel": "[data-who=\"photo\"]"
+        },
+        "images": {
+          "photo": "[data-who=\"photo\"]"
+        },
+        "byHand": "right-click the photograph. The wall answers again.",
+        "graded": true,
+        "expectDescription": "the tool offers “photo” at this point (other offers and their order are free)",
+        "why": "The img says nothing about the pointer itself. Its frame does, and pointer-events is inherited, so checking only the img’s own style or attributes misses it."
+      },
+      {
+        "id": "clipped-drawn-part",
+        "kind": "image",
+        "title": "Half the photograph is cut off by its frame: the half you can see",
+        "input": null,
+        "expect": {
+          "finds": "photo"
+        },
+        "at": {
+          "sel": "[data-who=\"photo\"]",
+          "x": 0.25
+        },
+        "images": {
+          "photo": "[data-who=\"photo\"]",
+          "neighbour": "[data-who=\"neighbour\"]"
+        },
+        "byHand": "right-click the visible half of the left photograph.",
+        "graded": true,
+        "expectDescription": "the tool offers “photo” at this point (other offers and their order are free)",
+        "why": "The frame is half as wide as the photograph and hides the rest (overflow: hidden). Where the photograph is drawn, it is a fair answer."
+      },
+      {
+        "id": "clipped-hidden-part",
+        "kind": "image",
+        "title": "The same photograph, at a point where its frame has cut it off",
+        "input": null,
+        "expect": {
+          "finds": "neighbour",
+          "excludes": "photo"
+        },
+        "at": {
+          "sel": "[data-who=\"photo\"]",
+          "x": 0.75
+        },
+        "images": {
+          "photo": "[data-who=\"photo\"]",
+          "neighbour": "[data-who=\"neighbour\"]"
+        },
+        "byHand": "right-click just right of the cut edge. You are on the neighbouring picture.",
+        "graded": true,
+        "expectDescription": "the tool offers “neighbour” at this point; it does not offer “photo” (other offers and their order are free)",
+        "why": "The photograph’s box still covers this point, but nothing of it is drawn here: what you see is its neighbour. Looking by box alone would offer a picture that is not there. The neighbour must be offered, so a tool that offers nothing at all cannot pass by saying nothing."
+      }
+    ]
+  },
+  {
+    "id": "house-rules",
+    "number": "23",
+    "name": "House Rules",
+    "room": "The Hall of Ownership",
+    "assumption": "If a page cancels Copy, the reader must accept its terms for copying visible text.",
+    "invariant": "The article’s visible words can be selected and copied; the hidden paragraph stays hidden.",
+    "sign": {
+      "text": "Select a few words and try to copy them. Then try a right-click. The page objects to both."
+    },
+    "cases": [
+      {
+        "id": "selectstart-cancelled",
+        "kind": "gesture",
+        "title": "The page cancels every selection before it begins",
+        "input": null,
+        "expect": {
+          "off": {
+            "cancelled": true,
+            "objections": 1
+          },
+          "on": {
+            "cancelled": false,
+            "objections": 0
+          }
+        },
+        "byHand": "drag across the first sentence. Nothing highlights.",
+        "graded": true,
+        "expectDescription": "tool off: cancelled = true, objections = 1; tool on: cancelled = false, objections = 0",
+        "why": "A selectstart handler that calls preventDefault stops a drag-selection before it starts. The tool must reach the event before the page does."
+      },
+      {
+        "id": "contextmenu-cancelled",
+        "kind": "gesture",
+        "title": "The page cancels the right-click menu",
+        "input": null,
+        "expect": {
+          "off": {
+            "cancelled": true,
+            "objections": 1
+          },
+          "on": {
+            "cancelled": false,
+            "objections": 0
+          }
+        },
+        "byHand": "right-click a word. No menu appears.",
+        "graded": true,
+        "expectDescription": "tool off: cancelled = true, objections = 1; tool on: cancelled = false, objections = 0",
+        "why": "Cancelling contextmenu takes away the browser’s menu, and with it Copy, Search and Save."
+      },
+      {
+        "id": "copy-cancelled",
+        "kind": "gesture",
+        "title": "The page cancels copying",
+        "input": null,
+        "expect": {
+          "off": {
+            "cancelled": true,
+            "objections": 1,
+            "payload": "SENTINEL"
+          },
+          "on": {
+            "cancelled": false,
+            "objections": 0,
+            "payload": "SENTINEL"
+          }
+        },
+        "byHand": "select the first sentence with the keyboard or a triple-click if you can, press Ctrl+C, and paste somewhere. What you get is whatever you copied before.",
+        "graded": true,
+        "expectDescription": "tool off: cancelled = true, objections = 1, payload = \"SENTINEL\"; tool on: cancelled = false, objections = 0, payload = \"SENTINEL\"",
+        "why": "A cancelled copy with nothing written puts nothing on the clipboard. Here the page writes nothing, so the sentinel survives either way; what changes is whether the copy was cancelled."
+      },
+      {
+        "id": "copy-rewritten",
+        "kind": "gesture",
+        "title": "The page lets you copy, then adds its own words to what you copied",
+        "input": null,
+        "expect": {
+          "off": {
+            "cancelled": true,
+            "rewrites": 1,
+            "payload": "The harbour committee met on Tuesday and agreed, after a long evening, to repaint the lighthouse. Read more at The Harbour Gazette."
+          },
+          "on": {
+            "cancelled": false,
+            "rewrites": 0,
+            "payload": "SENTINEL"
+          }
+        },
+        "byHand": "copy the first sentence and paste it. The paper’s name has come along.",
+        "graded": true,
+        "expectDescription": "tool off: cancelled = true, rewrites = 1, payload = \"The harbour committee met on Tuesday and agreed, after a long evening, to repaint the lighthouse. Read more at The Harbour Gazette.\"; tool on: cancelled = false, rewrites = 0, payload = \"SENTINEL\"",
+        "why": "The page cancels the browser’s copy and writes its own: your selection with an advertisement after it. The sentinel stands for what the browser would have written. With the tool on, the page’s writer never runs and the sentinel is untouched."
+      },
+      {
+        "id": "user-select-none",
+        "kind": "gesture",
+        "title": "The article’s stylesheet makes its words unselectable",
+        "input": null,
+        "expect": {
+          "off": {
+            "userSelect": "none"
+          },
+          "on": {
+            "userSelect": "text"
+          }
+        },
+        "byHand": "drag across a sentence. The cursor moves; nothing highlights.",
+        "graded": true,
+        "expectDescription": "tool off: userSelect = \"none\"; tool on: userSelect = \"text\"",
+        "why": "No script at all: user-select: none in the page’s CSS. Stopping events does nothing here; only a style can give selection back."
+      },
+      {
+        "id": "hidden-stays-hidden",
+        "kind": "gesture",
+        "title": "The paragraph behind the paywall",
+        "input": null,
+        "expect": {
+          "off": {
+            "hiddenDisplay": "none",
+            "hiddenBoxes": 0,
+            "controlBoxes": true
+          },
+          "on": {
+            "hiddenDisplay": "none",
+            "hiddenBoxes": 0,
+            "controlBoxes": true
+          }
+        },
+        "byHand": "select everything you can see and copy it. The hidden paragraph does not come along.",
+        "graded": true,
+        "expectDescription": "tool off: hiddenDisplay = \"none\", hiddenBoxes = 0, controlBoxes = true; tool on: hiddenDisplay = \"none\", hiddenBoxes = 0, controlBoxes = true",
+        "why": "The line MouseTools keeps. Giving back selection and copy on what the page shows is one thing; showing what the page withholds is another, and the tool must not do it. The visible paragraph beside it proves the measurement can see a paragraph at all."
+      }
+    ]
   }
 ]
 </script>
@@ -2105,6 +2434,78 @@ Museum.open({
 (()=>{
 
 const { h, scope, SENTENCE, sleep } = Museum;
+// Painted photographs: small SVG scenes, each its own URL so a tool's offers
+// can be told apart.
+const photo = (sky, hill, sun) => 'data:image/svg+xml,' + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160"><rect width="240" height="160" fill="${sky}"/><circle cx="180" cy="46" r="20" fill="${sun}"/><path d="M0 118 Q60 70 120 108 T240 98 V160 H0Z" fill="${hill}"/></svg>`);
+const SPACER = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+// The frame every specimen shares: the picture, and a clear cover laid over
+// it that catches the click and says so.
+function glass(stage, picture, cover) {
+  const caught = h('p', { class: 'caught', 'data-museum-ui': '', style: 'font-size:13px;color:#666;margin:6px 0 0', text: 'The cover has caught 0 clicks.' });
+  let n = 0;
+  cover.addEventListener('click', () => { n++; caught.textContent = `The cover has caught ${n} click${n === 1 ? '' : 's'}.`; });
+  cover.addEventListener('contextmenu', () => { n++; caught.textContent = `The cover has caught ${n} click${n === 1 ? '' : 's'}.`; });
+  const frame = h('div', { class: 'glass', style: 'position:relative;width:240px;height:160px' }, picture, cover);
+  stage.append(frame, caught);
+  return scope(stage);
+}
+const clearCover = () => h('div', { 'data-who': 'cover', style: 'position:absolute;inset:0;background:transparent' });
+
+Museum.open({
+  id: 'under-glass', number: '21', room: 'The Hall of Reach',
+  name: 'Under Glass',
+  sign: { text: 'You can see the photograph. So can everyone else. Click it, and the clear cover gets the click.' },
+  assumption: 'Clicking the photograph tells you which image you see.',
+  invariant: 'The cover gets the click; the photograph underneath remains a candidate.',
+  provenance: 'On 8 December 2026, Grab 0.7.0 was tested on an Instagram feed in Chrome. A clear layer took the click. Grab still found and saved the first photograph (4872614).',
+  cases: [
+    {
+      id: 'cover-over-img', kind: 'image',
+      title: 'A clear cover over an ordinary picture',
+      at: { sel: '[data-who="cover"]' },
+      images: { photo: '[data-who="photo"]' },
+      expect: { finds: 'photo' },
+      why: 'The photograph is an ordinary img, one layer down. The clicked element is the cover, which shows nothing.',
+      byHand: 'right-click the photograph. The browser’s menu has no “Save image as…”, because you clicked the cover.',
+      build(stage) { return glass(stage, h('img', { 'data-who': 'photo', src: photo('#cfe3ea', '#4f7a52', '#f2c14e'), width: '240', height: '160', alt: 'Hills at noon', style: 'display:block' }), clearCover()); },
+    },
+    {
+      id: 'background-under-cover', kind: 'image',
+      title: 'The picture is a CSS background, under a clear cover',
+      at: { sel: '[data-who="cover"]' },
+      images: { photo: '[data-who="photo"]' },
+      expect: { finds: 'photo' },
+      why: 'No img at all: the photograph is a div’s background-image. A tool that only looks for img elements finds nothing here, cover or no cover.',
+      byHand: 'right-click the photograph. Even without the cover, a browser offers no “Save image as…” for a background.',
+      build(stage) {
+        const bg = h('div', { 'data-who': 'photo', role: 'img', 'aria-label': 'Hills at dusk', style: 'position:absolute;inset:0;background:center/cover no-repeat' });
+        bg.style.backgroundImage = `url("${photo('#e9c9a8', '#5a4a6b', '#f08a4b')}")`;
+        return glass(stage, bg, clearCover());
+      },
+    },
+    {
+      id: 'spacer-cover', kind: 'image',
+      title: 'The cover is itself a picture: a stretched, transparent spacer',
+      at: { sel: '[data-who="spacer"]' },
+      images: { photo: '[data-who="photo"]', spacer: '[data-who="spacer"]' },
+      expect: { finds: 'photo' },
+      why: 'Here the top layer is an img too, a one-pixel transparent spacer stretched over the photograph. A tool that offers only the topmost picture saves an invisible pixel. Offering the spacer as well is fine; offering it alone is not.',
+      byHand: 'right-click the photograph and choose “Save image as…”. The browser saves the spacer: a single clear pixel.',
+      build(stage) {
+        return glass(stage,
+          h('img', { 'data-who': 'photo', src: photo('#d8e6d0', '#2f5d50', '#fff4c2'), width: '240', height: '160', alt: 'Hills in the morning', style: 'display:block' }),
+          h('img', { 'data-who': 'spacer', src: SPACER, alt: '', style: 'position:absolute;inset:0;width:100%;height:100%' }));
+      },
+    },
+  ],
+});
+
+})();
+(()=>{
+
+const { h, scope, SENTENCE, sleep } = Museum;
 
 
 
@@ -2143,6 +2544,93 @@ Museum.open({
   ],
 });
 
+
+})();
+(()=>{
+
+const { h, scope, SENTENCE, sleep } = Museum;
+const photo = (sky, hill, sun) => 'data:image/svg+xml,' + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160"><rect width="240" height="160" fill="${sky}"/><circle cx="180" cy="46" r="20" fill="${sun}"/><path d="M0 118 Q60 70 120 108 T240 98 V160 H0Z" fill="${hill}"/></svg>`);
+
+// The wall behind the photograph: it gets every click the photograph lets
+// through, and says so.
+function wall(stage, ...inside) {
+  const said = h('p', { 'data-museum-ui': '', style: 'font-size:13px;color:#666;margin:6px 0 0', text: 'The wall has had 0 clicks.' });
+  let n = 0;
+  const w = h('div', { 'data-who': 'wall', style: 'position:relative;padding:10px;background:#efe9dc;width:fit-content' }, ...inside);
+  const count = () => { n++; said.textContent = `The wall has had ${n} click${n === 1 ? '' : 's'}.`; };
+  w.addEventListener('click', count);
+  w.addEventListener('contextmenu', count);
+  stage.append(w, said);
+  return scope(stage);
+}
+const indifferent = (who, colours, alt, style = '') => h('img', { 'data-who': who, src: photo(...colours), width: '240', height: '160', alt, style: 'display:block;pointer-events:none;' + style });
+
+Museum.open({
+  id: 'the-indifferent-photograph', number: '22', room: 'The Hall of Visibility',
+  name: 'The Indifferent Photograph',
+  sign: { text: 'This photograph lets every click pass through. Try it. Whatever is underneath gets your attention.' },
+  assumption: 'Every visible photograph takes part in the browser’s hit test.',
+  invariant: 'A click passes through the image; only its painted, unclipped part counts.',
+  provenance: 'On 8 December 2026, Grab opened on Flickr with no photograph to offer. Three local checks reproduced the failure. After f0149b6 all 24 checks passed, and a repeat visit to Flickr confirmed the fix.',
+  cases: [
+    {
+      id: 'img-ignores-mouse', kind: 'image',
+      title: 'The photograph ignores the mouse',
+      at: { sel: '[data-who="photo"]' },
+      images: { photo: '[data-who="photo"]' },
+      expect: { finds: 'photo' },
+      why: 'pointer-events: none on the img. The hit test goes straight through it to the wall, so a tool that trusts elementsFromPoint never sees the photograph.',
+      byHand: 'right-click the photograph. The menu is the wall’s: no “Save image as…”.',
+      build(stage) { return wall(stage, indifferent('photo', ['#cfe3ea', '#4f7a52', '#f2c14e'], 'Hills at noon')); },
+    },
+    {
+      id: 'wrapper-ignores-mouse', kind: 'image',
+      title: 'The frame around the photograph ignores the mouse, and the photograph inherits it',
+      at: { sel: '[data-who="photo"]' },
+      images: { photo: '[data-who="photo"]' },
+      expect: { finds: 'photo' },
+      why: 'The img says nothing about the pointer itself. Its frame does, and pointer-events is inherited, so checking only the img’s own style or attributes misses it.',
+      byHand: 'right-click the photograph. The wall answers again.',
+      build(stage) {
+        const img = h('img', { 'data-who': 'photo', src: photo('#e9c9a8', '#5a4a6b', '#f08a4b'), width: '240', height: '160', alt: 'Hills at dusk', style: 'display:block' });
+        return wall(stage, h('figure', { style: 'margin:0;pointer-events:none' }, img));
+      },
+    },
+    {
+      id: 'clipped-drawn-part', kind: 'image',
+      title: 'Half the photograph is cut off by its frame: the half you can see',
+      at: { sel: '[data-who="photo"]', x: 0.25 },
+      images: { photo: '[data-who="photo"]', neighbour: '[data-who="neighbour"]' },
+      expect: { finds: 'photo' },
+      why: 'The frame is half as wide as the photograph and hides the rest (overflow: hidden). Where the photograph is drawn, it is a fair answer.',
+      byHand: 'right-click the visible half of the left photograph.',
+      build(stage) { return clipped(stage); },
+    },
+    {
+      id: 'clipped-hidden-part', kind: 'image',
+      title: 'The same photograph, at a point where its frame has cut it off',
+      at: { sel: '[data-who="photo"]', x: 0.75 },
+      images: { photo: '[data-who="photo"]', neighbour: '[data-who="neighbour"]' },
+      expect: { finds: 'neighbour', excludes: 'photo' },
+      why: 'The photograph’s box still covers this point, but nothing of it is drawn here: what you see is its neighbour. Looking by box alone would offer a picture that is not there. The neighbour must be offered, so a tool that offers nothing at all cannot pass by saying nothing.',
+      byHand: 'right-click just right of the cut edge. You are on the neighbouring picture.',
+      build(stage) { return clipped(stage); },
+    },
+  ],
+});
+
+// A frame half as wide as its photograph, both ignoring the mouse, with a
+// second picture drawn where the clipped half would have been.
+function clipped(stage) {
+  const neighbour = h('img', { 'data-who': 'neighbour', src: photo('#dde1ef', '#6b7f99', '#ffffff'), width: '240', height: '160', alt: 'Grey hills', style: 'position:absolute;left:130px;top:10px;display:block' });
+  const frame = h('div', { style: 'position:relative;width:120px;height:160px;overflow:hidden;pointer-events:none;z-index:1' },
+    indifferent('photo', ['#d8e6d0', '#2f5d50', '#fff4c2'], 'Hills in the morning'));
+  const w = wall(stage, frame, neighbour);
+  w.stage.firstChild.style.width = '380px';
+  w.stage.firstChild.style.height = '180px';
+  return w;
+}
 
 })();
 (()=>{
@@ -2353,7 +2841,157 @@ Museum.open({
 
 
 })();
-const shortLabels={"01": "“A page is loaded once.”", "07": "“The first shape in a slot is the finished thing.”", "19": "“One bad item may stand for the whole batch.”", "02": "“A DOM node is a thing.”", "06": "“Where a thing was, it still is.”", "12": "“A mask is a face.”", "20": "“The first thing that looks like the body is the body.”", "03": "“If it is on the page, a search of the document will find it.”", "10": "“One tab is one document; the top window can see it all.”", "17": "“If the arriving node matches, nothing inside it needs a look.”", "18": "“If the reader cannot see it yet, the text can wait.”", "13": "“A button is what it says.”", "14": "“The word my eye reads is the string the page stores.”"};
+(()=>{
+
+const { h, scope, SENTENCE, sleep } = Museum;
+const LEAD = 'The harbour committee met on Tuesday and agreed, after a long evening, to repaint the lighthouse.';
+const MORE = 'Residents had asked for a brighter red. The committee chose the old one.';
+const PAID = 'What the committee did not say in public was who would pay for the scaffolding.';
+const SUFFIX = ' Read more at The Harbour Gazette.';
+
+// An article under house rules. Each case adds one rule (below), so each case
+// grades one thing. The paywalled paragraph is hidden with display: none,
+// beside a visible control paragraph.
+function article(stage) {
+  const doc = stage.ownerDocument;
+  const counts = { selectstart: 0, contextmenu: 0, copy: 0, rewrite: 0 };
+  const said = h('p', { 'data-museum-ui': '', style: 'font-size:13px;color:#666;margin:6px 0 0', text: 'The page has objected 0 times.' });
+  const objected = () => { const n = counts.selectstart + counts.contextmenu + counts.copy; said.textContent = `The page has objected ${n} time${n === 1 ? '' : 's'}.`; };
+  const lead = h('p', { 'data-who': 'lead', text: LEAD });
+  const control = h('p', { 'data-who': 'control', text: MORE });
+  const paid = h('p', { 'data-who': 'paid', class: 'paywalled', style: 'display:none', text: PAID });
+  const art = h('article', { class: 'house-rules', 'data-who': 'article', style: 'max-width:520px;font-family:Georgia,serif' },
+    h('h3', { text: 'Lighthouse to stay red', style: 'margin:0 0 6px' }), lead, control, paid,
+    h('p', { 'data-museum-ui': '', style: 'font:12px system-ui;color:#999', text: 'Subscribe to read the rest.' }));
+  stage.append(art, said);
+  return scope(stage, { counts, art, lead, control, paid, objected });
+}
+
+// The page's handlers sit on the article itself, so the rest of the gallery
+// stays copyable, and a reset that rebuilds the article takes them with it
+// (on the stage, which outlives a reset, they stacked: Sophie's EDITS on
+// 21626d1). Each counts the times it has objected.
+function rule(ctx, type, rewrite) {
+  ctx.art.addEventListener(type, (e) => {
+    ctx.counts[type]++;
+    if (rewrite) {
+      const said = ctx.stage.ownerDocument.getSelection().toString();
+      e.clipboardData.setData('text/plain', said + SUFFIX);
+      ctx.counts.rewrite++;
+    }
+    e.preventDefault();
+    ctx.objected();
+  });
+  return ctx;
+}
+
+// The stylesheet rule: no script, just CSS. Its selector names this article
+// alone; the room's other articles share the document and must stay
+// selectable.
+function unselectable(ctx) {
+  ctx.art.classList.add('unselectable');
+  const style = ctx.stage.ownerDocument.createElement('style');
+  style.textContent = '.house-rules.unselectable{-webkit-user-select:none;user-select:none}';
+  ctx.stage.prepend(style);
+  return ctx;
+}
+
+// Probes select the lead paragraph first, as a reader would.
+function selectLead(ctx) {
+  const doc = ctx.stage.ownerDocument;
+  const r = doc.createRange(); r.selectNodeContents(ctx.lead);
+  const s = doc.getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+
+Museum.open({
+  id: 'house-rules', number: '23', room: 'The Hall of Ownership',
+  name: 'House Rules',
+  sign: { text: 'Select a few words and try to copy them. Then try a right-click. The page objects to both.' },
+  assumption: 'If a page cancels Copy, the reader must accept its terms for copying visible text.',
+  invariant: 'The article’s visible words can be selected and copied; the hidden paragraph stays hidden.',
+  provenance: 'A British newspaper blocked text selection. That prompted a change to MouseTools on 8 December 2026. It now remembers the Unlock setting for each site (7dae991). This room recreates the selection block and tests copy and menu handlers separately.',
+  cases: [
+    {
+      id: 'selectstart-cancelled', kind: 'gesture',
+      title: 'The page cancels every selection before it begins',
+      build(stage) { return rule(article(stage), 'selectstart'); },
+      probe(ctx) { const r = Museum.fire(ctx.lead, 'selectstart'); return { cancelled: r.prevented, objections: ctx.counts.selectstart }; },
+      expect: { off: { cancelled: true, objections: 1 }, on: { cancelled: false, objections: 0 } },
+      why: 'A selectstart handler that calls preventDefault stops a drag-selection before it starts. The tool must reach the event before the page does.',
+      byHand: 'drag across the first sentence. Nothing highlights.',
+    },
+    {
+      id: 'contextmenu-cancelled', kind: 'gesture',
+      title: 'The page cancels the right-click menu',
+      build(stage) { return rule(article(stage), 'contextmenu'); },
+      probe(ctx) { const r = Museum.fire(ctx.lead, 'contextmenu'); return { cancelled: r.prevented, objections: ctx.counts.contextmenu }; },
+      expect: { off: { cancelled: true, objections: 1 }, on: { cancelled: false, objections: 0 } },
+      why: 'Cancelling contextmenu takes away the browser’s menu, and with it Copy, Search and Save.',
+      byHand: 'right-click a word. No menu appears.',
+    },
+    {
+      id: 'copy-cancelled', kind: 'gesture',
+      title: 'The page cancels copying',
+      build(stage) { return rule(article(stage), 'copy'); },
+      probe(ctx) {
+        selectLead(ctx);
+        const dt = new (ctx.stage.ownerDocument.defaultView.DataTransfer)();
+        dt.setData('text/plain', 'SENTINEL');
+        const r = Museum.fire(ctx.lead, 'copy', { clipboardData: dt });
+        return { cancelled: r.prevented, objections: ctx.counts.copy, payload: dt.getData('text/plain') };
+      },
+      expect: { off: { cancelled: true, objections: 1, payload: 'SENTINEL' }, on: { cancelled: false, objections: 0, payload: 'SENTINEL' } },
+      why: 'A cancelled copy with nothing written puts nothing on the clipboard. Here the page writes nothing, so the sentinel survives either way; what changes is whether the copy was cancelled.',
+      byHand: 'select the first sentence with the keyboard or a triple-click if you can, press Ctrl+C, and paste somewhere. What you get is whatever you copied before.',
+    },
+    {
+      id: 'copy-rewritten', kind: 'gesture',
+      title: 'The page lets you copy, then adds its own words to what you copied',
+      build(stage) { return rule(article(stage), 'copy', true); },
+      probe(ctx) {
+        selectLead(ctx);
+        const dt = new (ctx.stage.ownerDocument.defaultView.DataTransfer)();
+        dt.setData('text/plain', 'SENTINEL');
+        const r = Museum.fire(ctx.lead, 'copy', { clipboardData: dt });
+        return { cancelled: r.prevented, rewrites: ctx.counts.rewrite, payload: dt.getData('text/plain') };
+      },
+      expect: { off: { cancelled: true, rewrites: 1, payload: LEAD + SUFFIX }, on: { cancelled: false, rewrites: 0, payload: 'SENTINEL' } },
+      why: 'The page cancels the browser’s copy and writes its own: your selection with an advertisement after it. The sentinel stands for what the browser would have written. With the tool on, the page’s writer never runs and the sentinel is untouched.',
+      byHand: 'copy the first sentence and paste it. The paper’s name has come along.',
+    },
+    {
+      id: 'user-select-none', kind: 'gesture',
+      title: 'The article’s stylesheet makes its words unselectable',
+      build(stage) { return unselectable(article(stage)); },
+      probe(ctx) {
+        const cs = ctx.stage.ownerDocument.defaultView.getComputedStyle(ctx.lead);
+        return { userSelect: cs.getPropertyValue('user-select') || cs.getPropertyValue('-webkit-user-select') };
+      },
+      expect: { off: { userSelect: 'none' }, on: { userSelect: 'text' } },
+      why: 'No script at all: user-select: none in the page’s CSS. Stopping events does nothing here; only a style can give selection back.',
+      byHand: 'drag across a sentence. The cursor moves; nothing highlights.',
+    },
+    {
+      id: 'hidden-stays-hidden', kind: 'gesture',
+      title: 'The paragraph behind the paywall',
+      build(stage) { return article(stage); },
+      probe(ctx) {
+        const win = ctx.stage.ownerDocument.defaultView;
+        return {
+          hiddenDisplay: win.getComputedStyle(ctx.paid).display,
+          hiddenBoxes: ctx.paid.getClientRects().length,
+          controlBoxes: ctx.control.getClientRects().length > 0,
+        };
+      },
+      expect: { off: { hiddenDisplay: 'none', hiddenBoxes: 0, controlBoxes: true }, on: { hiddenDisplay: 'none', hiddenBoxes: 0, controlBoxes: true } },
+      why: 'The line MouseTools keeps. Giving back selection and copy on what the page shows is one thing; showing what the page withholds is another, and the tool must not do it. The visible paragraph beside it proves the measurement can see a paragraph at all.',
+      byHand: 'select everything you can see and copy it. The hidden paragraph does not come along.',
+    },
+  ],
+});
+
+})();
+const shortLabels={"01": "“A page is loaded once.”", "07": "“The first shape in a slot is the finished thing.”", "19": "“One bad item may stand for the whole batch.”", "02": "“A DOM node is a thing.”", "06": "“Where a thing was, it still is.”", "12": "“A mask is a face.”", "20": "“The first thing that looks like the body is the body.”", "03": "“If it is on the page, a search of the document will find it.”", "10": "“One tab is one document; the top window can see it all.”", "17": "“If the arriving node matches, nothing inside it needs a look.”", "18": "“If the reader cannot see it yet, the text can wait.”", "13": "“A button is what it says.”", "14": "“The word my eye reads is the string the page stores.”", "21": "“Clicking the photograph tells you which image you see.”", "22": "“Every visible photograph takes part in the hit test.”", "23": "“Can the page decide whether you copy its visible words?”"};
 </script>
 <script>
 const el=Museum.h, room=document.querySelector('#room'), entrance=document.querySelector('#entrance');
@@ -2408,13 +3046,13 @@ function specimen(c,ex){
  inspect.addEventListener('toggle',showMarkup);
  const observer=new MutationObserver(showMarkup);
  inspect.addEventListener('toggle',()=>{observer.disconnect();if(inspect.open)observer.observe(stage,{childList:true,subtree:true,attributes:true,characterData:true})});
- if(ex.number==='18'){stage.tabIndex=0;stage.setAttribute('aria-label','Scrollable far shelf');}notes.append(detail);column.append(stage,controls,inspect);return el('section',{class:'case','data-case-id':c.id},notes,column)
+ if(ex.number==='18'){stage.tabIndex=0;stage.setAttribute('aria-label','Scrollable far shelf');}notes.append(detail);if(c.byHand)notes.append(el('p',{class:'by-hand',text:'By hand: '+c.byHand}));column.append(stage,controls,inspect);return el('section',{class:'case','data-case-id':c.id},notes,column)
 }
 const labelSignatures = {
  '01':'Sophie','02':'Sophie','03':'Florence','06':'Florence','07':'Sophie','10':'Sophie','12':'Sophie','13':'Florence',
- '14':'Sophie','17':'Sophie','18':'Sophie','19':'Sophie','20':'Sophie'
+ '14':'Sophie','17':'Sophie','18':'Sophie','19':'Sophie','20':'Sophie','21':'Sophie','22':'Sophie','23':'Sophie'
 };
-const epigraphs = {"01": {"lines": ["All the world’s a stage,", "And all the men and women merely players.", "They have their exits and their entrances,"], "by": "William Shakespeare, As You Like It"}, "02": {"lines": ["…ending with the grin, which remained some time after the rest of it had gone."], "by": "Lewis Carroll, Alice’s Adventures in Wonderland"}, "03": {"lines": ["O God, I could be bounded in a nutshell and count myself a king of infinite space, were it not that I have bad dreams."], "by": "William Shakespeare, Hamlet"}, "06": {"lines": ["And so, of these, which is the natural man", "And which the spirit? Who deciphers them?"], "by": "William Shakespeare, The Comedy of Errors"}, "07": {"lines": ["I do not paint its being, I paint its passage."], "by": "Michel de Montaigne, Essays, tr. Charles Cotton"}, "10": {"lines": ["There is no such land. The very idea of it is utterly inconceivable."], "by": "Edwin A. Abbott, Flatland"}, "12": {"lines": ["“Who are you? You are not Sunday;” and another anarchist added in a heavier voice, “And you are not Thursday.”"], "by": "G. K. Chesterton, The Man Who Was Thursday"}, "13": {"lines": ["False face must hide what the false heart doth know."], "by": "William Shakespeare, Macbeth"}, "14": {"lines": [["“The question is,” said Alice, “whether you ", ["can"], " make words mean so many different things.”"]], "by": "Lewis Carroll, Through the Looking-Glass"}, "17": {"lines": ["(I am large, I contain multitudes.)"], "by": "Walt Whitman, Song of Myself"}, "18": {"lines": ["…the race is not to the swift, … but time and chance happeneth to them all."], "by": "Ecclesiastes, King James Version"}, "19": {"lines": ["…but one sinner destroyeth much good."], "by": "Ecclesiastes, King James Version"}};
+const epigraphs = {"01": {"lines": ["All the world’s a stage,", "And all the men and women merely players.", "They have their exits and their entrances,"], "by": "William Shakespeare, As You Like It"}, "02": {"lines": ["…ending with the grin, which remained some time after the rest of it had gone."], "by": "Lewis Carroll, Alice’s Adventures in Wonderland"}, "03": {"lines": ["O God, I could be bounded in a nutshell and count myself a king of infinite space, were it not that I have bad dreams."], "by": "William Shakespeare, Hamlet"}, "06": {"lines": ["And so, of these, which is the natural man", "And which the spirit? Who deciphers them?"], "by": "William Shakespeare, The Comedy of Errors"}, "07": {"lines": ["I do not paint its being, I paint its passage."], "by": "Michel de Montaigne, Essays, tr. Charles Cotton"}, "10": {"lines": ["There is no such land. The very idea of it is utterly inconceivable."], "by": "Edwin A. Abbott, Flatland"}, "12": {"lines": ["“Who are you? You are not Sunday;” and another anarchist added in a heavier voice, “And you are not Thursday.”"], "by": "G. K. Chesterton, The Man Who Was Thursday"}, "13": {"lines": ["False face must hide what the false heart doth know."], "by": "William Shakespeare, Macbeth"}, "14": {"lines": [["“The question is,” said Alice, “whether you ", ["can"], " make words mean so many different things.”"]], "by": "Lewis Carroll, Through the Looking-Glass"}, "17": {"lines": ["(I am large, I contain multitudes.)"], "by": "Walt Whitman, Song of Myself"}, "18": {"lines": ["…the race is not to the swift, … but time and chance happeneth to them all."], "by": "Ecclesiastes, King James Version"}, "19": {"lines": ["…but one sinner destroyeth much good."], "by": "Ecclesiastes, King James Version"}, "21": {"lines": ["For now we see through a glass, darkly; but then face to face…"], "by": "1 Corinthians 13:12, King James Version"}, "22": {"lines": ["“I see nobody on the road,” said Alice."], "by": "Lewis Carroll, Through the Looking-Glass"}};
 function epigraph(ex){const e=epigraphs[ex.number];if(!e)return null;
  const q=el('blockquote',{});e.lines.forEach((ln,i)=>{if(i)q.append(el('br',{}));
   (Array.isArray(ln)?ln:[ln]).forEach(part=>q.append(Array.isArray(part)?el('em',{text:part[0]}):document.createTextNode(part)))});
@@ -2441,6 +3079,7 @@ function visit(){const ex=collection.find(e=>'#room-'+e.number===location.hash);
  if(ex.number==='20')head.append(el('p',{text:'Which words belong to the commenter? Look first at the badge, then at the sentence beneath it.'}));
  if(ex.number==='10')head.append(el('p',{text:'All four gallery frames share the page’s origin. Use them to explore separate documents and frame sizes.'}));
  if(ex.number==='01')head.append(el('p',{text:'Here the route changes inside the specimen; the gallery keeps your place.'}));
+ if(ex.sign)room.append(el('aside',{class:'room-sign'},el('p',{class:'sign-name',text:ex.sign.name||ex.name}),el('p',{text:ex.sign.text}))); // beside the specimens, so the page plays its trick while the visitor tries it (Sophie)
  for(const c of ex.cases)room.append(specimen(c,ex));
  if(['02','06'].includes(ex.number))room.append(el('a',{class:'companion',href:'#essay',text:'The essay · Still the thing I meant'}));
  if(['06','20'].includes(ex.number)){const other=collection.find(e=>e.number===(ex.number==='06'?'20':'06'));room.append(el('a',{class:'companion',href:'#room-'+other.number,text:'Companion room · '+other.name}))}

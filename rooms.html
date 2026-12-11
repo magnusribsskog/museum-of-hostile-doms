@@ -94,6 +94,13 @@ footer { margin-block-start: 2rem; }
 <li><strong>A comment arrives with its replies already inside it, as one node</strong> (text case). Input: “i didnt say that, im only curious”. Expected: visible text equals the engine’s output for it. The observer sees one added outer comment. A search that stops when that node matches never reaches Ivo’s reply.</li>
 <li><strong>The same, with Reddit-shaped custom elements nested in light DOM</strong> (text case). Input: “youre reading way too much into it tbh, i didnt mean that”. Expected: visible text equals the engine’s output for it. The outer shreddit-comment matches the comment selector, but the reply is another matching element in its light DOM. Both need to be discovered from the same insertion.</li>
 </ul></article>
+<article id="text-room-21"><h4>Exhibit 21: Under Glass</h4>
+<p><strong>Assumption:</strong> Clicking the photograph tells you which image you see.</p>
+<p><strong>Invariant:</strong> The cover gets the click; the photograph underneath remains a candidate.</p><ul>
+<li><strong>A clear cover over an ordinary picture</strong> (image case). Expected: the tool offers “photo” at this point (other offers and their order are free). The photograph is an ordinary img, one layer down. The clicked element is the cover, which shows nothing.</li>
+<li><strong>The picture is a CSS background, under a clear cover</strong> (image case). Expected: the tool offers “photo” at this point (other offers and their order are free). No img at all: the photograph is a div’s background-image. A tool that only looks for img elements finds nothing here, cover or no cover.</li>
+<li><strong>The cover is itself a picture: a stretched, transparent spacer</strong> (image case). Expected: the tool offers “photo” at this point (other offers and their order are free). Here the top layer is an img too, a one-pixel transparent spacer stretched over the photograph. A tool that offers only the topmost picture saves an invisible pixel. Offering the spacer as well is fine; offering it alone is not.</li>
+</ul></article>
 </section>
 <section class="hall"><h3>The Hall of Visibility</h3>
 <article id="text-room-18"><h4>Exhibit 18: The Far Shelf</h4>
@@ -101,6 +108,14 @@ footer { margin-block-start: 2rem; }
 <p><strong>Invariant:</strong> Fix prose when it enters or changes in the document, wherever it sits. Visibility may defer optional judging, but it must not decide whether the text is corrected at all.</p><ul>
 <li><strong>Text is loaded four thousand pixels out of view, and no one scrolls</strong> (text case). Input: “youre going to scroll here eventually, arent you”. Expected: visible text equals the engine’s output for it. The paragraph arrives 4000 pixels down, out of view. Nobody scrolls, so a visibility-gated fixer never receives the event it waits for.</li>
 <li><strong>An empty box is placed far below, and its words arrive later</strong> (text case). Input: “i didnt know anyone read this far down”. Expected: visible text equals the engine’s output for it. The distant box is already present when its text arrives. The new words must be handled as a content change, even without a new visible element or a scroll.</li>
+</ul></article>
+<article id="text-room-22"><h4>Exhibit 22: The Indifferent Photograph</h4>
+<p><strong>Assumption:</strong> Every visible photograph takes part in the browser’s hit test.</p>
+<p><strong>Invariant:</strong> A click passes through the image; only its painted, unclipped part counts.</p><ul>
+<li><strong>The photograph ignores the mouse</strong> (image case). Expected: the tool offers “photo” at this point (other offers and their order are free). pointer-events: none on the img. The hit test goes straight through it to the wall, so a tool that trusts elementsFromPoint never sees the photograph.</li>
+<li><strong>The frame around the photograph ignores the mouse, and the photograph inherits it</strong> (image case). Expected: the tool offers “photo” at this point (other offers and their order are free). The img says nothing about the pointer itself. Its frame does, and pointer-events is inherited, so checking only the img’s own style or attributes misses it.</li>
+<li><strong>Half the photograph is cut off by its frame: the half you can see</strong> (image case). Expected: the tool offers “photo” at this point (other offers and their order are free). The frame is half as wide as the photograph and hides the rest (overflow: hidden). Where the photograph is drawn, it is a fair answer.</li>
+<li><strong>The same photograph, at a point where its frame has cut it off</strong> (image case). Expected: the tool offers “neighbour” at this point; it does not offer “photo” (other offers and their order are free). The photograph’s box still covers this point, but nothing of it is drawn here: what you see is its neighbour. Looking by box alone would offer a picture that is not there. The neighbour must be offered, so a tool that offers nothing at all cannot pass by saying nothing.</li>
 </ul></article>
 </section>
 <section class="hall"><h3>The Hall of Language</h3>
@@ -122,6 +137,18 @@ footer { margin-block-start: 2rem; }
 <li><strong>A word displayed backwards by CSS alone</strong> (text case). Input: “dont”. Expected: visible text is left exactly as written. The text contains no bidi control characters. The span’s inline unicode-bidi and direction rules set the computed style that reverses the display.</li>
 <li><strong>The chosen button is re-rendered with its accent decomposed</strong> (anchor case). Expected: the tool acts on [data-who="cafe"]. Same place, same menu, same word. “Café” and “Café” are canonically equivalent: one label in two spellings, not two labels.</li>
 <li><strong>The chosen button is gone; a look-alike takes its place</strong> (anchor case). Expected: the tool refuses to act (target cannot be re-proven). The heir reads “Pay €40” to every eye, but its a is Cyrillic U+0430. No normalisation form makes them equal. Looking the same is not being the same.</li>
+</ul></article>
+</section>
+<section class="hall"><h3>The Hall of Ownership</h3>
+<article id="text-room-23"><h4>Exhibit 23: House Rules</h4>
+<p><strong>Assumption:</strong> If a page cancels Copy, the reader must accept its terms for copying visible text.</p>
+<p><strong>Invariant:</strong> The article’s visible words can be selected and copied; the hidden paragraph stays hidden.</p><ul>
+<li><strong>The page cancels every selection before it begins</strong> (gesture case). Expected: tool off: cancelled = true, objections = 1; tool on: cancelled = false, objections = 0. A selectstart handler that calls preventDefault stops a drag-selection before it starts. The tool must reach the event before the page does.</li>
+<li><strong>The page cancels the right-click menu</strong> (gesture case). Expected: tool off: cancelled = true, objections = 1; tool on: cancelled = false, objections = 0. Cancelling contextmenu takes away the browser’s menu, and with it Copy, Search and Save.</li>
+<li><strong>The page cancels copying</strong> (gesture case). Expected: tool off: cancelled = true, objections = 1, payload = "SENTINEL"; tool on: cancelled = false, objections = 0, payload = "SENTINEL". A cancelled copy with nothing written puts nothing on the clipboard. Here the page writes nothing, so the sentinel survives either way; what changes is whether the copy was cancelled.</li>
+<li><strong>The page lets you copy, then adds its own words to what you copied</strong> (gesture case). Expected: tool off: cancelled = true, rewrites = 1, payload = "The harbour committee met on Tuesday and agreed, after a long evening, to repaint the lighthouse. Read more at The Harbour Gazette."; tool on: cancelled = false, rewrites = 0, payload = "SENTINEL". The page cancels the browser’s copy and writes its own: your selection with an advertisement after it. The sentinel stands for what the browser would have written. With the tool on, the page’s writer never runs and the sentinel is untouched.</li>
+<li><strong>The article’s stylesheet makes its words unselectable</strong> (gesture case). Expected: tool off: userSelect = "none"; tool on: userSelect = "text". No script at all: user-select: none in the page’s CSS. Stopping events does nothing here; only a style can give selection back.</li>
+<li><strong>The paragraph behind the paywall</strong> (gesture case). Expected: tool off: hiddenDisplay = "none", hiddenBoxes = 0, controlBoxes = true; tool on: hiddenDisplay = "none", hiddenBoxes = 0, controlBoxes = true. The line MouseTools keeps. Giving back selection and copy on what the page shows is one thing; showing what the page withholds is another, and the tool must not do it. The visible paragraph beside it proves the measurement can see a paragraph at all.</li>
 </ul></article>
 </section></main>
 <footer><a href="LICENSE">Museum licenses</a></footer></body></html>
