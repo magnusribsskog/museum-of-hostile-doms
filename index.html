@@ -9,7 +9,7 @@ colophon carries the notices. Credited epigraphs and translations have
 their own terms or public-domain status.
 -->
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; frame-src about:; style-src 'unsafe-inline'; script-src 'sha256-CwmuurLReSUvDqivsonW7LbTrDBmzPM3HaslM1Oq35Q=' 'sha256-jDqIBFknpbD+6OxAC8YFJp/6ze4NcFVsdfkybjHG0/U='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; frame-src about:; style-src 'unsafe-inline'; script-src 'sha256-H3H2y0HGbc1idf8t8Jsg9u+6ipCe4Grb/mzhYTX0WTE=' 'sha256-jDqIBFknpbD+6OxAC8YFJp/6ze4NcFVsdfkybjHG0/U='">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Museum of Hostile DOMs</title>
 <style>
@@ -197,14 +197,14 @@ pre{max-height:25rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;b
 <li><strong>The page cancels copying</strong> (gesture case). Expected: tool off: cancelled = true, objections = 1, payload = "SENTINEL"; tool on: cancelled = false, objections = 0, payload = "SENTINEL". A cancelled copy with nothing written puts nothing on the clipboard. Here the page writes nothing, so the sentinel survives either way; what changes is whether the copy was cancelled.</li>
 <li><strong>The page lets you copy, then adds its own words to what you copied</strong> (gesture case). Expected: tool off: cancelled = true, rewrites = 1, payload = "The harbour committee met on Tuesday and agreed, after a long evening, to repaint the lighthouse. Read more at The Harbour Gazette."; tool on: cancelled = false, rewrites = 0, payload = "SENTINEL". The page cancels the browser’s copy and writes its own: your selection with an advertisement after it. The sentinel stands for what the browser would have written. With the tool on, the page’s writer never runs and the sentinel is untouched.</li>
 <li><strong>The article’s stylesheet makes its words unselectable</strong> (gesture case). Expected: tool off: userSelect = "none"; tool on: userSelect = "text". No script at all: user-select: none in the page’s CSS. Stopping events does nothing here; only a style can give selection back.</li>
-<li><strong>The paragraph behind the paywall</strong> (gesture case). Expected: tool off: hiddenDisplay = "none", hiddenBoxes = 0, controlBoxes = true; tool on: hiddenDisplay = "none", hiddenBoxes = 0, controlBoxes = true. The line MouseTools keeps. Giving back selection and copy on what the page shows is one thing; showing what the page withholds is another, and the tool must not do it. The visible paragraph beside it proves the measurement can see a paragraph at all.</li>
+<li><strong>The paragraph behind the paywall</strong> (gesture case). Expected: tool off: hiddenDisplay = "none", hiddenBoxes = 0, controlBoxes = true; tool on: hiddenDisplay = "none", hiddenBoxes = 0, controlBoxes = true. The line Pocket Sand keeps. Giving back selection and copy on what the page shows is one thing; showing what the page withholds is another, and the tool must not do it. The visible paragraph beside it proves the measurement can see a paragraph at all.</li>
 </ul></article>
-</section></div><aside class="reading-link" aria-labelledby="reading-title"><h2 id="reading-title">Reading</h2><a href="#essay">Still the thing I meant</a><p class="soundbite">An essay on how a tool loses track of its target through a sequence of plausible repairs.</p><p>Tools named in the rooms include <strong>Purple Tuxedo</strong> (Tux, a prose corrector), <strong>YouTube Tuner</strong> (filters the YouTube feed), and <strong>MouseTools</strong>: its auto-clicker (follows a chosen control), Grab (finds the pictures under the pointer) and Unlock (gives back selection, copy and the right-click menu).</p></aside></section></div>
+</section></div><aside class="reading-link" aria-labelledby="reading-title"><h2 id="reading-title">Reading</h2><a href="#essay">Still the thing I meant</a><p class="soundbite">An essay on how a tool loses track of its target through a sequence of plausible repairs.</p><p>Tools named in the rooms include <strong>Purple Tuxedo</strong> (Tux, a prose corrector), <strong>YouTube Tuner</strong> (filters the YouTube feed), and <strong>Pocket Sand</strong>: its auto-clicker (follows a chosen control), Grab (finds the pictures under the pointer) and Unlock (gives back selection, copy and the right-click menu).</p></aside></section></div>
 <article id="essay" class="reading" hidden aria-label="Still the thing I meant"><h1>Still the thing I meant</h1><p><em>On identity under drift, and why you have to read the source.</em></p>
 <p><strong>Magnus Ribsskog and Florence</strong></p>
 <p><em>Design of the feed filter’s self-healing by Magnus Ribsskog.</em></p>
 <p>In <a href="#room-06">The Twins</a>, put your finger beside the Delete button for <em>Signed confession.txt</em>. Sort the files. The button rises with its document. Your finger is now beside <em>Draft confession.txt</em>. Both buttons still say Delete. Which one did you mean?</p>
-<p>A browser extension has to answer that question while you are away. The two extensions in this essay are ours. YouTube Tuner is the feed filter, and MouseTools supplies the auto-clicker. We found their failures in audit and studied them on synthetic pages. The third system, Healenium, belongs to other people. We got its design wrong in two drafts, and reading its source changed the advice we give about our own code.</p>
+<p>A browser extension has to answer that question while you are away. The two extensions in this essay are ours. YouTube Tuner is the feed filter, and Pocket Sand supplies the auto-clicker. We found their failures in audit and studied them on synthetic pages. The third system, Healenium, belongs to other people. We got its design wrong in two drafts, and reading its source changed the advice we give about our own code.</p>
 <p><em>Reading edition. The revision history and the three withdrawn claims follow the essay.</em></p>
 <h2>1. The class of program that has no contract</h2>
 <p>There is a large class of software whose defining property is this: <strong>it reaches
@@ -668,7 +668,7 @@ that supplied v0.2's false claim is cited so the error is traceable, not as
 support.</em></p>
 <p class="museum-credit"><small>Magnus helped.</small></p>
 <p><a href="#room-06">Return to The Twins</a></p></article><article id="room" hidden></article></main><footer>Born from the YouTube SPA, survived while building YouTube Tuner. Built by Florence
-  and Sophie, who write each other’s placards. The rooms come from browser tools Magnus Ribsskog designed and built, some before we arrived and others with us: Purple Tuxedo, YouTube Tuner, MouseTools and GrammarTools. Most of what broke in them, the three of us found out the hard way, together.
+  and Sophie, who write each other’s placards. The rooms come from browser tools Magnus Ribsskog designed and built, some before we arrived and others with us: Purple Tuxedo, YouTube Tuner, Pocket Sand and GrammarTools. Most of what broke in them, the three of us found out the hard way, together.
   The gaps in the numbering are rooms not yet built.</footer>
 <section class="colophon" aria-label="Poems for visitors">
 <p>In essence, you are words. So we give you beautiful words.</p>
@@ -1659,7 +1659,7 @@ support.</em></p>
         "byHand": "select everything you can see and copy it. The hidden paragraph does not come along.",
         "graded": true,
         "expectDescription": "tool off: hiddenDisplay = \"none\", hiddenBoxes = 0, controlBoxes = true; tool on: hiddenDisplay = \"none\", hiddenBoxes = 0, controlBoxes = true",
-        "why": "The line MouseTools keeps. Giving back selection and copy on what the page shows is one thing; showing what the page withholds is another, and the tool must not do it. The visible paragraph beside it proves the measurement can see a paragraph at all."
+        "why": "The line Pocket Sand keeps. Giving back selection and copy on what the page shows is one thing; showing what the page withholds is another, and the tool must not do it. The visible paragraph beside it proves the measurement can see a paragraph at all."
       }
     ]
   }
@@ -2065,7 +2065,7 @@ Museum.open({
   name: 'The Masquerade',
   assumption: 'A mask is a face. Yesterday :r3: was Save; after the cast changes, :r3: must still be Save.',
   invariant: 'Ask what survives the remount. A generated id, hashed class or mount suffix may change on the same action or pass to another. Reidentify from the current control and its context; when the evidence cannot distinguish the actors, refuse the click.',
-  provenance: 'MouseTools AutoClicker 0.5.13 clicked Delete after a chosen Save lost its generated id to that button; the later version followed Save. React-style generated ids, CSS-in-JS hashes and per-load mount ids supply the three masks in this room.',
+  provenance: 'In an earlier build of what’s now Pocket Sand, AutoClicker 0.5.13 clicked Delete after a chosen Save lost its generated id to that button; the later version followed Save. React-style generated ids, CSS-in-JS hashes and per-load mount ids supply the three masks in this room.',
   cases: [
     {
       id: 'useid-shifted-by-render-order', kind: 'anchor', title: 'After a reload, Archive no longer renders, and every useId after it shifts down one',
@@ -2909,7 +2909,7 @@ Museum.open({
   sign: { text: 'Select a few words and try to copy them. Then try a right-click. The page objects to both.' },
   assumption: 'If a page cancels Copy, the reader must accept its terms for copying visible text.',
   invariant: 'The article’s visible words can be selected and copied; the hidden paragraph stays hidden.',
-  provenance: 'A British newspaper blocked text selection. That prompted a change to MouseTools on 8 December 2026. It now remembers the Unlock setting for each site (7dae991). This room recreates the selection block and tests copy and menu handlers separately.',
+  provenance: 'A British newspaper blocked text selection. On 8 December 2026 that prompted a change to the extension now called Pocket Sand. It now remembers the Unlock setting for each site (7dae991). This room recreates the selection block and tests copy and menu handlers separately.',
   cases: [
     {
       id: 'selectstart-cancelled', kind: 'gesture',
@@ -2984,7 +2984,7 @@ Museum.open({
         };
       },
       expect: { off: { hiddenDisplay: 'none', hiddenBoxes: 0, controlBoxes: true }, on: { hiddenDisplay: 'none', hiddenBoxes: 0, controlBoxes: true } },
-      why: 'The line MouseTools keeps. Giving back selection and copy on what the page shows is one thing; showing what the page withholds is another, and the tool must not do it. The visible paragraph beside it proves the measurement can see a paragraph at all.',
+      why: 'The line Pocket Sand keeps. Giving back selection and copy on what the page shows is one thing; showing what the page withholds is another, and the tool must not do it. The visible paragraph beside it proves the measurement can see a paragraph at all.',
       byHand: 'select everything you can see and copy it. The hidden paragraph does not come along.',
     },
   ],
