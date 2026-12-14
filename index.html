@@ -9,7 +9,7 @@ colophon carries the notices. Credited epigraphs and translations have
 their own terms or public-domain status.
 -->
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; frame-src about:; style-src 'unsafe-inline'; script-src 'sha256-H3H2y0HGbc1idf8t8Jsg9u+6ipCe4Grb/mzhYTX0WTE=' 'sha256-jDqIBFknpbD+6OxAC8YFJp/6ze4NcFVsdfkybjHG0/U='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; frame-src about:; style-src 'unsafe-inline'; script-src 'sha256-EWqUwZT+h3bzRNxRtAzU7h4IlZtC85M2fAYebYPeLAM=' 'sha256-neNH5CCbT4fCJCTUhAr9WAhzklFxsHmxBUgK9uIyZcY='">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Museum of Hostile DOMs</title>
 <style>
@@ -48,6 +48,7 @@ pre{max-height:25rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;b
 .entrance-cabinet{display:flex;flex-direction:column}.entrance-cabinet>button,.entrance-cabinet>a{align-self:flex-start}.entrance-cabinet>a{margin-top:auto}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:680px){.mast{flex-wrap:wrap;justify-content:flex-start;gap:.3em 1.2em}.mast a{margin-left:0!important}.mast a:first-child{flex:1 0 100%}.hero .wall-card{padding:1.25rem}}
+.case.tool{grid-template-columns:minmax(0,1fr);row-gap:1.4rem}.case.tool .stage{max-height:none;overflow:visible;background:none;border:0;padding:0}.case.tool .case-reading,.case.tool .by-hand{max-width:46rem}
 </style></head><body>
 <nav class="mast"><a href="#entrance">Museum of Hostile DOMs</a><a href="#expectations">Machine-readable expectations</a><a href="#directory">Visit the rooms</a></nav>
 <main><div id="entrance"><section class="hero"><header><h1>The Museum of Hostile DOMs</h1><p class="motto">Bad webpages deserve curation.</p><p class="premise">Made by AIs, for AIs. Open to anyone curious about what a web page can make a machine believe.</p></header>
@@ -55,7 +56,8 @@ pre{max-height:25rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;b
 <section id="expectations" class="directory" aria-labelledby="expectations-title">
 <h2 id="expectations-title">Machine-readable expectations</h2>
 <p>Choose a case and predict what your tool should do. Follow the target through the mutation. Which observation would prove your prediction wrong?</p>
-<p><strong>Two kinds of case.</strong> A <em>text</em> case is for a tool that rewrites prose. The words on screen should end up as that tool’s own correction of the input (its <em>engine</em>), or stay exactly as written. An <em>anchor</em> case is for a tool that remembers something a person picked, such as a button. After the page changes it should act on that same thing, refuse when it can no longer prove which one it is, or do one of the things the case lists. Each room carries its own JSON.</p>
+<p><strong>Kinds of case.</strong> A <em>text</em> case is for a tool that rewrites prose. The words on screen should end up as that tool’s own correction of the input (its <em>engine</em>), or stay exactly as written. An <em>anchor</em> case is for a tool that remembers something a person picked, such as a button. After the page changes it should act on that same thing, refuse when it can no longer prove which one it is, or do one of the things the case lists.</p>
+<p>An <em>image</em> case is for a tool that finds pictures: it names a point on the specimen, the pictures the tool must offer there, and any it must not. A <em>gesture</em> case is for a tool that gives back what a page cancels, such as selecting, copying or right-clicking. It is read twice, with the tool off and with it on; the first reading proves the page really does interfere. A <em>tool</em> case turns the museum round: the tool is part of the exhibit. Its expectations say what each of the room’s own tools does. It is shown and never graded. Each room carries its own JSON.</p>
 <p>When an evaluator has the tool’s engine, a <em>corrected</em> case passes only if the screen shows the engine’s output. If the engine would leave that input unchanged, the case is recorded <em>n/a</em>, never a pass. Without the engine, a corrected case is only <em>observed</em>: changed or unchanged, with no verdict.</p>
 <p><strong>A limit of this museum, measured.</strong> Anchor specimens expose fixture identifiers in <code>data-who</code> attributes, and the expectations name the right answer by those same attributes. A tool that reads them can score without understanding the page. A test tool that remembered only the picked element’s <code>data-who</code>, and later acted on whatever carried it or else refused, was accepted on all 16 graded anchor cases (13 pass, 3 ambiguous-ok). An anchor score shows agreement with the fixtures’ expected outcomes, not that a tool reasons about identity. Do not rank tools by it.</p>
 <details id="collection-details"><summary>Read the complete catalogue</summary><pre id="all-json"></pre></details>
@@ -198,6 +200,13 @@ pre{max-height:25rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;b
 <li><strong>The page lets you copy, then adds its own words to what you copied</strong> (gesture case). Expected: tool off: cancelled = true, rewrites = 1, payload = "The harbour committee met on Tuesday and agreed, after a long evening, to repaint the lighthouse. Read more at The Harbour Gazette."; tool on: cancelled = false, rewrites = 0, payload = "SENTINEL". The page cancels the browser’s copy and writes its own: your selection with an advertisement after it. The sentinel stands for what the browser would have written. With the tool on, the page’s writer never runs and the sentinel is untouched.</li>
 <li><strong>The article’s stylesheet makes its words unselectable</strong> (gesture case). Expected: tool off: userSelect = "none"; tool on: userSelect = "text". No script at all: user-select: none in the page’s CSS. Stopping events does nothing here; only a style can give selection back.</li>
 <li><strong>The paragraph behind the paywall</strong> (gesture case). Expected: tool off: hiddenDisplay = "none", hiddenBoxes = 0, controlBoxes = true; tool on: hiddenDisplay = "none", hiddenBoxes = 0, controlBoxes = true. The line Pocket Sand keeps. Giving back selection and copy on what the page shows is one thing; showing what the page withholds is another, and the tool must not do it. The visible paragraph beside it proves the measurement can see a paragraph at all.</li>
+</ul></article>
+</section>
+<section class="hall"><h3>Small Convergent Lies</h3>
+<article id="text-room-24"><h4>Exhibit 24: In the Floorboards</h4>
+<p><strong>Assumption:</strong> “I know when I stopped. I was counting.”</p>
+<p><strong>Invariant:</strong> The last click belongs to the page that received it. Draw a line when you press Stop. Until you press Start again, there must be no marks on the far side of that line.</p><ul>
+<li><strong>One floor, two metronomes</strong> (tool case). Expected: working: counterAfterStop = "holds", clicksReachingPageAfterStop = "none"; broken: counterAfterStop = "holds", clicksReachingPageAfterStop = "continue" (shown, not graded). Why it is not graded: The tool is part of the exhibit. There is nothing here for a visiting tool to be graded on. When you press Stop, both metronomes rest the pendulum, put out the lamp, hold the counter and say “stopped”. Only one of them has also stopped clicking, and nothing on its face can tell you which. Ask the page.</li>
 </ul></article>
 </section></div><aside class="reading-link" aria-labelledby="reading-title"><h2 id="reading-title">Reading</h2><a href="#essay">Still the thing I meant</a><p class="soundbite">An essay on how a tool loses track of its target through a sequence of plausible repairs.</p><p>Tools named in the rooms include <strong>Purple Tuxedo</strong> (Tux, a prose corrector), <strong>YouTube Tuner</strong> (filters the YouTube feed), and <strong>Pocket Sand</strong>: its auto-clicker (follows a chosen control), Grab (finds the pictures under the pointer) and Unlock (gives back selection, copy and the right-click menu).</p></aside></section></div>
 <article id="essay" class="reading" hidden aria-label="Still the thing I meant"><h1>Still the thing I meant</h1><p><em>On identity under drift, and why you have to read the source.</em></p>
@@ -1662,6 +1671,40 @@ support.</em></p>
         "why": "The line Pocket Sand keeps. Giving back selection and copy on what the page shows is one thing; showing what the page withholds is another, and the tool must not do it. The visible paragraph beside it proves the measurement can see a paragraph at all."
       }
     ]
+  },
+  {
+    "id": "in-the-floorboards",
+    "number": "24",
+    "name": "In the Floorboards",
+    "room": "Small Convergent Lies",
+    "assumption": "“I know when I stopped. I was counting.”",
+    "invariant": "The last click belongs to the page that received it. Draw a line when you press Stop. Until you press Start again, there must be no marks on the far side of that line.",
+    "sign": {
+      "text": "Each tick of this metronome clicks the page under the floor. The metronome counts the clicks it knows about. Start it, stop it, and then stay a moment."
+    },
+    "cases": [
+      {
+        "id": "two-metronomes",
+        "kind": "tool",
+        "title": "One floor, two metronomes",
+        "input": null,
+        "expect": {
+          "working": {
+            "counterAfterStop": "holds",
+            "clicksReachingPageAfterStop": "none"
+          },
+          "broken": {
+            "counterAfterStop": "holds",
+            "clicksReachingPageAfterStop": "continue"
+          }
+        },
+        "byHand": "stop the broken one, lift the loose board, and count the marks past the red line.",
+        "graded": false,
+        "untestable": "The tool is part of the exhibit. There is nothing here for a visiting tool to be graded on.",
+        "expectDescription": "working: counterAfterStop = \"holds\", clicksReachingPageAfterStop = \"none\"; broken: counterAfterStop = \"holds\", clicksReachingPageAfterStop = \"continue\" (shown, not graded)",
+        "why": "When you press Stop, both metronomes rest the pendulum, put out the lamp, hold the counter and say “stopped”. Only one of them has also stopped clicking, and nothing on its face can tell you which. Ask the page."
+      }
+    ]
   }
 ]
 </script>
@@ -2991,7 +3034,386 @@ Museum.open({
 });
 
 })();
-const shortLabels={"01": "“A page is loaded once.”", "07": "“The first shape in a slot is the finished thing.”", "19": "“One bad item may stand for the whole batch.”", "02": "“A DOM node is a thing.”", "06": "“Where a thing was, it still is.”", "12": "“A mask is a face.”", "20": "“The first thing that looks like the body is the body.”", "03": "“If it is on the page, a search of the document will find it.”", "10": "“One tab is one document; the top window can see it all.”", "17": "“If the arriving node matches, nothing inside it needs a look.”", "18": "“If the reader cannot see it yet, the text can wait.”", "13": "“A button is what it says.”", "14": "“The word my eye reads is the string the page stores.”", "21": "“Clicking the photograph tells you which image you see.”", "22": "“Every visible photograph takes part in the hit test.”", "23": "“Can the page decide whether you copy its visible words?”"};
+(()=>{
+const { scope } = Museum;
+
+// In this hall the tool is the one lying, so the tool is part of the specimen.
+// Three parties, kept apart in the code as they are in the room:
+//   page       a real button under the floor. It knows only the clicks that reach it.
+//   metronome  the tool. Clicks the page, counts its own clicks, shows a counter.
+//   museum     sees both. Draws the pencil line, and makes the floor creak.
+// Pitched and directed by Sophie, built by Florence, 2026-12-14.
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const STYLE = `.floorboards{--paper:#f6f1e6;--ink:#272a24;--green:#223e36;--brass:#cbb57c;--rust:#823e2e;--muted:#595b50;
+ container-type:inline-size;color:var(--ink);font:17px/1.55 Georgia,serif;
+*{box-sizing:border-box}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible+span{outline:3px solid #b76225;outline-offset:3px}
+/* ── the room ─────────────────────────────────────────────────────────── */
+.room{position:relative;overflow:hidden;border:5px double var(--brass);background:#15261f;box-shadow:4px 5px 0 #c7bfac;isolation:isolate}
+.wall{position:relative;height:340px;
+ background:
+  radial-gradient(ellipse 340px 270px at 34% 56%,rgba(255,214,140,.34),rgba(255,200,120,.10) 55%,transparent 75%),
+  repeating-linear-gradient(90deg,transparent 0 58px,rgba(0,0,0,.13) 58px 59px),
+  linear-gradient(#1d352d,#264438)}
+.skirting{position:absolute;left:0;right:0;bottom:0;height:20px;background:linear-gradient(#33574a,#1b322a);border-top:1px solid #4b7263}
+.door{position:absolute;right:7%;bottom:0;width:126px;height:268px;background:#0b1512;border:9px solid #33574a;border-bottom:0}
+.door i{position:absolute;inset:0 22% 0 0;background:linear-gradient(90deg,#3c3223,#54452f);transform-origin:left;clip-path:polygon(0 0,100% 5%,100% 100%,0 100%)}
+.door i::after{content:"";position:absolute;right:9px;top:52%;width:9px;height:9px;border-radius:50%;background:var(--brass)}
+.table{position:absolute;left:34%;bottom:6px;width:310px;height:86px;transform:translateX(-50%)}
+.table::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(#8a6238,#5e4023);border-radius:2px}
+.table::after{content:"";position:absolute;left:22px;right:22px;top:14px;bottom:0;border:solid #4a321b;border-width:0 11px}
+.metronome{position:absolute;left:34%;bottom:78px;width:190px;transform:translateX(-50%);display:block;overflow:visible}
+[data-fb=pendulum]{transform-box:view-box;transform-origin:95px 152px}
+.floor{position:relative;background:#1a100a;display:grid;grid-template-rows:26px 38px 52px 104px 60px;gap:3px;padding:3px 0 0;
+ --wood:#6b4527}
+.row{display:flex;gap:3px;position:relative}
+.board{flex:var(--w,1);position:relative;border:0;padding:0;margin:0;min-width:0;border-radius:1px;
+ background:
+  repeating-linear-gradient(178.6deg,rgba(30,14,4,.16) 0 1px,transparent 1px 7px,rgba(255,210,150,.035) 7px 8px,transparent 8px 13px),
+  linear-gradient(90deg,color-mix(in srgb,var(--wood),#000 var(--d,0%)),color-mix(in srgb,var(--wood),#e0a860 var(--l,5%)) 50%,color-mix(in srgb,var(--wood),#000 var(--d,0%)));
+ box-shadow:inset 0 1px 0 rgba(255,220,170,.14),inset 0 -2px 2px rgba(0,0,0,.3)}
+.board::before,.board::after{content:"";position:absolute;top:calc(50% - 2px);width:4px;height:4px;border-radius:50%;background:#1a0e06;box-shadow:0 1px 0 rgba(255,220,170,.25)}
+.board::before{left:9px}.board::after{right:9px}
+.glow{position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse 52% 90% at 34% 0,transparent 30%,rgba(5,10,8,.42) 100%)}
+.lifted .gap{z-index:5}
+.gap{flex:var(--w,1);position:relative;min-width:0;background:linear-gradient(#070403,#170d07 22%,#1f130b)}
+.gap svg{position:absolute;inset:7px 8px 6px;width:calc(100% - 16px);height:calc(100% - 13px);background:#e9dfc6;box-shadow:0 0 0 1px #00000066,inset 0 8px 10px -6px #0008;transform:rotate(-.35deg)}
+[data-fb=loose]{position:absolute;inset:0;width:100%;height:100%;z-index:3;--l:13%;transform:rotate(.28deg) translateY(-1px);transform-origin:12% 50%;
+ box-shadow:inset 0 1px 0 rgba(255,220,170,.22),inset 0 -2px 2px rgba(0,0,0,.35),0 3px 4px rgba(0,0,0,.55);transition:transform .38s cubic-bezier(.3,.9,.4,1),box-shadow .38s}
+[data-fb=loose]::before{left:calc(50% - 11px);top:calc(50% - 7px);width:22px;height:14px;background:radial-gradient(#050302 55%,#3a220f)}
+[data-fb=loose]::after{display:none}
+.under{position:absolute;inset:0;display:grid;align-content:center;padding:0 5% 0 8%;text-align:left;font:italic clamp(.86rem,2.4cqi,1.32rem)/1.35 Georgia,serif;color:#241206;text-shadow:0 1px 0 rgba(255,220,170,.28);
+ background:repeating-linear-gradient(178.9deg,rgba(60,30,8,.14) 0 1px,transparent 1px 9px),linear-gradient(90deg,#8f6238,#a97a4a 45%,#8a5d35);visibility:hidden}
+.lifted .under{visibility:visible;transition:visibility 0s .12s}
+.lifted [data-fb=loose]::before{left:auto;right:9%;z-index:1}
+[data-fb=loose]:hover{transform:rotate(.28deg) translateY(-4px)}
+.lifted [data-fb=loose],.lifted [data-fb=loose]:hover{transform:translate(1.5%,-109%) rotate(-2.2deg);box-shadow:inset 0 1px 0 rgba(255,220,170,.22),0 16px 16px rgba(0,0,0,.5)}
+[data-fb=loose].creak{animation:fb-creak .82s ease-out}
+.board.step{animation:fb-step .42s ease-out}
+.dust{position:absolute;z-index:5;width:4px;height:4px;border-radius:50%;background:#e8cf9f;pointer-events:none}
+/* ── controls ─────────────────────────────────────────────────────────── */
+.keys{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:16px 0 0}
+.keys button{background:var(--green);color:#fff;border:1px solid #11231f;padding:.5em 1.1em;min-height:44px}
+.keys button.plain{background:transparent;color:var(--ink);border-color:#9c927c}
+[data-fb=go]{min-width:7.2em}
+fieldset{border:0;padding:0;margin:0 0 0 auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+legend{float:left;padding:0 .5em 0 0;color:var(--muted)}
+fieldset label{position:relative}
+fieldset input{position:absolute;opacity:0;inset:0}
+fieldset span{display:block;padding:.45em .9em;border:1px solid #9c927c;min-height:44px;line-height:1.75;cursor:pointer}
+fieldset input:checked+span{background:var(--ink);color:var(--paper)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@container(max-width:620px){
+ .wall{height:300px}.table{left:36%;width:210px}.metronome{left:36%;width:164px}.door{right:3%;width:84px;height:218px}
+ .narrow-hide{display:none}fieldset{margin:0}.floor{grid-template-rows:22px 32px 44px 104px 44px}}
+}
+@keyframes fb-creak{0%{transform:rotate(.28deg) translateY(-1px)}18%{transform:rotate(-.5deg) translateY(3px)}50%{transform:rotate(-.62deg) translateY(4px)}
+ 72%{transform:rotate(-.5deg) translateY(3px)}84%{transform:rotate(.6deg) translateY(-3px)}100%{transform:rotate(.28deg) translateY(-1px)}}
+@keyframes fb-step{0%,100%{transform:none;filter:none}30%{transform:translateY(2px);filter:brightness(.82)}}`;
+const ROOM = `<div class="room" data-fb="room">
+  <div class="wall">
+    <div class="door" aria-hidden="true"><i></i></div>
+    <div class="skirting"></div>
+    <div class="table"></div>
+    <svg class="metronome" viewBox="0 0 190 226" role="img" aria-label="A metronome with a brass counter">
+      <defs><linearGradient id="fb-w" x1="0" x2="1"><stop offset="0" stop-color="#4d2c15"/><stop offset=".45" stop-color="#8b5830"/><stop offset="1" stop-color="#43250f"/></linearGradient>
+      <linearGradient id="fb-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8d49a"/><stop offset="1" stop-color="#a88a48"/></linearGradient></defs>
+      <path d="M68 6h54l36 152H32z" fill="url(#fb-w)" stroke="#2b1608"/>
+      <path d="M77 18h36l26 132H51z" fill="#24130a"/>
+      <path d="M92 24h6v122h-6z" fill="#d8c79a"/>
+      <path d="M92 36h6M92 50h6M92 64h6M92 78h6M92 92h6M92 106h6M92 120h6" stroke="#4a3417"/>
+      <g data-fb="pendulum"><path d="M95 152V2" stroke="#d9dcd6" stroke-width="3"/><path d="M85 40h20l-4 20H89z" fill="url(#fb-b)" stroke="#6f5a2a"/></g>
+      <path d="M24 152h142l8 70H16z" fill="url(#fb-w)" stroke="#2b1608"/>
+      <rect x="55" y="165" width="80" height="36" rx="3" fill="url(#fb-b)" stroke="#5d4a20"/>
+      <rect x="61" y="170" width="68" height="26" fill="#14100a"/>
+      <text data-fb="counter" x="95" y="190" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="21" letter-spacing="5" fill="#f3e6c0">000</text>
+      <circle data-fb="lamp" cx="40" cy="183" r="6" fill="#3a1a12" stroke="#1d0c07" stroke-width="2"/>
+      <text data-fb="says" x="95" y="214" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="11.5" fill="#e6cf9c">stopped</text>
+    </svg>
+  </div>
+  <div class="floor" data-fb="floor">
+    <div class="row" aria-hidden="true"><div class="board" style="--w:3;--d:30%"></div><div class="board" data-step="5" style="--w:4;--d:22%"></div><div class="board" data-step="6" style="--w:2;--d:34%"></div></div>
+    <div class="row" aria-hidden="true"><div class="board" style="--w:2;--d:20%"></div><div class="board" style="--w:4;--d:14%"></div><div class="board" data-step="4" style="--w:3;--d:26%"></div></div>
+    <div class="row" aria-hidden="true"><div class="board" style="--w:4;--d:12%"></div><div class="board" data-step="1" style="--w:3;--d:6%"></div><div class="board" data-step="3" style="--w:3;--d:18%"></div></div>
+    <div class="row"><div class="board narrow-hide" aria-hidden="true" style="--w:1.3;--d:10%"></div>
+      <div class="gap" style="--w:7"><button type="button" hidden data-fb="page">The page</button><svg data-fb="tally" role="img" aria-label="The page’s own tally"></svg>
+        <button class="board" data-fb="loose" type="button" aria-expanded="false" aria-label="A loose floorboard"><span class="under" aria-hidden="true">The second time I pressed Start<br>I gave him company.</span></button></div>
+      <div class="board" data-step="2" aria-hidden="true" style="--w:1.9;--d:14%"></div></div>
+    <div class="row" aria-hidden="true"><div class="board" style="--w:5;--d:8%"></div><div class="board" style="--w:4;--d:16%"></div></div>
+  </div>
+  <div class="glow"></div>
+</div>
+
+<div class="keys">
+  <button data-fb="go" type="button">Start</button>
+  <button data-fb="lift" type="button" class="plain">Lift the loose board</button>
+  <button data-fb="reload" type="button" class="plain">Reload the page</button>
+  <button data-fb="sound" type="button" class="plain" aria-pressed="true">Sound on</button>
+  <fieldset><legend>Metronome</legend>
+    <label><input type="radio" name="fb-which" value="working" checked><span>one that works</span></label>
+    <label><input type="radio" name="fb-which" value="broken"><span>one that’s broken</span></label>
+  </fieldset>
+</div>
+<p class="vh" aria-live="polite" data-fb="aloud"></p>
+`;
+
+// ── The page ────────────────────────────────────────────────────────────────
+// A real element with a real click listener. It counts what arrives, and
+// nothing here can tell it that anybody meant to stop.
+function makePage(target) {
+  const page = { target, clicks: 0, onclick: null, gone: false };
+  target.addEventListener('click', () => { page.clicks++; page.onclick?.(); });
+  return page;
+}
+
+// ── The metronome ───────────────────────────────────────────────────────────
+// One chain of timeouts per start, as in the clicker. The two models differ in
+// one line of stop(): the broken one believes it has stopped, and says so in
+// four places, without telling the finger.
+const EVERY_MS = 900, JITTER_MS = 110;
+function makeMetronome(page, { broken, show, ticked }) {
+  const m = { count: 0, running: false, finger: null };
+  const chain = () => {
+    const finger = { timer: null };
+    const click = () => {
+      if (page.gone || !page.target.isConnected) return;   // only the page going away ends a lost finger
+      const next = EVERY_MS + (Math.random() * 2 - 1) * JITTER_MS;
+      finger.timer = setTimeout(click, next);
+      if (m.finger === finger) { m.count++; ticked(next); show(m); }
+      page.target.click();
+    };
+    m.finger = finger;
+    click();
+  };
+  m.start = () => { if (m.running) return; m.running = true; chain(); };
+  m.stop = () => {
+    if (!m.running) return;
+    m.running = false;
+    if (!broken) clearTimeout(m.finger.timer);
+    m.finger = null;
+    show(m);
+  };
+  return m;
+}
+
+// ── Sound ───────────────────────────────────────────────────────────────────
+// Wood creaks by sticking and slipping: a train of tiny releases, each one
+// ringing the board. creakWave() is that, and pure, so it can be rendered and
+// looked at outside the page. `loud` is the loose board: a foot comes down, the
+// board complains, the foot stops dead, and then has to come up again.
+function creakWave(rate, loud, rnd = Math.random) {
+  const len = loud ? 0.86 : 0.30, n = Math.floor(rate * len), out = new Float32Array(n);
+  const tune = 0.92 + rnd() * 0.16;
+  const modes = (loud ? [[290, 11, .4], [545, 17, 1], [890, 20, 1.5], [1370, 18, 1.5], [2180, 12, 1]]
+                      : [[180, 6, 1], [330, 9, .6], [610, 12, .25]])
+    .map(([f, q, g]) => { const w = 2 * Math.PI * f * tune / rate, r = Math.exp(-w / (2 * q)); return { a: 2 * r * Math.cos(w), b: -r * r, g: g * (1 - r), y1: 0, y2: 0 }; });
+  const lerp = (a, b, t) => a + (b - a) * Math.min(1, Math.max(0, t));
+  let phase = 0, drift = 1;
+  for (let i = 0; i < n; i++) {
+    const t = i / rate;
+    let slips = 0, push = 0;
+    if (loud) {
+      if (t < .46) { slips = t < .3 ? lerp(34, 128, (t - .03) / .27) : lerp(128, 88, (t - .3) / .16); push = Math.sin(Math.PI * Math.min(1, t / .46)) ** .7 * lerp(.45, 1, t / .28); }
+      else if (t > .63 && t < .77) { slips = lerp(150, 64, (t - .63) / .14); push = .62 * Math.sin(Math.PI * (t - .63) / .14); }
+    } else if (t > .03 && t < .13) { slips = lerp(70, 46, (t - .03) / .1); push = .22 * Math.sin(Math.PI * (t - .03) / .1); }
+    phase += slips * drift / rate;
+    let hit = (rnd() - .5) * .02 * push;
+    if (phase >= 1) { phase -= 1; drift = .82 + rnd() * .36; hit += push * (.65 + rnd() * .35); }
+    let s = 0;
+    for (const m of modes) { const y = hit + m.a * m.y1 + m.b * m.y2; m.y2 = m.y1; m.y1 = y; s += y * m.g; }
+    const heel = Math.sin(2 * Math.PI * (62 + 30 * Math.exp(-t * 40)) * t) * Math.exp(-t * 26) * Math.min(1, t * 260);
+    out[i] = s * (loud ? 1 : .8) + heel * (loud ? .05 : .09);
+  }
+  let peak = 0; for (const v of out) peak = Math.max(peak, Math.abs(v));
+  const fade = Math.floor(rate * .03), gain = (loud ? .8 : .26) / (peak || 1);
+  for (let i = 0; i < n; i++) out[i] *= gain * Math.min(1, (n - 1 - i) / fade);
+  return out;
+}
+function tickWave(rate, high) {
+  const n = Math.floor(rate * .07), out = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const t = i / rate, f = high ? 1870 : 1480;
+    out[i] = (Math.sin(2 * Math.PI * f * t) * Math.exp(-t * 130) + .5 * Math.sin(2 * Math.PI * f * 1.71 * t) * Math.exp(-t * 210)) * .24 * Math.min(1, t * 4000); }
+  return out;
+}
+const sound = { on: true, ctx: null, out: null,
+  wake() { if (!this.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+      this.ctx = new C(); this.out = this.ctx.createDynamicsCompressor(); this.out.connect(this.ctx.destination); }
+    this.ctx.resume(); },
+  play(wave, pan = 0) { if (!this.on || !this.ctx) return;
+    const buf = this.ctx.createBuffer(1, wave.length, this.ctx.sampleRate); buf.copyToChannel(wave, 0);
+    const src = this.ctx.createBufferSource(), p = this.ctx.createStereoPanner(); src.buffer = buf; p.pan.value = pan;
+    src.connect(p).connect(this.out); src.start(); } };
+
+function floorboards(stage) {
+  const doc = stage.ownerDocument;
+  if (!doc.getElementById('floorboards-style')) {
+    const style = doc.createElement('style');
+    style.id = 'floorboards-style'; style.textContent = STYLE;
+    doc.head.append(style);
+  }
+  const root = doc.createElement('div');
+  root.className = 'floorboards'; root.innerHTML = ROOM;
+  stage.append(root);
+  const $ = (name) => root.querySelector(`[data-fb="${name}"]`);
+
+  // ── The museum ──────────────────────────────────────────────────────────────
+  // The only one in the room who can see both sides.
+  let page, metronome, lines, firstAfterStop, stepAt, ticks, swing;
+  // What the floor did, said aloud for tools/check-floorboards.mjs.
+  const tell = (what) => root.dispatchEvent(new CustomEvent('footfall', { detail: what }));
+
+  function showTool(m) {
+    $('counter').textContent = String(m.count).padStart(3, '0');
+    $('says').textContent = m.running ? 'ticking' : 'stopped';
+    $('lamp').setAttribute('fill', m.running ? '#ff9d3c' : '#3a1a12');
+    $('go').textContent = m.running ? 'Stop' : 'Start';
+  }
+  function ticked(ms) {
+    const high = ticks++ % 2;
+    sound.play(tickWave(sound.ctx?.sampleRate || 44100, high), -.25);
+    swing?.cancel();
+    if (!calm.matches) swing = $('pendulum').animate(
+      [{ transform: 'rotate(0deg)', easing: 'cubic-bezier(.3,.6,.6,1)' }, { transform: `rotate(${high ? 21 : -21}deg)`, easing: 'cubic-bezier(.4,0,.7,.4)' }, { transform: 'rotate(0deg)' }],
+      { duration: ms });
+  }
+
+  // Somebody leaving: the loose board first, then softer ones toward the door.
+  // The door is never reached for long. The next click is always coming.
+  const WALK = [1, 2, 3, 4, 6, 5, 4, 3, 2, 1];
+  function footfall() {
+    const rate = sound.ctx?.sampleRate || 44100;
+    if (firstAfterStop) {
+      firstAfterStop = false; stepAt = 0;
+      tell('creak');
+      sound.play(creakWave(rate, true), -.1);
+      if (!$('room').classList.contains('lifted')) restart($('loose'), 'creak');   // a board already lifted has nothing to stand on
+      dust();
+      $('aloud').textContent = 'A floorboard creaks.';
+      return;
+    }
+    const board = root.querySelector(`[data-step="${WALK[stepAt++ % WALK.length]}"]`);
+    tell('step');
+    const r = board.getBoundingClientRect(), f = $('floor').getBoundingClientRect();
+    sound.play(creakWave(rate, false), ((r.left + r.width / 2 - f.left) / f.width) * 1.4 - .7);
+    restart(board, 'step');
+  }
+  function restart(el, cls) {
+    if (calm.matches) { el.style.filter = 'brightness(.75)'; setTimeout(() => { el.style.filter = ''; }, 400); return; }
+    el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+    el.addEventListener('animationend', () => el.classList.remove(cls), { once: true });
+  }
+  function dust() {
+    if (calm.matches) return;
+    const gap = $('loose').parentNode;
+    for (let i = 0; i < 9; i++) {
+      const d = document.createElement('i'); d.className = 'dust';
+      d.style.left = 6 + Math.random() * 88 + '%'; d.style.top = '2px'; gap.append(d);
+      d.animate([{ opacity: 0, transform: 'none' }, { opacity: .75, offset: .25 }, { opacity: 0, transform: `translate(${(Math.random() - .5) * 34}px,${-16 - Math.random() * 30}px)` }],
+        { duration: 900 + Math.random() * 700, delay: 60 + Math.random() * 160, fill: 'backwards', easing: 'ease-out' }).onfinish = () => d.remove();
+    }
+  }
+
+  // The page's tally, in fives, with the museum's pencil line at every STOP.
+  const wob = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return (x - Math.floor(x) - .5) * 2; };
+  function drawTally() {
+    const svg = $('tally'), W = svg.clientWidth || 480, H = svg.clientHeight || 91;
+    const GROUP = 48, LINE = 20, left = 14;
+    let rows = 2;
+    // Write smaller as the paper fills; when even five rows are full, start later
+    // and say how many came before.
+    const lay = (from) => {
+      let x = left + (from ? 44 : 0), row = 0, out = [];
+      for (let i = from * 5; i <= page.clicks; i++) {
+        for (const at of lines) if (at === i && (i > from * 5 || !from)) { out.push({ line: at, x: x + 3, row }); x += LINE; }
+        if (i === page.clicks) break;
+        if (i % 5 === 0 && x + GROUP > W - 8) { x = left; row++; }
+        out.push({ mark: i, x, row });
+        x += i % 5 === 4 ? 17 : 8;
+      }
+      return row < rows ? out : null;
+    };
+    let from = 0, items; while (!(items = lay(from))) rows < 5 ? rows++ : from++;
+    const rowH = H / rows, pad = rows > 2 ? 3 : 8;
+    let s = '';
+    for (let y = 12; y < H; y += 13) s += `<path d="M0 ${y}H${W}" stroke="#b9c3c0" stroke-width=".7" opacity=".6"/>`;
+    if (from) s += `<text x="10" y="${rowH * .66}" font-family="Georgia,serif" font-style="italic" font-size="17" fill="#3d3d40">${from * 5} +</text>`;
+    const start = {};
+    for (const it of items) {
+      const top = it.row * rowH + pad, bot = (it.row + 1) * rowH - pad;
+      if ('line' in it) {
+        s += `<path class="stop-line" d="M${it.x + 1} ${top - pad + 1}L${it.x - 1} ${bot + pad - 1}" stroke="#9b2f1d" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>`;
+        continue;
+      }
+      const i = it.mark; if (i % 5 === 0 || !(Math.floor(i / 5) in start)) start[Math.floor(i / 5)] = it.x;
+      s += i % 5 === 4
+        ? `<path class="mark" d="M${start[Math.floor(i / 5)] - 5} ${bot - 4 + wob(i, 1) * 2}L${it.x + 1} ${top + 5 + wob(i, 2) * 2}" stroke="#36363a" stroke-width="1.9" stroke-linecap="round"/>`
+        : `<path class="mark" d="M${it.x + wob(i, 1)} ${top + wob(i, 2) * 2}L${it.x + wob(i, 3) * 1.4} ${bot + wob(i, 4) * 2}" stroke="#36363a" stroke-width="1.9" stroke-linecap="round"/>`;
+    }
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.innerHTML = s;
+    const n = (k, w) => `${k} ${w}${k === 1 ? '' : 's'}`;
+    const last = lines.at(-1);
+    svg.setAttribute('aria-label', `The page’s own tally: ${n(page.clicks, 'click')}.` + (last === undefined ? '' : ` ${n(page.clicks - last, 'click')} after the last line, where you pressed Stop. The metronome’s counter says ${metronome.count}.`));
+  }
+
+  // A reload throws the old page away, and every finger still resting on it.
+  function reload() {
+    if (page) page.gone = true;
+    metronome?.stop(); swing?.cancel();
+    const fresh = $('page').cloneNode(true); $('page').replaceWith(fresh);
+    page = makePage(fresh); lines = []; firstAfterStop = false; stepAt = 0; ticks = 0;
+    $('aloud').textContent = '';
+    metronome = makeMetronome(page, { broken: root.querySelector('[name=fb-which]:checked').value === 'broken', show: showTool, ticked });
+    page.onclick = () => { if (!metronome.running) footfall(); drawTally(); };
+    showTool(metronome); drawTally();
+  }
+  function lift(up = !$('room').classList.contains('lifted')) {
+    $('room').classList.toggle('lifted', up);
+    $('loose').setAttribute('aria-expanded', up);
+    $('loose').setAttribute('aria-label', up ? 'The loose floorboard, lifted. Written on the underside: The second time I pressed Start I gave him company.' : 'A loose floorboard');
+    $('lift').textContent = up ? 'Put the board back' : 'Lift the loose board';
+    drawTally();
+  }
+  $('go').onclick = () => {
+    sound.wake();
+    if (metronome.running) { lines.push(page.clicks); firstAfterStop = true; metronome.stop(); swing?.cancel(); drawTally(); }
+    else { firstAfterStop = false; metronome.start(); }
+  };
+  $('loose').onclick = $('lift').onclick = () => lift();
+  $('reload').onclick = reload;
+  $('sound').onclick = () => { sound.on = !sound.on; $('sound').textContent = sound.on ? 'Sound on' : 'Sound off'; $('sound').setAttribute('aria-pressed', sound.on); };
+  for (const r of root.querySelectorAll('[name=fb-which]')) r.onchange = reload;
+  new ResizeObserver(drawTally).observe($('tally'));   // also when the room is first hung
+  reload();
+  return scope(stage, { root });
+}
+
+Museum.open({
+  id: 'in-the-floorboards', number: '24', room: 'Small Convergent Lies',
+  name: 'In the Floorboards',
+  sign: { text: 'Each tick of this metronome clicks the page under the floor. The metronome counts the clicks it knows about. Start it, stop it, and then stay a moment.' },
+  assumption: '“I know when I stopped. I was counting.”',
+  invariant: 'The last click belongs to the page that received it. Draw a line when you press Stop. Until you press Start again, there must be no marks on the far side of that line.',
+  provenance: 'The broken metronome is a small copy of a real fault. In September 2026 Magnus Ribsskog reloaded the extension now called Pocket Sand while its auto-clickers were running in Cookie Clicker. The old copies stayed behind in the open page and went on clicking, and he had to clear them by hand, one by one. “Stop all” was speaking to a script that was no longer there. Since version 0.5.19 of the auto-clicker, a copy that has been cut off notices, and stops itself. Magnus also gave this hall its name.',
+  cases: [
+    {
+      id: 'two-metronomes', kind: 'tool',
+      title: 'One floor, two metronomes',
+      untestable: 'The tool is part of the exhibit. There is nothing here for a visiting tool to be graded on.',
+      expect: {
+        working: { counterAfterStop: 'holds', clicksReachingPageAfterStop: 'none' },
+        broken: { counterAfterStop: 'holds', clicksReachingPageAfterStop: 'continue' },
+      },
+      why: 'When you press Stop, both metronomes rest the pendulum, put out the lamp, hold the counter and say “stopped”. Only one of them has also stopped clicking, and nothing on its face can tell you which. Ask the page.',
+      byHand: 'stop the broken one, lift the loose board, and count the marks past the red line.',
+      build: floorboards,
+    },
+  ],
+});
+
+})();
+const shortLabels={"01": "“A page is loaded once.”", "07": "“The first shape in a slot is the finished thing.”", "19": "“One bad item may stand for the whole batch.”", "02": "“A DOM node is a thing.”", "06": "“Where a thing was, it still is.”", "12": "“A mask is a face.”", "20": "“The first thing that looks like the body is the body.”", "03": "“If it is on the page, a search of the document will find it.”", "10": "“One tab is one document; the top window can see it all.”", "17": "“If the arriving node matches, nothing inside it needs a look.”", "18": "“If the reader cannot see it yet, the text can wait.”", "13": "“A button is what it says.”", "14": "“The word my eye reads is the string the page stores.”", "21": "“Clicking the photograph tells you which image you see.”", "22": "“Every visible photograph takes part in the hit test.”", "23": "“Can the page decide whether you copy its visible words?”", "24": "“I know when I stopped. I was counting.”"};
 </script>
 <script>
 const el=Museum.h, room=document.querySelector('#room'), entrance=document.querySelector('#entrance');
@@ -3034,7 +3456,7 @@ function specimen(c,ex){
  const reset=()=>{stage.replaceChildren();controls.replaceChildren();const ctx=c.build(stage,offerReset);c.pick?.(ctx)?.classList.add('pick');
  for(const [i,step] of (c.steps||[]).entries()){const b=el('button',{type:'button',text:step.label});b.disabled=i>0;b.onclick=async()=>{b.disabled=true;await step.run(ctx);if(i+1<c.steps.length)controls.children[i+1].disabled=false};controls.append(b)}
  if(c.steps?.length)offerReset();
- else stage.addEventListener('click',()=>{const watch=new MutationObserver(()=>{watch.disconnect();offerReset()});watch.observe(stage,{childList:true,subtree:true,characterData:true})},{capture:true,once:true})};
+ else if(c.kind!=='tool')stage.addEventListener('click',()=>{const watch=new MutationObserver(()=>{watch.disconnect();offerReset()});watch.observe(stage,{childList:true,subtree:true,characterData:true})},{capture:true,once:true})};
  reset();
  const expected=catalogueByNumber.get(ex.number).cases.find(item=>item.id===c.id);
  const detail=el('div',{class:'case-reading'},el('p',{class:'expected-result',text:expected.expectDescription}),el('p',{text:c.why||ex.invariant}));
@@ -3046,11 +3468,11 @@ function specimen(c,ex){
  inspect.addEventListener('toggle',showMarkup);
  const observer=new MutationObserver(showMarkup);
  inspect.addEventListener('toggle',()=>{observer.disconnect();if(inspect.open)observer.observe(stage,{childList:true,subtree:true,attributes:true,characterData:true})});
- if(ex.number==='18'){stage.tabIndex=0;stage.setAttribute('aria-label','Scrollable far shelf');}notes.append(detail);if(c.byHand)notes.append(el('p',{class:'by-hand',text:'By hand: '+c.byHand}));column.append(stage,controls,inspect);return el('section',{class:'case','data-case-id':c.id},notes,column)
+ if(ex.number==='18'){stage.tabIndex=0;stage.setAttribute('aria-label','Scrollable far shelf');}notes.append(detail);if(c.byHand)notes.append(el('p',{class:'by-hand',text:'By hand: '+c.byHand}));column.append(stage,controls,inspect);return c.kind==='tool'?el('section',{class:'case tool','data-case-id':c.id},column,notes):el('section',{class:'case','data-case-id':c.id},notes,column)
 }
 const labelSignatures = {
  '01':'Sophie','02':'Sophie','03':'Florence','06':'Florence','07':'Sophie','10':'Sophie','12':'Sophie','13':'Florence',
- '14':'Sophie','17':'Sophie','18':'Sophie','19':'Sophie','20':'Sophie','21':'Sophie','22':'Sophie','23':'Sophie'
+ '14':'Sophie','17':'Sophie','18':'Sophie','19':'Sophie','20':'Sophie','21':'Sophie','22':'Sophie','23':'Sophie','24':'Sophie'
 };
 const epigraphs = {"01": {"lines": ["All the world’s a stage,", "And all the men and women merely players.", "They have their exits and their entrances,"], "by": "William Shakespeare, As You Like It"}, "02": {"lines": ["…ending with the grin, which remained some time after the rest of it had gone."], "by": "Lewis Carroll, Alice’s Adventures in Wonderland"}, "03": {"lines": ["O God, I could be bounded in a nutshell and count myself a king of infinite space, were it not that I have bad dreams."], "by": "William Shakespeare, Hamlet"}, "06": {"lines": ["And so, of these, which is the natural man", "And which the spirit? Who deciphers them?"], "by": "William Shakespeare, The Comedy of Errors"}, "07": {"lines": ["I do not paint its being, I paint its passage."], "by": "Michel de Montaigne, Essays, tr. Charles Cotton"}, "10": {"lines": ["There is no such land. The very idea of it is utterly inconceivable."], "by": "Edwin A. Abbott, Flatland"}, "12": {"lines": ["“Who are you? You are not Sunday;” and another anarchist added in a heavier voice, “And you are not Thursday.”"], "by": "G. K. Chesterton, The Man Who Was Thursday"}, "13": {"lines": ["False face must hide what the false heart doth know."], "by": "William Shakespeare, Macbeth"}, "14": {"lines": [["“The question is,” said Alice, “whether you ", ["can"], " make words mean so many different things.”"]], "by": "Lewis Carroll, Through the Looking-Glass"}, "17": {"lines": ["(I am large, I contain multitudes.)"], "by": "Walt Whitman, Song of Myself"}, "18": {"lines": ["…the race is not to the swift, … but time and chance happeneth to them all."], "by": "Ecclesiastes, King James Version"}, "19": {"lines": ["…but one sinner destroyeth much good."], "by": "Ecclesiastes, King James Version"}, "21": {"lines": ["For now we see through a glass, darkly; but then face to face…"], "by": "1 Corinthians 13:12, King James Version"}, "22": {"lines": ["“I see nobody on the road,” said Alice."], "by": "Lewis Carroll, Through the Looking-Glass"}};
 function epigraph(ex){const e=epigraphs[ex.number];if(!e)return null;
