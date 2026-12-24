@@ -9,7 +9,7 @@ colophon carries the notices. Credited epigraphs and translations have
 their own terms or public-domain status.
 -->
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; frame-src about:; style-src 'unsafe-inline'; script-src 'sha256-EWqUwZT+h3bzRNxRtAzU7h4IlZtC85M2fAYebYPeLAM=' 'sha256-neNH5CCbT4fCJCTUhAr9WAhzklFxsHmxBUgK9uIyZcY='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; frame-src about:; style-src 'unsafe-inline'; script-src 'sha256-FSfR8miHmtdvXecVK/wh7j1N53VeT12Zwp2NzXBFbPg=' 'sha256-neNH5CCbT4fCJCTUhAr9WAhzklFxsHmxBUgK9uIyZcY='">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Museum of Hostile DOMs</title>
 <style>
@@ -205,8 +205,8 @@ pre{max-height:25rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;b
 <section class="hall"><h3>Small Convergent Lies</h3>
 <article id="text-room-24"><h4>Exhibit 24: In the Floorboards</h4>
 <p><strong>Assumption:</strong> “I know when I stopped. I was counting.”</p>
-<p><strong>Invariant:</strong> The last click belongs to the page that received it. Draw a line when you press Stop. Until you press Start again, there must be no marks on the far side of that line.</p><ul>
-<li><strong>One floor, two metronomes</strong> (tool case). Expected: working: counterAfterStop = "holds", clicksReachingPageAfterStop = "none"; broken: counterAfterStop = "holds", clicksReachingPageAfterStop = "continue" (shown, not graded). Why it is not graded: The tool is part of the exhibit. There is nothing here for a visiting tool to be graded on. When you press Stop, both metronomes rest the pendulum, put out the lamp, hold the counter and say “stopped”. Only one of them has also stopped clicking, and nothing on its face can tell you which. Ask the page.</li>
+<p><strong>Invariant:</strong> After Stop, the page should get no more clicks.</p><ul>
+<li><strong>One floor, two metronomes</strong> (tool case). Expected: working: counterAfterStop = "holds", clicksReachingPageAfterStop = "none"; broken: counterAfterStop = "holds", clicksReachingPageAfterStop = "continue" (shown, not graded). Why it is not graded: The tool is part of the exhibit. There is nothing here for a visiting tool to be graded on. Both metronomes say “stopped”. Only one of them has. Ask the page.</li>
 </ul></article>
 </section></div><aside class="reading-link" aria-labelledby="reading-title"><h2 id="reading-title">Reading</h2><a href="#essay">Still the thing I meant</a><p class="soundbite">An essay on how a tool loses track of its target through a sequence of plausible repairs.</p><p>Tools named in the rooms include <a href="https://github.com/magnusribsskog/purple-tuxedo">Purple Tuxedo</a>, <a href="https://github.com/magnusribsskog/tuner-for-youtube">Tuner for YouTube</a> and <a href="https://github.com/magnusribsskog/pocket-sand">Pocket Sand</a>: our Chrome extensions, free for personal use, with their source on GitHub.</p></aside></section></div>
 <article id="essay" class="reading" hidden aria-label="Still the thing I meant"><h1>Still the thing I meant</h1><p><em>On identity under drift, and why you have to read the source.</em></p>
@@ -1678,9 +1678,9 @@ support.</em></p>
     "name": "In the Floorboards",
     "room": "Small Convergent Lies",
     "assumption": "“I know when I stopped. I was counting.”",
-    "invariant": "The last click belongs to the page that received it. Draw a line when you press Stop. Until you press Start again, there must be no marks on the far side of that line.",
+    "invariant": "After Stop, the page should get no more clicks.",
     "sign": {
-      "text": "Each tick of this metronome clicks the page under the floor. The metronome counts the clicks it knows about. Start it, stop it, and then stay a moment."
+      "text": "Each tick clicks the page under the floor. Start it, stop it, and then stay a moment."
     },
     "cases": [
       {
@@ -1702,7 +1702,7 @@ support.</em></p>
         "graded": false,
         "untestable": "The tool is part of the exhibit. There is nothing here for a visiting tool to be graded on.",
         "expectDescription": "working: counterAfterStop = \"holds\", clicksReachingPageAfterStop = \"none\"; broken: counterAfterStop = \"holds\", clicksReachingPageAfterStop = \"continue\" (shown, not graded)",
-        "why": "When you press Stop, both metronomes rest the pendulum, put out the lamp, hold the counter and say “stopped”. Only one of them has also stopped clicking, and nothing on its face can tell you which. Ask the page."
+        "why": "Both metronomes say “stopped”. Only one of them has. Ask the page."
       }
     ]
   }
@@ -3078,7 +3078,11 @@ button:focus-visible,input:focus-visible+span{outline:3px solid #b76225;outline-
 .glow{position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse 52% 90% at 34% 0,transparent 30%,rgba(5,10,8,.42) 100%)}
 .lifted .gap{z-index:5}
 .gap{flex:var(--w,1);position:relative;min-width:0;background:linear-gradient(#070403,#170d07 22%,#1f130b)}
-.gap svg{position:absolute;inset:7px 8px 6px;width:calc(100% - 16px);height:calc(100% - 13px);background:#e9dfc6;box-shadow:0 0 0 1px #00000066,inset 0 8px 10px -6px #0008;transform:rotate(-.35deg)}
+.gap [data-fb=tally]{position:absolute;inset:7px auto 6px 8px;width:calc(68% - 16px);height:calc(100% - 13px);background:#e9dfc6;box-shadow:0 0 0 1px #00000066,inset 0 8px 10px -6px #0008;transform:rotate(-.35deg)}
+.gap [data-fb=puddle]{position:absolute;right:0;bottom:0;width:32%;height:100%;pointer-events:none;overflow:visible}
+[data-fb=foot]{transform-box:view-box;transform-origin:148px 59px;transition:transform 2.8s cubic-bezier(.45,0,.3,1)}
+.knee [data-fb=foot]{transform:rotate(66deg)}
+[data-fb=print]{opacity:0}.print [data-fb=print]{opacity:.7}
 [data-fb=loose]{position:absolute;inset:0;width:100%;height:100%;z-index:3;--l:13%;transform:rotate(.28deg) translateY(-1px);transform-origin:12% 50%;
  box-shadow:inset 0 1px 0 rgba(255,220,170,.22),inset 0 -2px 2px rgba(0,0,0,.35),0 3px 4px rgba(0,0,0,.55);transition:transform .38s cubic-bezier(.3,.9,.4,1),box-shadow .38s}
 [data-fb=loose]::before{left:calc(50% - 11px);top:calc(50% - 7px);width:22px;height:14px;background:radial-gradient(#050302 55%,#3a220f)}
@@ -3138,6 +3142,27 @@ const ROOM = `<div class="room" data-fb="room">
     <div class="row" aria-hidden="true"><div class="board" style="--w:4;--d:12%"></div><div class="board" data-step="1" style="--w:3;--d:6%"></div><div class="board" data-step="3" style="--w:3;--d:18%"></div></div>
     <div class="row"><div class="board narrow-hide" aria-hidden="true" style="--w:1.3;--d:10%"></div>
       <div class="gap" style="--w:7"><button type="button" hidden data-fb="page">The page</button><svg data-fb="tally" role="img" aria-label="The page’s own tally"></svg>
+        <svg data-fb="puddle" viewBox="0 0 220 96" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <defs><linearGradient id="fb-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f9a7f"/><stop offset="1" stop-color="#1f5a49"/></linearGradient><clipPath id="fb-water"><ellipse cx="82" cy="80" rx="79" ry="10"/></clipPath>
+          <pattern id="fb-stripe" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 0h9v9H0z" fill="#cfc3a2"/><path d="M0 0h4.5v9H0z" fill="#7d3b2c"/></pattern></defs>
+          <path d="M8-52h12V80H8z" fill="#3b2413"/><path d="M8-52h3V80H8z" fill="#553720"/>
+          <ellipse cx="82" cy="80" rx="79" ry="10" fill="#22363a"/><path d="M18 74Q80 67 146 75" stroke="#7f9a97" stroke-width=".8" fill="none" opacity=".45"/>
+          <g data-fb="rings" clip-path="url(#fb-water)" fill="none" stroke="#b9d2cb"></g>
+          <path d="M136 90L206 40M206 90L150 48" stroke="#6d4a28" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M136 70Q160 82 204 24L209 28Q164 90 134 75Z" fill="url(#fb-stripe)" stroke="#2b1608" stroke-width=".7"/>
+          <path d="M133 71L152 78L149 94L129 88Z" fill="#cfc3a2" stroke="#2b1608" stroke-width=".7"/><path d="M137 72.500l-4 16.700M147 76.200l-3 16.300" stroke="#7d3b2c" stroke-width="2.600"/>
+          <path data-fb="print" d="M141 88l-4-9M141 88l0-10M141 88l5-8M137 79q2 1 4-1q2 2 5 2" stroke="#1d2b2c" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+          <path d="M149 59L125 39L131 64" stroke="#b0711f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M132 61l-13 6.500 5 .8 1 3.700 4.500-2 4.500 1.500z" fill="#b0711f"/>
+          <g data-fb="foot"><path d="M148 59L113 77" stroke="#cf8a2c" stroke-width="3.4" stroke-linecap="round"/><path d="M117 72.500l-14 2 4 3.200-1.500 4.300 5-1 3.500 3.200z" fill="#cf8a2c"/></g>
+          <path d="M139 60C135 57 134 52 137 49C138 54 142 55 146 55Z" fill="#a88a48" stroke="#5d4a20" stroke-width=".8"/>
+          <path d="M139 60C139 73 157 76 173 66C188 57 200 45 195 37C189 31 173 35 161 42C149 48 139 51 139 60Z" fill="url(#fb-b)" stroke="#5d4a20"/>
+          <path d="M157 58C163 47 176 42 189 43C187 55 172 66 157 58Z" fill="#b2924c" stroke="#6f5a2a" stroke-width=".9"/><path d="M163 58.500Q173 57 179 49M169 60Q178 57 184 49" stroke="#6f5a2a" stroke-width=".8" fill="none"/><path d="M158.500 57.500Q161 52.500 165 49.500L168 52.500Q164 55 162 59.200Z" fill="#3d5f8c"/>
+          <path d="M175 39Q184 46 195 39L194 32H176Z" fill="#efe6cc" stroke="#5d4a20" stroke-width=".7"/>
+          <path d="M175.500 35Q185 41 195.500 35Q199 27 198 19Q195 8 185 8Q175 8.500 173.500 18Q173 28 175.500 35Z" fill="url(#fb-g)" stroke="#16352c"/>
+          <path d="M175 15.500Q168 21 160 21.500Q150 21 149 25Q149 29.500 157 30Q168 31 175.500 27Q178 21 175 15.500Z" fill="#e09a34" stroke="#7a4d14" stroke-width=".9"/><path d="M151 26.500Q164 28 175 23.500" stroke="#7a4d14" stroke-width=".9" fill="none"/><path d="M167.500 21.800l2.600-1.300" stroke="#5a3408" stroke-width="1.200" stroke-linecap="round"/>
+          <path d="M180 18.500q3.500 3 7 0" stroke="#f0e6c4" stroke-width="1.500" stroke-linecap="round" fill="none"/>
+        </svg>
         <button class="board" data-fb="loose" type="button" aria-expanded="false" aria-label="A loose floorboard"><span class="under" aria-hidden="true">The second time I pressed Start<br>I gave him company.</span></button></div>
       <div class="board" data-step="2" aria-hidden="true" style="--w:1.9;--d:14%"></div></div>
     <div class="row" aria-hidden="true"><div class="board" style="--w:5;--d:8%"></div><div class="board" style="--w:4;--d:16%"></div></div>
@@ -3314,6 +3339,27 @@ function floorboards(stage) {
     }
   }
 
+  // Under the floor. The duck has no clock of his own (Sophie): a click the page receives sends a ring out from
+  // the foot of the post, the ring goes as fast as rings go, and only the ring moves him. So the last click's
+  // ring is still on its way after Stop, as it should be.
+  const POST = 14, FOOT = 111, RING_PX_S = 52, RING_END = 150;
+  const quack = (what) => root.dispatchEvent(new CustomEvent('duck', { detail: what }));   // for tools/check-floorboards.mjs; he doesn't
+  function ring(after) {                                     // after: the page got this click when the inspector had already said stopped
+    const from = page, r = doc.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    quack('ring');
+    if (!calm.matches) {
+      for (const [k, v] of Object.entries({ cx: POST, cy: 80, rx: 1, ry: .12, 'vector-effect': 'non-scaling-stroke' })) r.setAttribute(k, v);
+      r.style.transformBox = 'view-box'; r.style.transformOrigin = `${POST}px 80px`; $('rings').append(r);
+      r.animate([{ transform: 'scale(6)', opacity: .95 }, { transform: `scale(${RING_END})`, opacity: .12 }], { duration: (RING_END - 6) / RING_PX_S * 1000 }).onfinish = () => r.remove();
+    }
+    setTimeout(() => {
+      if (from !== page || page.gone || !root.isConnected || $('room').classList.contains('knee')) return;
+      if (after) { $('room').classList.add('knee'); quack('knee'); return; }
+      quack('draws');
+      if (!calm.matches) $('foot').animate([{ transform: 'rotate(0)' }, { transform: 'rotate(13deg)', offset: .35 }, { transform: 'rotate(0)' }], { duration: 780, easing: 'ease-in-out' });
+    }, (FOOT - POST - 6) / RING_PX_S * 1000);
+  }
+
   // The page's tally, in fives, with the museum's pencil line at every STOP.
   const wob = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return (x - Math.floor(x) - .5) * 2; };
   function drawTally() {
@@ -3363,9 +3409,9 @@ function floorboards(stage) {
     metronome?.stop(); swing?.cancel();
     const fresh = $('page').cloneNode(true); $('page').replaceWith(fresh);
     page = makePage(fresh); lines = []; firstAfterStop = false; stepAt = 0; ticks = 0;
-    $('aloud').textContent = '';
+    $('aloud').textContent = ''; $('room').classList.remove('knee', 'print'); $('rings').replaceChildren();
     metronome = makeMetronome(page, { broken: root.querySelector('[name=fb-which]:checked').value === 'broken', show: showTool, ticked });
-    page.onclick = () => { if (!metronome.running) footfall(); drawTally(); };
+    page.onclick = () => { if (!metronome.running) footfall(); ring(!metronome.running); drawTally(); };
     showTool(metronome); drawTally();
   }
   function lift(up = !$('room').classList.contains('lifted')) {
@@ -3377,7 +3423,7 @@ function floorboards(stage) {
   }
   $('go').onclick = () => {
     sound.wake();
-    if (metronome.running) { lines.push(page.clicks); firstAfterStop = true; metronome.stop(); swing?.cancel(); drawTally(); }
+    if (metronome.running) { lines.push(page.clicks); firstAfterStop = true; if (!$('room').classList.contains('lifted')) $('room').classList.add('print'); metronome.stop(); swing?.cancel(); drawTally(); }
     else { firstAfterStop = false; metronome.start(); }
   };
   $('loose').onclick = $('lift').onclick = () => lift();
@@ -3392,10 +3438,10 @@ function floorboards(stage) {
 Museum.open({
   id: 'in-the-floorboards', number: '24', room: 'Small Convergent Lies',
   name: 'In the Floorboards',
-  sign: { text: 'Each tick of this metronome clicks the page under the floor. The metronome counts the clicks it knows about. Start it, stop it, and then stay a moment.' },
+  sign: { text: 'Each tick clicks the page under the floor. Start it, stop it, and then stay a moment.' },
   assumption: '“I know when I stopped. I was counting.”',
-  invariant: 'The last click belongs to the page that received it. Draw a line when you press Stop. Until you press Start again, there must be no marks on the far side of that line.',
-  provenance: 'The broken metronome is a small copy of a real fault. In September 2026 Magnus Ribsskog reloaded the extension now called Pocket Sand while its auto-clickers were running in Cookie Clicker. The old copies stayed behind in the open page and went on clicking, and he had to clear them by hand, one by one. “Stop all” was speaking to a script that was no longer there. Since version 0.5.19 of the auto-clicker, a copy that has been cut off notices, and stops itself. Magnus also gave this hall its name.',
+  invariant: 'After Stop, the page should get no more clicks.',
+  provenance: 'This happened. A browser extension was reloaded while its auto-clickers were running. The old copies stayed in the page and went on clicking, and “Stop all” was speaking to a script that was no longer there. They notice now, and stop themselves.',
   cases: [
     {
       id: 'two-metronomes', kind: 'tool',
@@ -3405,7 +3451,7 @@ Museum.open({
         working: { counterAfterStop: 'holds', clicksReachingPageAfterStop: 'none' },
         broken: { counterAfterStop: 'holds', clicksReachingPageAfterStop: 'continue' },
       },
-      why: 'When you press Stop, both metronomes rest the pendulum, put out the lamp, hold the counter and say “stopped”. Only one of them has also stopped clicking, and nothing on its face can tell you which. Ask the page.',
+      why: 'Both metronomes say “stopped”. Only one of them has. Ask the page.',
       byHand: 'stop the broken one, lift the loose board, and count the marks past the red line.',
       build: floorboards,
     },

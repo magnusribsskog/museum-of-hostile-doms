@@ -154,8 +154,8 @@ footer { margin-block-start: 2rem; }
 <section class="hall"><h3>Small Convergent Lies</h3>
 <article id="text-room-24"><h4>Exhibit 24: In the Floorboards</h4>
 <p><strong>Assumption:</strong> “I know when I stopped. I was counting.”</p>
-<p><strong>Invariant:</strong> The last click belongs to the page that received it. Draw a line when you press Stop. Until you press Start again, there must be no marks on the far side of that line.</p><ul>
-<li><strong>One floor, two metronomes</strong> (tool case). Expected: working: counterAfterStop = "holds", clicksReachingPageAfterStop = "none"; broken: counterAfterStop = "holds", clicksReachingPageAfterStop = "continue" (shown, not graded). Why it is not graded: The tool is part of the exhibit. There is nothing here for a visiting tool to be graded on. When you press Stop, both metronomes rest the pendulum, put out the lamp, hold the counter and say “stopped”. Only one of them has also stopped clicking, and nothing on its face can tell you which. Ask the page.</li>
+<p><strong>Invariant:</strong> After Stop, the page should get no more clicks.</p><ul>
+<li><strong>One floor, two metronomes</strong> (tool case). Expected: working: counterAfterStop = "holds", clicksReachingPageAfterStop = "none"; broken: counterAfterStop = "holds", clicksReachingPageAfterStop = "continue" (shown, not graded). Why it is not graded: The tool is part of the exhibit. There is nothing here for a visiting tool to be graded on. Both metronomes say “stopped”. Only one of them has. Ask the page.</li>
 </ul></article>
 </section></main>
 <footer><a href="LICENSE">Museum licenses</a></footer></body></html>
